@@ -7,6 +7,7 @@ import type {
   NavItem,
   PlatformPillar,
   Program,
+  SampleAccount,
   Scholarship,
   ScreenDefinition,
   ScreenGroup,
@@ -594,35 +595,35 @@ export const JOURNEY_SECTIONS: JourneySectionLabels = {
 };
 
 export const PRIMARY_NAV: readonly NavItem[] = [
-  { label: "Programmes", href: "#programmes" },
-  { label: "Mentors", href: "#mentors" },
-  { label: "Member spaces", href: "#member-spaces" },
-  { label: "How it works", href: "#how-it-works" },
+  { label: "Programmes", href: "/#programmes" },
+  { label: "Mentors", href: "/#mentors" },
+  { label: "Member spaces", href: "/#member-spaces" },
+  { label: "How it works", href: "/#how-it-works" },
 ];
 
 export const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
     heading: "Discover",
     links: [
-      { label: "Programme search", href: "#programmes" },
-      { label: "Mentor directory", href: "#mentors" },
-      { label: "Your shortlist", href: "#programmes" },
+      { label: "Programme search", href: "/#programmes" },
+      { label: "Mentor directory", href: "/#mentors" },
+      { label: "Sign in", href: "/signin" },
     ],
   },
   {
     heading: "Membership",
     links: [
-      { label: "How membership works", href: "#how-it-works" },
-      { label: "Academic requirements", href: "#how-it-works" },
+      { label: "How membership works", href: "/#how-it-works" },
+      { label: "Academic requirements", href: "/#how-it-works" },
       { label: "Start application", href: "/welcome" },
     ],
   },
   {
     heading: "Member spaces",
     links: [
-      { label: "Scholarships", href: "#member-spaces" },
-      { label: "Alumni Library", href: "#member-spaces" },
-      { label: "Eight-step checklist", href: "#member-spaces" },
+      { label: "Scholarships", href: "/#member-spaces" },
+      { label: "Alumni Library", href: "/#member-spaces" },
+      { label: "Eight-step checklist", href: "/#member-spaces" },
     ],
   },
 ];
@@ -640,7 +641,7 @@ export const PLATFORM_PILLARS: readonly PlatformPillar[] = [
       "Read mentor backgrounds before starting a conversation",
     ],
     ctaLabel: "Find programmes",
-    ctaHref: "#programmes",
+    ctaHref: "/#programmes",
   },
   {
     id: "membership",
@@ -669,7 +670,7 @@ export const PLATFORM_PILLARS: readonly PlatformPillar[] = [
       "Ask questions and learn together in moderated threads",
     ],
     ctaLabel: "Explore member spaces",
-    ctaHref: "#member-spaces",
+    ctaHref: "/#member-spaces",
   },
 ];
 
@@ -693,6 +694,27 @@ export const SUBJECT_SUGGESTIONS = [
   "Business and Commerce",
   "Environmental studies",
   "Public policy",
+] as const;
+
+export const SAMPLE_ACCOUNTS: readonly SampleAccount[] = [
+  {
+    id: "sample-applicant",
+    name: "Amina Bhat",
+    email: "amina.sample@keigap.org",
+    location: "Srinagar, Kashmir",
+    tier: "Temporary applicant",
+    summary:
+      "Drafting academic details and exploring Master’s programmes in Germany and the Netherlands.",
+  },
+  {
+    id: "sample-member",
+    name: "Tariq Lone",
+    email: "tariq.sample@keigap.org",
+    location: "Baramulla, Kashmir",
+    tier: "Permanent member",
+    summary:
+      "Approved permanent member with access to Scholarships, Alumni Library, and Community Q&A.",
+  },
 ] as const;
 
 export function getScreenById(id: string): ScreenDefinition {

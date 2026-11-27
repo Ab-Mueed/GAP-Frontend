@@ -1,9 +1,8 @@
 import Link from "next/link";
+import { HeaderActions } from "@/components/layout/HeaderActions";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { BrandMark } from "@/components/ui/BrandMark";
-import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
 import { PRIMARY_NAV } from "@/data/keigap";
 
 /**
@@ -31,13 +30,8 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2.5 md:flex">
-            <ButtonLink href="#membership-cta" variant="ghost" size="sm">
-              Sign in
-            </ButtonLink>
-            <WelcomeTriggerButton variant="primary" size="sm">
-              Start application
-            </WelcomeTriggerButton>
+          <div className="hidden md:flex">
+            <HeaderActions orientation="horizontal" />
           </div>
 
           <MobileNav items={PRIMARY_NAV} />

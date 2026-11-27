@@ -126,3 +126,14 @@ export interface WelcomeDraft {
   countries: string[];
   updatedAt: string;
 }
+
+export type MembershipTier = "Temporary applicant" | "Permanent member";
+
+export interface SampleAccount {
+  id: string;
+  name: string;
+  email: string;
+  location: string;
+  tier: MembershipTier;
+  summary: string;
+}
