@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { SaveProgramButton } from "@/components/programs/SaveProgramButton";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
 import {
+  ArrowRightIcon,
   ExternalLinkIcon,
   GraduationCapIcon,
   MapPinIcon,
@@ -15,9 +17,11 @@ interface ProgramCardProps {
 
 /**
  * Reusable university programme card shared across the homepage preview,
- * programme search, and saved shortlist views.
+ * programme search, programme overview, and saved shortlist views.
  */
 export function ProgramCard({ program }: ProgramCardProps) {
+  const overviewHref = `/programs/${program.id}`;
+
   return (
     <Card interactive>
       <CardHeader>
@@ -34,7 +38,12 @@ export function ProgramCard({ program }: ProgramCardProps) {
           />
         </div>
         <h3 className="mt-2 text-lg font-semibold tracking-tight text-foreground">
-          {program.name}
+          <Link
+            href={overviewHref}
+            className="transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            {program.name}
+          </Link>
         </h3>
       </CardHeader>
 
@@ -50,7 +59,13 @@ export function ProgramCard({ program }: ProgramCardProps) {
       </CardContent>
 
       <CardFooter>
-        <span className="text-xs text-muted">Illustrative starting point</span>
+        <Link
+          href={overviewHref}
+          className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:text-brand-hover"
+        >
+          <span>Overview</span>
+          <ArrowRightIcon className="h-3.5 w-3.5" />
+        </Link>
         <ButtonLink
           href={program.url}
           external
