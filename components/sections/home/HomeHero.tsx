@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -92,7 +93,10 @@ export function HomeHero() {
               </div>
 
               <div className="mt-4 space-y-3">
-                <div className="rounded-2xl border border-border bg-background p-4">
+                <Link
+                  href={`/programs/${featuredProgram.id}`}
+                  className="block rounded-2xl border border-border bg-background p-4 transition-colors hover:border-brand-border"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 text-xs font-semibold text-brand">
                       <GraduationCapIcon className="h-4 w-4" />
@@ -106,7 +110,7 @@ export function HomeHero() {
                   <p className="mt-0.5 text-xs text-muted">
                     {featuredProgram.country} · {featuredProgram.subject}
                   </p>
-                </div>
+                </Link>
 
                 <div className="rounded-2xl border border-border bg-background p-4">
                   <div className="flex items-center justify-between gap-2">

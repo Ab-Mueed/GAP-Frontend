@@ -728,3 +728,31 @@ export function getScreenById(id: string): ScreenDefinition {
 export function getScreensByGroup(group: ScreenGroup): ScreenDefinition[] {
   return SCREENS.filter((item) => item.group === group);
 }
+
+export function getProgramById(id: string): Program | undefined {
+  return PROGRAMS.find((item) => item.id === id);
+}
+
+export function getRelatedPrograms(current: Program): Program[] {
+  return PROGRAMS.filter((item) => item.id !== current.id);
+}
+
+export function getRelatedMentorsForProgram(program: Program): Mentor[] {
+  const matched = MENTORS.filter(
+    (mentor) =>
+      mentor.country === program.country ||
+      mentor.degree === program.degree ||
+      mentor.subject.toLowerCase().includes(program.subject.toLowerCase())
+  );
+  return matched.length > 0 ? matched.slice(0, 3) : MENTORS.slice(0, 3);
+}
+
+export function getRelatedJourneysForProgram(program: Program): Journey[] {
+  const matched = JOURNEYS.filter(
+    (journey) =>
+      journey.country === program.country ||
+      journey.degree === program.degree ||
+      journey.subject.toLowerCase().includes(program.subject.toLowerCase())
+  );
+  return matched.length > 0 ? matched.slice(0, 3) : JOURNEYS.slice(0, 3);
+}
