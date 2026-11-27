@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
 import { ArrowRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
+import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
 import type { PlatformPillar } from "@/types/keigap";
 
 interface FeatureCardProps {
@@ -46,15 +47,26 @@ export function FeatureCard({ pillar, icon }: FeatureCardProps) {
       </CardContent>
 
       <CardFooter>
-        <ButtonLink
-          href={pillar.ctaHref}
-          variant="ghost"
-          size="sm"
-          className="px-0 text-brand hover:bg-transparent hover:text-brand-hover"
-        >
-          <span>{pillar.ctaLabel}</span>
-          <ArrowRightIcon className="h-4 w-4" />
-        </ButtonLink>
+        {pillar.ctaAction === "welcome" ? (
+          <WelcomeTriggerButton
+            variant="ghost"
+            size="sm"
+            className="px-0 text-brand hover:bg-transparent hover:text-brand-hover"
+          >
+            <span>{pillar.ctaLabel}</span>
+            <ArrowRightIcon className="h-4 w-4" />
+          </WelcomeTriggerButton>
+        ) : (
+          <ButtonLink
+            href={pillar.ctaHref}
+            variant="ghost"
+            size="sm"
+            className="px-0 text-brand hover:bg-transparent hover:text-brand-hover"
+          >
+            <span>{pillar.ctaLabel}</span>
+            <ArrowRightIcon className="h-4 w-4" />
+          </ButtonLink>
+        )}
       </CardFooter>
     </Card>
   );

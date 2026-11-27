@@ -614,7 +614,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     links: [
       { label: "How membership works", href: "#how-it-works" },
       { label: "Academic requirements", href: "#how-it-works" },
-      { label: "Start application", href: "#membership-cta" },
+      { label: "Start application", href: "/welcome" },
     ],
   },
   {
@@ -654,7 +654,8 @@ export const PLATFORM_PILLARS: readonly PlatformPillar[] = [
       "Track review status and transparent feedback",
     ],
     ctaLabel: "Start your application",
-    ctaHref: "#membership-cta",
+    ctaHref: "/welcome",
+    ctaAction: "welcome",
   },
   {
     id: "member-spaces",
@@ -671,6 +672,28 @@ export const PLATFORM_PILLARS: readonly PlatformPillar[] = [
     ctaHref: "#member-spaces",
   },
 ];
+
+export const DEGREE_OPTIONS = ["Bachelor’s", "Master’s"] as const;
+
+export const CONSIDERED_COUNTRIES = [
+  "Germany",
+  "Netherlands",
+  "United Kingdom",
+  "Canada",
+  "Finland",
+  "Australia",
+  "Japan",
+  "Other",
+] as const;
+
+export const SUBJECT_SUGGESTIONS = [
+  "Computer Science",
+  "Engineering",
+  "Arts and design",
+  "Business and Commerce",
+  "Environmental studies",
+  "Public policy",
+] as const;
 
 export function getScreenById(id: string): ScreenDefinition {
   const screen = SCREENS.find((item) => item.id === id);

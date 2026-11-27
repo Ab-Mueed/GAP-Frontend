@@ -8,6 +8,7 @@ import {
   GraduationCapIcon,
   UsersIcon,
 } from "@/components/ui/Icons";
+import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
 import {
   JOURNEY_SECTIONS,
   MENTORS,
@@ -57,9 +58,9 @@ export function HomeHero() {
                 <span>{homeScreen.cta}</span>
                 <ArrowRightIcon className="h-4 w-4" />
               </ButtonLink>
-              <ButtonLink href="#membership-cta" variant="outline" size="lg">
+              <WelcomeTriggerButton variant="outline" size="lg">
                 Start your application
-              </ButtonLink>
+              </WelcomeTriggerButton>
             </div>
 
             <dl className="mt-12 grid grid-cols-2 gap-4 border-t border-border pt-7 sm:grid-cols-4">
