@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { ProgramCard } from "@/components/cards/ProgramCard";
+import { ButtonLink } from "@/components/ui/Button";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { SegmentedTabs, type TabOption } from "@/components/ui/SegmentedTabs";
 import { PROGRAMS, getScreenById } from "@/data/keigap";
@@ -45,12 +47,18 @@ export function ProgramsShowcaseSection() {
         title={programsScreen.title}
         description={programsScreen.description}
         action={
-          <SegmentedTabs
-            ariaLabel="Filter sample programmes by degree level"
-            options={filterOptions}
-            value={filter}
-            onChange={setFilter}
-          />
+          <div className="flex flex-wrap items-center gap-3">
+            <SegmentedTabs
+              ariaLabel="Filter sample programmes by degree level"
+              options={filterOptions}
+              value={filter}
+              onChange={setFilter}
+            />
+            <ButtonLink href="/programs" variant="outline" size="sm">
+              <span>{programsScreen.cta}</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </ButtonLink>
+          </div>
         }
       />
 
