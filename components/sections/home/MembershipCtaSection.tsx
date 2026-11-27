@@ -56,7 +56,7 @@ export function MembershipCtaSection() {
               <ArrowRightIcon className="h-4 w-4" />
             </WelcomeTriggerButton>
             <ButtonLink
-              href="#programmes"
+              href="/#programmes"
               variant="ghost"
               size="lg"
               className="text-white hover:bg-white/10 hover:text-white"

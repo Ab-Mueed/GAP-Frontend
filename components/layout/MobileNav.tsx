@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ButtonLink } from "@/components/ui/Button";
+import { HeaderActions } from "@/components/layout/HeaderActions";
 import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
-import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
 import type { NavItem } from "@/types/keigap";
 
 interface MobileNavProps {
@@ -47,22 +46,11 @@ export function MobileNav({ items }: MobileNavProps) {
               </Link>
             ))}
           </nav>
-          <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
-            <ButtonLink
-              href="#membership-cta"
-              variant="outline"
-              size="md"
-              onClick={() => setOpen(false)}
-            >
-              Sign in
-            </ButtonLink>
-            <WelcomeTriggerButton
-              variant="primary"
-              size="md"
-              onBeforeOpen={() => setOpen(false)}
-            >
-              Start your application
-            </WelcomeTriggerButton>
+          <div className="mt-4 border-t border-border pt-4">
+            <HeaderActions
+              orientation="vertical"
+              onAction={() => setOpen(false)}
+            />
           </div>
         </div>
       ) : null}

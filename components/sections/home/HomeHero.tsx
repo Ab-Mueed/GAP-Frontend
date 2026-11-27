@@ -54,7 +54,7 @@ export function HomeHero() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <ButtonLink href="#programmes" variant="primary" size="lg">
+              <ButtonLink href="/#programmes" variant="primary" size="lg">
                 <span>{homeScreen.cta}</span>
                 <ArrowRightIcon className="h-4 w-4" />
               </ButtonLink>
