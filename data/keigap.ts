@@ -595,7 +595,7 @@ export const JOURNEY_SECTIONS: JourneySectionLabels = {
 };
 
 export const PRIMARY_NAV: readonly NavItem[] = [
-  { label: "Programmes", href: "/#programmes" },
+  { label: "Programmes", href: "/programs" },
   { label: "Mentors", href: "/#mentors" },
   { label: "Member spaces", href: "/#member-spaces" },
   { label: "How it works", href: "/#how-it-works" },
@@ -605,7 +605,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
     heading: "Discover",
     links: [
-      { label: "Programme search", href: "/#programmes" },
+      { label: "Programme search", href: "/programs" },
       { label: "Mentor directory", href: "/#mentors" },
       { label: "Sign in", href: "/signin" },
     ],
@@ -641,7 +641,7 @@ export const PLATFORM_PILLARS: readonly PlatformPillar[] = [
       "Read mentor backgrounds before starting a conversation",
     ],
     ctaLabel: "Find programmes",
-    ctaHref: "/#programmes",
+    ctaHref: "/programs",
   },
   {
     id: "membership",

@@ -97,7 +97,7 @@ export function SignInCard() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/#programmes" variant="primary" size="md">
+            <ButtonLink href="/programs" variant="primary" size="md">
               <span>Explore programmes</span>
               <ArrowRightIcon className="h-4 w-4" />
             </ButtonLink>
