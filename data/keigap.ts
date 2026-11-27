@@ -1,0 +1,685 @@
+import type {
+  FieldLabels,
+  FooterColumn,
+  Journey,
+  JourneySectionLabels,
+  Mentor,
+  NavItem,
+  PlatformPillar,
+  Program,
+  Scholarship,
+  ScreenDefinition,
+  ScreenGroup,
+} from "@/types/keigap";
+
+export const SITE_CONFIG = {
+  version: 1,
+  brand: "keigap",
+  accent: "#215d49",
+  tagline: "From Kashmir to the world.",
+  description:
+    "Find your degree. Meet people who have been there. Build your next step from Kashmir to the world.",
+} as const;
+
+export const SCREENS: readonly ScreenDefinition[] = [
+  {
+    id: "screens",
+    name: "All screens",
+    group: "Studio",
+    title: "A screen for every step",
+    description:
+      "Explore the complete website. Open a screen, try the sample workflow, or customize its content.",
+    cta: "Open screen",
+  },
+  {
+    id: "home",
+    name: "Homepage",
+    group: "Discover",
+    title: "Your next chapter, beyond borders.",
+    description:
+      "Find your degree. Meet people who have been there. Build your next step from Kashmir to the world.",
+    cta: "Find programmes",
+  },
+  {
+    id: "welcome",
+    name: "Welcome dialog",
+    group: "Discover",
+    title: "A first step towards your next chapter.",
+    description:
+      "Create a temporary account and tell us about your plans. You can browse general pages before applying.",
+    cta: "Start your application",
+  },
+  {
+    id: "signin",
+    name: "Sign in",
+    group: "Discover",
+    title: "Welcome back to keigap.",
+    description: "Continue to your account or explore the application process.",
+    cta: "Continue with sample account",
+  },
+  {
+    id: "programs",
+    name: "Programme search",
+    group: "Discover",
+    title: "Find a place to grow.",
+    description:
+      "Explore overseas bachelor’s and master’s pathways. Confirm requirements with the official university.",
+    cta: "Find programmes",
+  },
+  {
+    id: "program",
+    name: "Programme overview",
+    group: "Discover",
+    title: "Computer Science",
+    description:
+      "An illustrative programme starting point. Always confirm the specific programme and intake with the university.",
+    cta: "University website",
+  },
+  {
+    id: "saved",
+    name: "Saved programmes",
+    group: "Discover",
+    title: "Your shortlist",
+    description:
+      "Keep your starting points together as you explore your options.",
+    cta: "Explore programmes",
+  },
+  {
+    id: "mentors",
+    name: "Mentor directory",
+    group: "Discover",
+    title: "A conversation can open a door.",
+    description:
+      "Meet students and alumni who choose to share their experience. All profiles here are fictional examples.",
+    cta: "Create your profile",
+  },
+  {
+    id: "mentor",
+    name: "Mentor profile",
+    group: "Discover",
+    title: "Meet your next connection",
+    description:
+      "Learn about a mentor’s experience before starting a conversation.",
+    cta: "Say hello",
+  },
+  {
+    id: "profile",
+    name: "My profile",
+    group: "Discover",
+    title: "Let’s introduce you.",
+    description:
+      "Choose the profile information you want to display in the community.",
+    cta: "Save profile",
+  },
+  {
+    id: "member-gate",
+    name: "Member access gate",
+    group: "Membership",
+    title: "A head start for permanent members.",
+    description:
+      "Resources, Scholarships, Community and member contact unlock after application approval.",
+    cta: "Start your application",
+  },
+  {
+    id: "application",
+    name: "About you",
+    group: "Membership",
+    title: "Tell us about yourself.",
+    description:
+      "Create your temporary membership and save your application as you go.",
+    cta: "Save and continue",
+  },
+  {
+    id: "academics",
+    name: "Academic details",
+    group: "Membership",
+    title: "Your academic background",
+    description:
+      "Use your current results if you have not graduated. Approval requires a verified academic percentage of at least 75%.",
+    cta: "Save and continue",
+  },
+  {
+    id: "interview",
+    name: "Written questionnaire",
+    group: "Membership",
+    title: "Your written interview",
+    description:
+      "Answer in your own words. Save your answers and return when you are ready.",
+    cta: "Save and continue",
+  },
+  {
+    id: "documents",
+    name: "Academic documents",
+    group: "Membership",
+    title: "Your supporting documents",
+    description:
+      "Add your transcript or latest marksheet. Graduated applicants also need their qualification certificate.",
+    cta: "Review application",
+  },
+  {
+    id: "submit",
+    name: "Review and submit",
+    group: "Membership",
+    title: "Ready for the next step?",
+    description:
+      "Check your answers, documents and declaration before sending the application for review.",
+    cta: "Submit application",
+  },
+  {
+    id: "status",
+    name: "Application status",
+    group: "Membership",
+    title: "Your application",
+    description:
+      "Follow your membership progress and read the reviewer’s feedback.",
+    cta: "Continue application",
+  },
+  {
+    id: "archived",
+    name: "Archived and reapply",
+    group: "Membership",
+    title: "A new attempt starts here.",
+    description:
+      "Read the decision, revise your details and apply again. Rejected evidence has a 30-day retention period.",
+    cta: "Revise and reapply",
+  },
+  {
+    id: "scholarships",
+    name: "Scholarships",
+    group: "Member spaces",
+    title: "Find support for your ambitions.",
+    description:
+      "Start with official funding providers. A listing does not mean an award is currently open.",
+    cta: "Visit official website",
+  },
+  {
+    id: "resources",
+    name: "Resources",
+    group: "Member spaces",
+    title: "Build on the journeys before yours.",
+    description:
+      "Learn from alumni, compare their experiences and find practical resources for your next step.",
+    cta: "Explore the Alumni Library",
+  },
+  {
+    id: "guide",
+    name: "Guide and checklist",
+    group: "Member spaces",
+    title: "Your application, step by step",
+    description:
+      "An eight-step guide to organize your preparation. Progress in this prototype stays in your browser.",
+    cta: "Save checklist",
+  },
+  {
+    id: "alumni",
+    name: "Alumni Library",
+    group: "Member spaces",
+    title: "Someone’s experience. Your head start.",
+    description:
+      "Read sample application journeys shared in the same structure, so you can compare useful details.",
+    cta: "Share your journey",
+  },
+  {
+    id: "story",
+    name: "Alumni journey",
+    group: "Member spaces",
+    title: "A master’s journey in Germany",
+    description:
+      "A fictional example of a structured contribution. This is experience, not current official guidance.",
+    cta: "Compare journeys",
+  },
+  {
+    id: "compare",
+    name: "Compare journeys",
+    group: "Member spaces",
+    title: "Learn from different paths.",
+    description:
+      "Compare two or three published sample journeys using the same sections.",
+    cta: "Choose journeys",
+  },
+  {
+    id: "journey-edit",
+    name: "Contribution editor",
+    group: "Member spaces",
+    title: "Pass your experience forward.",
+    description:
+      "Use the shared template. Save a draft, add redacted materials and submit for review.",
+    cta: "Submit for review",
+  },
+  {
+    id: "journey-files",
+    name: "Alumni attachments",
+    group: "Member spaces",
+    title: "Share a useful starting point.",
+    description:
+      "Add optional redacted CVs, statements or reusable templates you have permission to share.",
+    cta: "Save attachments",
+  },
+  {
+    id: "my-journeys",
+    name: "My contributions",
+    group: "Member spaces",
+    title: "Your shared journeys",
+    description:
+      "Return to drafts and read reviewer feedback on your submitted contributions.",
+    cta: "New journey",
+  },
+  {
+    id: "community",
+    name: "Community questions",
+    group: "Member spaces",
+    title: "Your questions belong here.",
+    description:
+      "From application preparation to student life. Learn together, one conversation at a time.",
+    cta: "Ask a question",
+  },
+  {
+    id: "thread",
+    name: "Discussion thread",
+    group: "Member spaces",
+    title: "A little guidance goes a long way.",
+    description:
+      "Share your experience and keep private identifiers out of the discussion.",
+    cta: "Post reply",
+  },
+  {
+    id: "messages",
+    name: "Private messages",
+    group: "Member spaces",
+    title: "Keep the conversation going.",
+    description:
+      "Try a fictional conversation. Messages in this prototype stay on your device and contact nobody.",
+    cta: "Send message",
+  },
+  {
+    id: "admin-applications",
+    name: "Application queue",
+    group: "Administration",
+    title: "Student applications",
+    description:
+      "Review written answers and academic evidence before deciding membership.",
+    cta: "Review application",
+  },
+  {
+    id: "admin-review",
+    name: "Application review",
+    group: "Administration",
+    title: "Review a student application",
+    description:
+      "Check the result, conversion basis and supporting evidence before approving.",
+    cta: "Approve membership",
+  },
+  {
+    id: "admin-alumni",
+    name: "Alumni review queue",
+    group: "Administration",
+    title: "Review shared experience",
+    description:
+      "Check usefulness, personal information and sharing rights before publication.",
+    cta: "Approve and publish",
+  },
+  {
+    id: "admin-access",
+    name: "Administrator access",
+    group: "Administration",
+    title: "Manage administrator access",
+    description:
+      "Owner-only access management. All changes here affect the sample list only.",
+    cta: "Add administrator",
+  },
+  {
+    id: "imports",
+    name: "Content import review",
+    group: "Planned",
+    title: "From source material to useful resources.",
+    description:
+      "Preview a structured candidate from an approved source, then review before member publication.",
+    cta: "Approve candidate",
+  },
+  {
+    id: "allocation",
+    name: "Cohort and mentor allocation",
+    group: "Planned",
+    title: "Support with room to grow.",
+    description:
+      "Check cohort selection, mentor consent, fit and available capacity.",
+    cta: "Reserve assignment",
+  },
+  {
+    id: "plan",
+    name: "Preparation plan",
+    group: "Planned",
+    title: "Your preparation, in one place.",
+    description:
+      "Work on research, exams and documents in parallel, with mentor feedback.",
+    cta: "Add task",
+  },
+  {
+    id: "tracker",
+    name: "Applications and outcomes",
+    group: "Planned",
+    title: "Every application has its own story.",
+    description:
+      "Track submissions, funding outcomes and fee support separately.",
+    cta: "Add application",
+  },
+  {
+    id: "notifications",
+    name: "Notification centre",
+    group: "Planned",
+    title: "Stay close to your next step.",
+    description:
+      "Illustrative delivery states. A delayed notification does not undo an approved decision.",
+    cta: "Mark all read",
+  },
+  {
+    id: "chatbot",
+    name: "Guidance chatbot",
+    group: "Planned",
+    title: "A little clarity, when you need it.",
+    description:
+      "A scripted prototype using approved sample guides. No AI service is connected.",
+    cta: "Ask a question",
+  },
+] as const;
+
+export const FIELD_LABELS: FieldLabels = {
+  name: "Full name",
+  location: "Home city or district",
+  phone: "Phone (optional)",
+  degree: "Intended degree",
+  subject: "Intended subject",
+  countries: "Countries you are considering",
+  qualification: "Latest qualification",
+  institution: "School or university",
+  score: "Score achieved",
+  scale: "Grading scale",
+  graduation: "Expected graduation date",
+  equivalent: "Institution’s equivalent percentage",
+  basis: "Official conversion basis",
+  bio: "A short introduction",
+  university: "University",
+  country: "Country",
+};
+
+export const PROGRAMS: readonly Program[] = [
+  {
+    id: "twente",
+    name: "Computer Science",
+    university: "University of Twente",
+    country: "Netherlands",
+    degree: "Master’s",
+    subject: "Technology",
+    url: "https://www.utwente.nl/en/education/master/",
+  },
+  {
+    id: "edinburgh",
+    name: "Computer Science",
+    university: "University of Edinburgh",
+    country: "United Kingdom",
+    degree: "Bachelor’s",
+    subject: "Technology",
+    url: "https://www.ed.ac.uk/studying/undergraduate",
+  },
+  {
+    id: "aalto",
+    name: "Design",
+    university: "Aalto University",
+    country: "Finland",
+    degree: "Master’s",
+    subject: "Arts and design",
+    url: "https://www.aalto.fi/en/study-at-aalto",
+  },
+  {
+    id: "melbourne",
+    name: "Commerce",
+    university: "University of Melbourne",
+    country: "Australia",
+    degree: "Bachelor’s",
+    subject: "Business",
+    url: "https://study.unimelb.edu.au/",
+  },
+] as const;
+
+export const MENTORS: readonly Mentor[] = [
+  {
+    id: "m1",
+    name: "Zoya Mir",
+    country: "Germany",
+    university: "Technical University of Munich",
+    degree: "Master’s",
+    subject: "Computer science",
+    bio: "Fictional mentor profile. Happy to share an example of how to organize your shortlist.",
+    capacity: 3,
+    max: 5,
+  },
+  {
+    id: "m2",
+    name: "Sameer Khan",
+    country: "Netherlands",
+    university: "University of Twente",
+    degree: "Master’s",
+    subject: "Engineering",
+    bio: "Fictional mentor profile. Interested in supporting students with application planning.",
+    capacity: 2,
+    max: 4,
+  },
+  {
+    id: "m3",
+    name: "Inaya Dar",
+    country: "Canada",
+    university: "University of British Columbia",
+    degree: "Bachelor’s",
+    subject: "Environmental studies",
+    bio: "Fictional mentor profile. Sharing sample advice on researching programmes.",
+    capacity: 4,
+    max: 4,
+  },
+] as const;
+
+export const SCHOLARSHIPS: readonly Scholarship[] = [
+  {
+    name: "DAAD funding directory",
+    country: "Germany",
+    description:
+      "Official scholarships and funding information for study in Germany.",
+    url: "https://www.daad.de/en/studying-in-germany/scholarships/",
+  },
+  {
+    name: "Chevening Scholarships",
+    country: "United Kingdom",
+    description: "Official eligibility and application guidance for Chevening.",
+    url: "https://www.chevening.org/scholarships/",
+  },
+  {
+    name: "Erasmus Mundus Joint Masters",
+    country: "Europe",
+    description: "Official information on joint master’s opportunities.",
+    url: "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+  },
+  {
+    name: "MEXT Scholarships",
+    country: "Japan",
+    description: "Official Japanese Government scholarship pathways.",
+    url: "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+  },
+] as const;
+
+export const JOURNEYS: readonly Journey[] = [
+  {
+    id: "j1",
+    title: "A master’s journey in Germany",
+    author: "Anonymous sample alumnus",
+    country: "Germany",
+    university: "Technical University of Munich",
+    degree: "Master’s",
+    subject: "Computer science",
+    intake: "2025 example",
+    background:
+      "I began with a computing degree and wanted to explore research.",
+    shortlist:
+      "I compared modules, research fit and living costs before shortlisting.",
+    timeline:
+      "I worked backwards from the official deadlines and asked referees early.",
+    application:
+      "I prepared transcripts, references and a statement in my own voice.",
+    funding:
+      "I researched official funding providers and made a backup budget.",
+    costs:
+      "Illustrative experience only. Record actual amounts with currency and year.",
+    arrival:
+      "I researched housing and visa instructions using official sources.",
+    lessons:
+      "A clear checklist and early feedback helped me avoid rushed decisions.",
+  },
+  {
+    id: "j2",
+    title: "Finding a path in the Netherlands",
+    author: "Sample alumnus",
+    country: "Netherlands",
+    university: "University of Twente",
+    degree: "Master’s",
+    subject: "Engineering",
+    intake: "2025 example",
+    background:
+      "I wanted to connect engineering study with practical projects.",
+    shortlist:
+      "Course content and project opportunities shaped my decisions.",
+    timeline:
+      "I used weekly preparation targets and checked deadlines regularly.",
+    application:
+      "I asked a mentor for feedback and kept document versions organized.",
+    funding:
+      "I checked award eligibility separately from programme eligibility.",
+    costs:
+      "I budgeted for housing and setup costs. These are sample reflections.",
+    arrival: "I researched accommodation before accepting an offer.",
+    lessons:
+      "Ask specific questions and keep copies of each submitted document.",
+  },
+  {
+    id: "j3",
+    title: "An undergraduate starting point in Canada",
+    author: "Sample student",
+    country: "Canada",
+    university: "University of British Columbia",
+    degree: "Bachelor’s",
+    subject: "Environmental studies",
+    intake: "2025 example",
+    background:
+      "I applied while completing school and used my latest marksheets.",
+    shortlist:
+      "I compared entry requirements, subjects and affordability.",
+    timeline: "I allowed time for school records and references.",
+    application: "I checked instructions carefully for each programme.",
+    funding: "I kept a separate scholarship deadline list.",
+    costs:
+      "Use official tuition and realistic living-cost research for your own plan.",
+    arrival:
+      "I reviewed official study-permit and university arrival guidance.",
+    lessons:
+      "Start from verified requirements rather than assuming every university is the same.",
+  },
+] as const;
+
+export const JOURNEY_SECTIONS: JourneySectionLabels = {
+  background: "Starting point",
+  shortlist: "University shortlist",
+  timeline: "Preparation and timeline",
+  application: "Applications and documents",
+  funding: "Scholarships and funding",
+  costs: "Costs and budgeting",
+  arrival: "Visa housing and settling in",
+  lessons: "Lessons and advice",
+};
+
+export const PRIMARY_NAV: readonly NavItem[] = [
+  { label: "Programmes", href: "#programmes" },
+  { label: "Mentors", href: "#mentors" },
+  { label: "Member spaces", href: "#member-spaces" },
+  { label: "How it works", href: "#how-it-works" },
+];
+
+export const FOOTER_COLUMNS: readonly FooterColumn[] = [
+  {
+    heading: "Discover",
+    links: [
+      { label: "Programme search", href: "#programmes" },
+      { label: "Mentor directory", href: "#mentors" },
+      { label: "Your shortlist", href: "#programmes" },
+    ],
+  },
+  {
+    heading: "Membership",
+    links: [
+      { label: "How membership works", href: "#how-it-works" },
+      { label: "Academic requirements", href: "#how-it-works" },
+      { label: "Start application", href: "#membership-cta" },
+    ],
+  },
+  {
+    heading: "Member spaces",
+    links: [
+      { label: "Scholarships", href: "#member-spaces" },
+      { label: "Alumni Library", href: "#member-spaces" },
+      { label: "Eight-step checklist", href: "#member-spaces" },
+    ],
+  },
+];
+
+export const PLATFORM_PILLARS: readonly PlatformPillar[] = [
+  {
+    id: "discover",
+    badge: "01 · Discover",
+    title: "Explore degrees and mentors",
+    description:
+      "Browse overseas bachelor’s and master’s starting points and meet students or alumni who share practical experience.",
+    highlights: [
+      "Compare destinations across Europe, UK, Australia, and North America",
+      "Save programmes to build your personal shortlist",
+      "Read mentor backgrounds before starting a conversation",
+    ],
+    ctaLabel: "Find programmes",
+    ctaHref: "#programmes",
+  },
+  {
+    id: "membership",
+    badge: "02 · Membership",
+    title: "Apply with clarity and save as you go",
+    description:
+      "Create a temporary account, complete your academic record and written questionnaire, and upload transcripts for review.",
+    highlights: [
+      "Requires a verified academic percentage of at least 75%",
+      "Save drafts across academic details, interview, and documents",
+      "Track review status and transparent feedback",
+    ],
+    ctaLabel: "Start your application",
+    ctaHref: "#membership-cta",
+  },
+  {
+    id: "member-spaces",
+    badge: "03 · Member spaces",
+    title: "Unlock resources, funding, and alumni",
+    description:
+      "Approved permanent members unlock curated scholarships, an eight-step checklist, community Q&A, and the Alumni Library.",
+    highlights: [
+      "Official funding directories from DAAD, Chevening, Erasmus & MEXT",
+      "Compare structured journeys across eight identical sections",
+      "Ask questions and learn together in moderated threads",
+    ],
+    ctaLabel: "Explore member spaces",
+    ctaHref: "#member-spaces",
+  },
+];
+
+export function getScreenById(id: string): ScreenDefinition {
+  const screen = SCREENS.find((item) => item.id === id);
+  if (!screen) {
+    throw new Error(`Unknown screen id: ${id}`);
+  }
+  return screen;
+}
+
+export function getScreensByGroup(group: ScreenGroup): ScreenDefinition[] {
+  return SCREENS.filter((item) => item.group === group);
+}
