@@ -1,0 +1,118 @@
+export type ScreenGroup =
+  | "Studio"
+  | "Discover"
+  | "Membership"
+  | "Member spaces"
+  | "Administration"
+  | "Planned";
+
+export interface ScreenDefinition {
+  id: string;
+  name: string;
+  group: ScreenGroup;
+  title: string;
+  description: string;
+  cta: string;
+}
+
+export type DegreeLevel = "Bachelor’s" | "Master’s";
+
+export interface Program {
+  id: string;
+  name: string;
+  university: string;
+  country: string;
+  degree: DegreeLevel;
+  subject: string;
+  url: string;
+}
+
+export interface Mentor {
+  id: string;
+  name: string;
+  country: string;
+  university: string;
+  degree: DegreeLevel;
+  subject: string;
+  bio: string;
+  capacity: number;
+  max: number;
+}
+
+export interface Scholarship {
+  name: string;
+  country: string;
+  description: string;
+  url: string;
+}
+
+export type JourneySectionKey =
+  | "background"
+  | "shortlist"
+  | "timeline"
+  | "application"
+  | "funding"
+  | "costs"
+  | "arrival"
+  | "lessons";
+
+export interface Journey {
+  id: string;
+  title: string;
+  author: string;
+  country: string;
+  university: string;
+  degree: DegreeLevel;
+  subject: string;
+  intake: string;
+  background: string;
+  shortlist: string;
+  timeline: string;
+  application: string;
+  funding: string;
+  costs: string;
+  arrival: string;
+  lessons: string;
+}
+
+export type JourneySectionLabels = Record<JourneySectionKey, string>;
+
+export type FieldLabels = Record<
+  | "name"
+  | "location"
+  | "phone"
+  | "degree"
+  | "subject"
+  | "countries"
+  | "qualification"
+  | "institution"
+  | "score"
+  | "scale"
+  | "graduation"
+  | "equivalent"
+  | "basis"
+  | "bio"
+  | "university"
+  | "country",
+  string
+>;
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface FooterColumn {
+  heading: string;
+  links: NavItem[];
+}
+
+export interface PlatformPillar {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+  highlights: string[];
+  ctaLabel: string;
+  ctaHref: string;
+}
