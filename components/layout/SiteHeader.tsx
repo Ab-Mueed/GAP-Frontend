@@ -3,6 +3,7 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
 import { PRIMARY_NAV } from "@/data/keigap";
 
 /**
@@ -34,9 +35,9 @@ export function SiteHeader() {
             <ButtonLink href="#membership-cta" variant="ghost" size="sm">
               Sign in
             </ButtonLink>
-            <ButtonLink href="#membership-cta" variant="primary" size="sm">
+            <WelcomeTriggerButton variant="primary" size="sm">
               Start application
-            </ButtonLink>
+            </WelcomeTriggerButton>
           </div>
 
           <MobileNav items={PRIMARY_NAV} />

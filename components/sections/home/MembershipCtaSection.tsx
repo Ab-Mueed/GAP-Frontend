@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
 import { Section } from "@/components/ui/Section";
+import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
 import { getScreenById } from "@/data/keigap";
 
 const ELIGIBILITY_HIGHLIGHTS = [
@@ -50,10 +51,10 @@ export function MembershipCtaSection() {
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end">
-            <ButtonLink href="#how-it-works" variant="inverted" size="lg">
+            <WelcomeTriggerButton variant="inverted" size="lg">
               <span>{gateScreen.cta}</span>
               <ArrowRightIcon className="h-4 w-4" />
-            </ButtonLink>
+            </WelcomeTriggerButton>
             <ButtonLink
               href="#programmes"
               variant="ghost"

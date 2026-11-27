@@ -115,4 +115,14 @@ export interface PlatformPillar {
   highlights: string[];
   ctaLabel: string;
   ctaHref: string;
+  ctaAction?: "welcome";
+}
+
+export interface WelcomeDraft {
+  name: string;
+  location: string;
+  degree: DegreeLevel;
+  subject: string;
+  countries: string[];
+  updatedAt: string;
 }

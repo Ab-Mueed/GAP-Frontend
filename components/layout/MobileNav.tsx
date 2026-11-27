@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
+import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
 import type { NavItem } from "@/types/keigap";
 
 interface MobileNavProps {
@@ -55,14 +56,13 @@ export function MobileNav({ items }: MobileNavProps) {
             >
               Sign in
             </ButtonLink>
-            <ButtonLink
-              href="#membership-cta"
+            <WelcomeTriggerButton
               variant="primary"
               size="md"
-              onClick={() => setOpen(false)}
+              onBeforeOpen={() => setOpen(false)}
             >
               Start your application
-            </ButtonLink>
+            </WelcomeTriggerButton>
           </div>
         </div>
       ) : null}
