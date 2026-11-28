@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { ProgramCard } from "@/components/cards/ProgramCard";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SelectInput, TextInput } from "@/components/ui/FormField";
 import { BookmarkIcon, SearchIcon } from "@/components/ui/Icons";
@@ -168,6 +168,10 @@ export function ProgramSearchExplorer() {
               <BookmarkIcon filled={savedOnly} className="h-3.5 w-3.5" />
               <span>Shortlist ({savedIds.length})</span>
             </button>
+
+            <ButtonLink href="/saved" variant="outline" size="sm">
+              Open shortlist
+            </ButtonLink>
 
             {hasActiveFilters ? (
               <Button
