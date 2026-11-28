@@ -17,7 +17,7 @@ export function MentorsShowcaseSection() {
         title={mentorsScreen.title}
         description={mentorsScreen.description}
         action={
-          <ButtonLink href="#membership-cta" variant="outline" size="md">
+          <ButtonLink href="/mentors" variant="outline" size="md">
             <span>{mentorsScreen.cta}</span>
             <ArrowRightIcon className="h-4 w-4" />
           </ButtonLink>

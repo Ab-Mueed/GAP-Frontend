@@ -58,6 +58,12 @@ export default async function ProgramOverviewPage(
           eyebrow="People who have been there"
           title="Mentors with related experience"
           description="Sample mentor profiles matching this degree level, subject area, or destination."
+          action={
+            <ButtonLink href="/mentors" variant="outline" size="sm">
+              <span>Mentor directory</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </ButtonLink>
+          }
         />
         <div className="grid gap-6 md:grid-cols-3">
           {relatedMentors.map((mentor) => (
