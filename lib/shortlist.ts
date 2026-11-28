@@ -67,6 +67,18 @@ export function toggleShortlistProgram(programId: string): void {
   }
 }
 
+export function clearShortlist(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(SHORTLIST_STORAGE_KEY);
+    cachedRaw = null;
+    cachedIds = EMPTY_LIST;
+    window.dispatchEvent(new Event(SHORTLIST_EVENT));
+  } catch {
+    // Ignore storage quota restrictions
+  }
+}
+
 /**
  * Hydration-safe reactive hook returning shortlisted programme IDs.
  */

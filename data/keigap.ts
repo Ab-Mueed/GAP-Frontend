@@ -596,6 +596,7 @@ export const JOURNEY_SECTIONS: JourneySectionLabels = {
 
 export const PRIMARY_NAV: readonly NavItem[] = [
   { label: "Programmes", href: "/programs" },
+  { label: "Shortlist", href: "/saved" },
   { label: "Mentors", href: "/#mentors" },
   { label: "Member spaces", href: "/#member-spaces" },
   { label: "How it works", href: "/#how-it-works" },
@@ -606,6 +607,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     heading: "Discover",
     links: [
       { label: "Programme search", href: "/programs" },
+      { label: "Your shortlist", href: "/saved" },
       { label: "Mentor directory", href: "/#mentors" },
       { label: "Sign in", href: "/signin" },
     ],
