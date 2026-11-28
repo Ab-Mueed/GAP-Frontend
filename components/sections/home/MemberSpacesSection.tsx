@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { JourneyCard } from "@/components/cards/JourneyCard";
 import { ScholarshipCard } from "@/components/cards/ScholarshipCard";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
-import { LockIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, LockIcon } from "@/components/ui/Icons";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { SegmentedTabs, type TabOption } from "@/components/ui/SegmentedTabs";
 import {
@@ -65,11 +66,18 @@ export function MemberSpacesSection() {
 
   return (
     <Section id="member-spaces">
-      <div className="mb-4 flex items-center gap-2">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
         <Badge variant="neutral">
           <LockIcon className="h-3.5 w-3.5 text-brand" />
           <span>Preview of Member Spaces</span>
         </Badge>
+        <Link
+          href="/member-gate"
+          className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:text-brand-hover"
+        >
+          <span>How permanent access works</span>
+          <ArrowRightIcon className="h-3.5 w-3.5" />
+        </Link>
       </div>
 
       <SectionHeader

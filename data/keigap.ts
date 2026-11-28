@@ -598,8 +598,8 @@ export const PRIMARY_NAV: readonly NavItem[] = [
   { label: "Programmes", href: "/programs" },
   { label: "Shortlist", href: "/saved" },
   { label: "Mentors", href: "/mentors" },
+  { label: "Membership", href: "/member-gate" },
   { label: "Member spaces", href: "/#member-spaces" },
-  { label: "How it works", href: "/#how-it-works" },
 ];
 
 export const FOOTER_COLUMNS: readonly FooterColumn[] = [
@@ -615,8 +615,8 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
     heading: "Membership",
     links: [
+      { label: "Member access gate", href: "/member-gate" },
       { label: "How membership works", href: "/#how-it-works" },
-      { label: "Academic requirements", href: "/#how-it-works" },
       { label: "Start application", href: "/welcome" },
     ],
   },
