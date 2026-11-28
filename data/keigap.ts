@@ -758,3 +758,31 @@ export function getRelatedJourneysForProgram(program: Program): Journey[] {
   );
   return matched.length > 0 ? matched.slice(0, 3) : JOURNEYS.slice(0, 3);
 }
+
+export function getMentorById(id: string): Mentor | undefined {
+  return MENTORS.find((item) => item.id === id);
+}
+
+export function getRelatedMentors(current: Mentor): Mentor[] {
+  return MENTORS.filter((item) => item.id !== current.id);
+}
+
+export function getRelatedProgramsForMentor(mentor: Mentor): Program[] {
+  const matched = PROGRAMS.filter(
+    (program) =>
+      program.country === mentor.country ||
+      program.degree === mentor.degree ||
+      mentor.subject.toLowerCase().includes(program.subject.toLowerCase())
+  );
+  return matched.length > 0 ? matched.slice(0, 3) : PROGRAMS.slice(0, 3);
+}
+
+export function getRelatedJourneysForMentor(mentor: Mentor): Journey[] {
+  const matched = JOURNEYS.filter(
+    (journey) =>
+      journey.country === mentor.country ||
+      journey.university === mentor.university ||
+      journey.subject.toLowerCase() === mentor.subject.toLowerCase()
+  );
+  return matched.length > 0 ? matched.slice(0, 2) : JOURNEYS.slice(0, 2);
+}

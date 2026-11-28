@@ -1,29 +1,27 @@
+import Link from "next/link";
+import { MentorCapacityMeter } from "@/components/mentors/MentorCapacityMeter";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
-import { GraduationCapIcon, MapPinIcon } from "@/components/ui/Icons";
-import { cn } from "@/lib/utils";
+import {
+  ArrowRightIcon,
+  GraduationCapIcon,
+  MapPinIcon,
+} from "@/components/ui/Icons";
+import { getInitials } from "@/lib/utils";
 import type { Mentor } from "@/types/keigap";
 
 interface MentorCardProps {
   mentor: Mentor;
 }
 
-function getInitials(name: string): string {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
-}
-
 /**
  * Reusable mentor directory card displaying academic background,
- * mentoring capacity, and sample profile context.
+ * mentoring capacity, and link to the mentor's profile page.
  */
 export function MentorCard({ mentor }: MentorCardProps) {
   const isAtCapacity = mentor.capacity >= mentor.max;
   const slotsAvailable = Math.max(0, mentor.max - mentor.capacity);
+  const profileHref = `/mentors/${mentor.id}`;
 
   return (
     <Card interactive>
@@ -38,7 +36,12 @@ export function MentorCard({ mentor }: MentorCardProps) {
             </div>
             <div>
               <h3 className="text-base font-semibold tracking-tight text-foreground">
-                {mentor.name}
+                <Link
+                  href={profileHref}
+                  className="transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  {mentor.name}
+                </Link>
               </h3>
               <p className="text-xs font-medium text-muted">
                 {mentor.degree} · {mentor.subject}
@@ -69,25 +72,19 @@ export function MentorCard({ mentor }: MentorCardProps) {
       </CardContent>
 
       <CardFooter>
-        <div className="flex w-full items-center justify-between gap-3">
-          <span className="text-xs text-muted">
-            Cohort capacity: {mentor.capacity}/{mentor.max}
-          </span>
-          <div
-            aria-label={`${mentor.capacity} of ${mentor.max} cohort places filled`}
-            className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-subtle"
-          >
-            <div
-              className={cn(
-                "h-full rounded-full transition-all",
-                isAtCapacity ? "bg-muted" : "bg-brand"
-              )}
-              style={{
-                width: `${Math.min(100, Math.round((mentor.capacity / mentor.max) * 100))}%`,
-              }}
-            />
-          </div>
-        </div>
+        <MentorCapacityMeter
+          capacity={mentor.capacity}
+          max={mentor.max}
+          label={`${mentor.capacity}/${mentor.max} places`}
+          barWidthClass="w-16"
+        />
+        <Link
+          href={profileHref}
+          className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:text-brand-hover"
+        >
+          <span>View profile</span>
+          <ArrowRightIcon className="h-3.5 w-3.5" />
+        </Link>
       </CardFooter>
     </Card>
   );
