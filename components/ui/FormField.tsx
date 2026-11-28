@@ -1,4 +1,9 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from "react";
 import { cn } from "@/lib/utils";
 
 interface FormFieldProps {
@@ -94,5 +99,30 @@ export function SelectInput({
     >
       {children}
     </select>
+  );
+}
+
+interface TextareaInputProps
+  extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  hasError?: boolean;
+}
+
+export function TextareaInput({
+  hasError = false,
+  className,
+  rows = 4,
+  ...props
+}: TextareaInputProps) {
+  return (
+    <textarea
+      rows={rows}
+      className={cn(
+        CONTROL_BASE_CLASSES,
+        "resize-y",
+        hasError && "border-red-600 focus:border-red-600 focus:outline-red-600/20",
+        className
+      )}
+      {...props}
+    />
   );
 }

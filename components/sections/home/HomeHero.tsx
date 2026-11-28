@@ -112,7 +112,10 @@ export function HomeHero() {
                   </p>
                 </Link>
 
-                <div className="rounded-2xl border border-border bg-background p-4">
+                <Link
+                  href={`/mentors/${featuredMentor.id}`}
+                  className="block rounded-2xl border border-border bg-background p-4 transition-colors hover:border-brand-border"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 text-xs font-semibold text-brand">
                       <UsersIcon className="h-4 w-4" />
@@ -128,7 +131,7 @@ export function HomeHero() {
                   <p className="mt-0.5 text-xs text-muted">
                     {featuredMentor.country} · {featuredMentor.subject}
                   </p>
-                </div>
+                </Link>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-2xl bg-brand-soft p-3.5 text-brand">
