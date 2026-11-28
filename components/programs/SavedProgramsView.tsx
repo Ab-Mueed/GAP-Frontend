@@ -101,7 +101,7 @@ export function SavedProgramsView() {
               <span>Start your application</span>
               <ArrowRightIcon className="h-4 w-4" />
             </WelcomeTriggerButton>
-            <ButtonLink href="/#mentors" variant="outline" size="md">
+            <ButtonLink href="/mentors" variant="outline" size="md">
               Ask a mentor
             </ButtonLink>
           </div>
