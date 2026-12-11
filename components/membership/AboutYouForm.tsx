@@ -21,6 +21,7 @@ import {
   useHasHydrated,
 } from "@/lib/application";
 import { useSampleSession } from "@/lib/session";
+import { formatDateTime } from "@/lib/utils";
 import type { AboutYouDetails, SampleAccount } from "@/types/keigap";
 
 type FieldErrorKey = "name" | "location" | "phone" | "subject" | "countries";
@@ -98,16 +99,6 @@ function trimDetails(details: AboutYouDetails): AboutYouDetails {
   };
 }
 
-function formatSavedTime(iso: string): string {
-  const date = new Date(iso);
-  return Number.isNaN(date.getTime())
-    ? ""
-    : date.toLocaleString(undefined, {
-        dateStyle: "medium",
-        timeStyle: "short",
-      });
-}
-
 /**
  * Membership step 1: About you. Waits for hydration because its initial
  * values come from localStorage.
@@ -145,7 +136,7 @@ function AboutYouFormInner() {
   );
 
   const isStepComplete = draft?.completedSteps.includes("application") ?? false;
-  const savedAt = draft?.updatedAt ? formatSavedTime(draft.updatedAt) : "";
+  const savedAt = draft?.updatedAt ? formatDateTime(draft.updatedAt) : "";
 
   function updateField<K extends keyof AboutYouDetails>(
     key: K,
@@ -238,8 +229,8 @@ function AboutYouFormInner() {
             >
               Edit details
             </Button>
-            <ButtonLink href="/member-gate" variant="primary" size="md">
-              <span>Back to membership overview</span>
+            <ButtonLink href="/status" variant="primary" size="md">
+              <span>View application status</span>
               <ArrowRightIcon className="h-4 w-4" />
             </ButtonLink>
           </div>

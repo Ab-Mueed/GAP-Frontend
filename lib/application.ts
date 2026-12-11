@@ -1,10 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { APPLICATION_STEP_HREFS, APPLICATION_STEP_IDS } from "@/data/keigap";
 import type {
   AboutYouDetails,
   ApplicationDraft,
+  ApplicationReviewState,
   ApplicationStepId,
+  MembershipTier,
   WelcomeDraft,
 } from "@/types/keigap";
 
@@ -139,4 +142,38 @@ export function useHasHydrated(): boolean {
     () => true,
     () => false
   );
+}
+
+/**
+ * Where "Continue application" should go: the first unfinished step that has
+ * a page, otherwise the first step.
+ */
+export function getContinueHref(
+  completedSteps: readonly ApplicationStepId[]
+): string {
+  const nextStep = APPLICATION_STEP_IDS.find(
+    (id) => !completedSteps.includes(id) && APPLICATION_STEP_HREFS[id]
+  );
+  return (
+    (nextStep && APPLICATION_STEP_HREFS[nextStep]) ??
+    APPLICATION_STEP_HREFS.application ??
+    "/application"
+  );
+}
+
+/**
+ * Derives where the visitor is in the review process. An approved sample
+ * member is always approved; otherwise a completed submit step means the
+ * application is under review.
+ */
+export function getReviewState(
+  draft: ApplicationDraft | null,
+  tier: MembershipTier | undefined
+): ApplicationReviewState {
+  if (tier === "Permanent member") return "approved";
+  if (!draft || (!draft.aboutYou && draft.completedSteps.length === 0)) {
+    return "not-started";
+  }
+  if (draft.completedSteps.includes("submit")) return "under-review";
+  return "draft";
 }

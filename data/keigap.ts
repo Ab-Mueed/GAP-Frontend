@@ -8,6 +8,7 @@ import type {
   NavItem,
   PlatformPillar,
   Program,
+  ReviewFeedback,
   SampleAccount,
   Scholarship,
   ScreenDefinition,
@@ -620,6 +621,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: "How membership works", href: "/#how-it-works" },
       { label: "Start application", href: "/welcome" },
       { label: "About you", href: "/application" },
+      { label: "Application status", href: "/status" },
     ],
   },
   {
@@ -692,6 +694,19 @@ export const APPLICATION_STEP_HREFS: Partial<Record<ApplicationStepId, string>> 
   {
     application: "/application",
   };
+
+/** Fictional reviewer feedback shown to the approved sample member. */
+export const SAMPLE_REVIEW_FEEDBACK: ReviewFeedback = {
+  reviewer: "Membership review team (sample)",
+  decision: "Approved · Permanent member",
+  summary:
+    "Thank you for a clear and thoughtful application. Your academic evidence meets the 75% requirement and your written answers show a well-researched plan.",
+  notes: [
+    "Verified academic percentage confirmed against your official marksheet.",
+    "Written questionnaire answers were specific and in your own words.",
+    "Keep your document versions organised as you start university applications.",
+  ],
+};
 
 export const DEGREE_OPTIONS = ["Bachelor’s", "Master’s"] as const;
 

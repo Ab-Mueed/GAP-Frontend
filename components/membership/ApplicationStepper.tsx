@@ -12,7 +12,8 @@ import { cn } from "@/lib/utils";
 import type { ApplicationStepId } from "@/types/keigap";
 
 interface ApplicationStepperProps {
-  currentStep: ApplicationStepId;
+  /** The step being edited on this page; omit on overview pages. */
+  currentStep?: ApplicationStepId;
   className?: string;
 }
 

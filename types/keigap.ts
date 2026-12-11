@@ -159,3 +159,16 @@ export interface ApplicationDraft {
   completedSteps: ApplicationStepId[];
   updatedAt: string;
 }
+
+export type ApplicationReviewState =
+  | "not-started"
+  | "draft"
+  | "under-review"
+  | "approved";
+
+export interface ReviewFeedback {
+  reviewer: string;
+  decision: string;
+  summary: string;
+  notes: string[];
+}
