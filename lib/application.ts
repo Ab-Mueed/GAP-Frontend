@@ -92,6 +92,19 @@ export function saveAboutYou(
   return next;
 }
 
+/**
+ * Starts a new application attempt prefilled with earlier About you details.
+ * No step is marked complete, so the applicant reviews everything again.
+ */
+export function startReapplication(aboutYou: AboutYouDetails): void {
+  if (typeof window === "undefined") return;
+  writeApplicationDraft({
+    aboutYou,
+    completedSteps: [],
+    updatedAt: new Date().toISOString(),
+  });
+}
+
 export function clearApplicationDraft(): void {
   if (typeof window === "undefined") return;
   try {

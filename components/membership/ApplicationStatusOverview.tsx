@@ -319,6 +319,23 @@ export function ApplicationStatusOverview() {
             })}
           </ol>
         </Card>
+
+        <Card padding="md" className="bg-surface-subtle/65">
+          <p className="text-sm font-medium text-foreground">
+            Applied before?
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-muted">
+            Read an earlier decision, see what to revise and start a new
+            attempt.
+          </p>
+          <Link
+            href="/archived"
+            className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:text-brand-hover"
+          >
+            <span>Archived and reapply</span>
+            <ArrowRightIcon className="h-3.5 w-3.5" />
+          </Link>
+        </Card>
       </aside>
     </div>
   );

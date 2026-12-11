@@ -172,3 +172,22 @@ export interface ReviewFeedback {
   summary: string;
   notes: string[];
 }
+
+export interface ArchivedEvidence {
+  name: string;
+  kind: string;
+}
+
+export interface ArchivedApplication {
+  id: string;
+  attempt: number;
+  decision: string;
+  /** Sample only: how long ago the decision was made, so dates stay current. */
+  decidedDaysAgo: number;
+  reviewer: string;
+  summary: string;
+  reasons: string[];
+  revisions: string[];
+  aboutYou: AboutYouDetails;
+  evidence: ArchivedEvidence[];
+}
