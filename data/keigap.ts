@@ -1,4 +1,5 @@
 import type {
+  ApplicationStepId,
   FieldLabels,
   FooterColumn,
   Journey,
@@ -618,6 +619,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: "Member access gate", href: "/member-gate" },
       { label: "How membership works", href: "/#how-it-works" },
       { label: "Start application", href: "/welcome" },
+      { label: "About you", href: "/application" },
     ],
   },
   {
@@ -675,6 +677,21 @@ export const PLATFORM_PILLARS: readonly PlatformPillar[] = [
     ctaHref: "/#member-spaces",
   },
 ];
+
+/** Ordered membership application steps; each id matches a screen and route. */
+export const APPLICATION_STEP_IDS: readonly ApplicationStepId[] = [
+  "application",
+  "academics",
+  "interview",
+  "documents",
+  "submit",
+];
+
+/** Routes for application steps that have been built so far. */
+export const APPLICATION_STEP_HREFS: Partial<Record<ApplicationStepId, string>> =
+  {
+    application: "/application",
+  };
 
 export const DEGREE_OPTIONS = ["Bachelor’s", "Master’s"] as const;
 

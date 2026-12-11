@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { ChipSelect } from "@/components/ui/ChipSelect";
 import { Dialog } from "@/components/ui/Dialog";
 import { FormField, TextInput } from "@/components/ui/FormField";
@@ -14,9 +14,8 @@ import {
   SUBJECT_SUGGESTIONS,
   getScreenById,
 } from "@/data/keigap";
+import { WELCOME_DRAFT_STORAGE_KEY, readWelcomeDraft } from "@/lib/application";
 import type { DegreeLevel, WelcomeDraft } from "@/types/keigap";
-
-const STORAGE_KEY = "keigap_welcome_draft_v1";
 
 interface WelcomeFormState {
   name: string;
@@ -41,35 +40,32 @@ const NEXT_STEPS = [
   "Academic documents",
 ] as const;
 
-function readStoredDraft(): WelcomeDraft | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as WelcomeDraft;
-    return parsed && typeof parsed.name === "string" ? parsed : null;
-  } catch {
-    return null;
-  }
-}
-
 interface WelcomeDialogProps {
   open: boolean;
   onClose: () => void;
+  /**
+   * Whether following an in-dialog link should call onClose. Disable it when
+   * onClose itself navigates (as on /welcome), so the two don't race.
+   */
+  closeOnNavigate?: boolean;
 }
 
 /**
  * Welcome dialog matching the Discover -> welcome screen specification.
  * Collects initial temporary account details & study plans with local draft persistence.
  */
-export function WelcomeDialog({ open, onClose }: WelcomeDialogProps) {
+export function WelcomeDialog({
+  open,
+  onClose,
+  closeOnNavigate = true,
+}: WelcomeDialogProps) {
   const welcomeScreen = getScreenById("welcome");
 
   const [savedDraft, setSavedDraft] = useState<WelcomeDraft | null>(() =>
-    readStoredDraft()
+    readWelcomeDraft()
   );
   const [form, setForm] = useState<WelcomeFormState>(() => {
-    const existing = readStoredDraft();
+    const existing = readWelcomeDraft();
     if (!existing) return DEFAULT_FORM;
     return {
       name: existing.name,
@@ -127,7 +123,10 @@ export function WelcomeDialog({ open, onClose }: WelcomeDialogProps) {
     };
 
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+      window.localStorage.setItem(
+        WELCOME_DRAFT_STORAGE_KEY,
+        JSON.stringify(draft)
+      );
     } catch {
       // Ignore storage quota restrictions
     }
@@ -170,9 +169,20 @@ export function WelcomeDialog({ open, onClose }: WelcomeDialogProps) {
             >
               Edit plans
             </Button>
-            <Button type="button" variant="primary" size="md" onClick={onClose}>
-              Continue exploring
-            </Button>
+            <div className="flex flex-col-reverse gap-3 sm:flex-row">
+              <Button type="button" variant="ghost" size="md" onClick={onClose}>
+                Continue exploring
+              </Button>
+              <ButtonLink
+                href="/application"
+                variant="primary"
+                size="md"
+                onClick={closeOnNavigate ? onClose : undefined}
+              >
+                <span>Continue to About you</span>
+                <ArrowRightIcon className="h-4 w-4" />
+              </ButtonLink>
+            </div>
           </div>
         )
       }

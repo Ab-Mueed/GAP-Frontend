@@ -22,5 +22,11 @@ export function WelcomeRouteModal() {
 
   if (!isHydrated) return null;
 
-  return <WelcomeDialog open onClose={() => router.push("/")} />;
+  return (
+    <WelcomeDialog
+      open
+      onClose={() => router.push("/")}
+      closeOnNavigate={false}
+    />
+  );
 }

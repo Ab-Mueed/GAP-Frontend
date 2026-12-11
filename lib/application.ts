@@ -1,0 +1,142 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import type {
+  AboutYouDetails,
+  ApplicationDraft,
+  ApplicationStepId,
+  WelcomeDraft,
+} from "@/types/keigap";
+
+const APPLICATION_STORAGE_KEY = "keigap_application_v1";
+const APPLICATION_EVENT = "keigap:application-change";
+/** Plans saved by the welcome dialog; also used to prefill About you. */
+export const WELCOME_DRAFT_STORAGE_KEY = "keigap_welcome_draft_v1";
+
+let cachedRaw: string | null | undefined;
+let cachedDraft: ApplicationDraft | null = null;
+
+function readApplicationDraft(): ApplicationDraft | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(APPLICATION_STORAGE_KEY);
+    if (raw === cachedRaw) return cachedDraft;
+    cachedRaw = raw;
+    if (!raw) {
+      cachedDraft = null;
+      return null;
+    }
+    const parsed = JSON.parse(raw) as ApplicationDraft;
+    cachedDraft =
+      parsed && Array.isArray(parsed.completedSteps) ? parsed : null;
+    return cachedDraft;
+  } catch {
+    return null;
+  }
+}
+
+function subscribeApplication(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === APPLICATION_STORAGE_KEY) {
+      callback();
+    }
+  };
+  window.addEventListener(APPLICATION_EVENT, callback);
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    window.removeEventListener(APPLICATION_EVENT, callback);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function getServerSnapshot(): ApplicationDraft | null {
+  return null;
+}
+
+function writeApplicationDraft(draft: ApplicationDraft): void {
+  try {
+    const serialized = JSON.stringify(draft);
+    window.localStorage.setItem(APPLICATION_STORAGE_KEY, serialized);
+    cachedRaw = serialized;
+    cachedDraft = draft;
+    window.dispatchEvent(new Event(APPLICATION_EVENT));
+  } catch {
+    // Ignore storage quota restrictions
+  }
+}
+
+/**
+ * Saves the About you details. When `markComplete` is true the step is
+ * recorded as completed; otherwise it is kept as a draft.
+ */
+export function saveAboutYou(
+  details: AboutYouDetails,
+  { markComplete }: { markComplete: boolean }
+): ApplicationDraft | null {
+  if (typeof window === "undefined") return null;
+  const current = readApplicationDraft();
+  const completed = new Set<ApplicationStepId>(current?.completedSteps ?? []);
+  if (markComplete) {
+    completed.add("application");
+  }
+  const next: ApplicationDraft = {
+    aboutYou: details,
+    completedSteps: Array.from(completed),
+    updatedAt: new Date().toISOString(),
+  };
+  writeApplicationDraft(next);
+  return next;
+}
+
+export function clearApplicationDraft(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(APPLICATION_STORAGE_KEY);
+    cachedRaw = null;
+    cachedDraft = null;
+    window.dispatchEvent(new Event(APPLICATION_EVENT));
+  } catch {
+    // Ignore storage restrictions
+  }
+}
+
+/**
+ * Reads the plans saved by the welcome dialog, if any. Client-only.
+ */
+export function readWelcomeDraft(): WelcomeDraft | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(WELCOME_DRAFT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as WelcomeDraft;
+    return parsed && typeof parsed.name === "string" ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Hydration-safe reactive hook returning the saved application draft or null.
+ */
+export function useApplicationDraft(): ApplicationDraft | null {
+  return useSyncExternalStore(
+    subscribeApplication,
+    readApplicationDraft,
+    getServerSnapshot
+  );
+}
+
+const noopSubscribe = () => () => {};
+
+/**
+ * Returns false during SSR and the hydration pass, true afterwards. Use it to
+ * delay rendering anything initialised from localStorage.
+ */
+export function useHasHydrated(): boolean {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  );
+}

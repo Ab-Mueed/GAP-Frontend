@@ -137,3 +137,25 @@ export interface SampleAccount {
   tier: MembershipTier;
   summary: string;
 }
+
+export type ApplicationStepId =
+  | "application"
+  | "academics"
+  | "interview"
+  | "documents"
+  | "submit";
+
+export interface AboutYouDetails {
+  name: string;
+  location: string;
+  phone: string;
+  degree: DegreeLevel;
+  subject: string;
+  countries: string[];
+}
+
+export interface ApplicationDraft {
+  aboutYou: AboutYouDetails | null;
+  completedSteps: ApplicationStepId[];
+  updatedAt: string;
+}

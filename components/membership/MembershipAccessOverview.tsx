@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
@@ -11,7 +12,11 @@ import {
   UsersIcon,
 } from "@/components/ui/Icons";
 import { Section, SectionHeader } from "@/components/ui/Section";
-import { getScreenById } from "@/data/keigap";
+import {
+  APPLICATION_STEP_HREFS,
+  APPLICATION_STEP_IDS,
+  getScreenById,
+} from "@/data/keigap";
 
 const OPEN_DISCOVER_ITEMS = [
   {
@@ -56,14 +61,6 @@ const LOCKED_MEMBER_SPACES = [
   },
 ] as const;
 
-const APPLICATION_STAGE_IDS = [
-  "application",
-  "academics",
-  "interview",
-  "documents",
-  "submit",
-] as const;
-
 /**
  * Reusable Member Access Gate breakdown: compares open Discover tools vs
  * approval-gated Member Spaces and outlines the 5-step application workflow.
@@ -74,7 +71,7 @@ export function MembershipAccessOverview() {
     screen: getScreenById(entry.screenId),
   }));
 
-  const applicationStages = APPLICATION_STAGE_IDS.map((id) =>
+  const applicationStages = APPLICATION_STEP_IDS.map((id) =>
     getScreenById(id)
   );
 
@@ -181,19 +178,40 @@ export function MembershipAccessOverview() {
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {applicationStages.map((stage, index) => (
-            <Card key={stage.id} padding="md" interactive>
-              <span className="text-xs font-semibold uppercase tracking-wider text-brand">
-                Step {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-2 text-base font-semibold tracking-tight text-foreground">
-                {stage.name}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                {stage.description}
-              </p>
-            </Card>
-          ))}
+          {applicationStages.map((stage, index) => {
+            const href = APPLICATION_STEP_HREFS[APPLICATION_STEP_IDS[index]];
+            const card = (
+              <Card padding="md" interactive className="h-full">
+                <span className="text-xs font-semibold uppercase tracking-wider text-brand">
+                  Step {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-2 text-base font-semibold tracking-tight text-foreground">
+                  {stage.name}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                  {stage.description}
+                </p>
+                {href ? (
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand">
+                    <span>Open step</span>
+                    <ArrowRightIcon className="h-3.5 w-3.5" />
+                  </span>
+                ) : null}
+              </Card>
+            );
+
+            return href ? (
+              <Link
+                key={stage.id}
+                href={href}
+                className="rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
+                {card}
+              </Link>
+            ) : (
+              <div key={stage.id}>{card}</div>
+            );
+          })}
         </div>
       </Section>
     </>
