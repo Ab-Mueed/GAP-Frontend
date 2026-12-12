@@ -24,8 +24,11 @@ export interface JourneyContribution {
   attachments: ContributionAttachment[];
   privacyConfirmed: boolean;
   status: ContributionStatus;
+  reviewerFeedback?: string;
   updatedAt: string;
 }
+
+const ACTIVE_DRAFT_KEY = "keigap_active_contribution_id";
 
 const STORAGE_KEY = "keigap_contributions_v1";
 const CHANGE_EVENT = "keigap:contributions-change";
@@ -98,6 +101,27 @@ export function saveContribution(entry: JourneyContribution): void {
 export function deleteContribution(id: string): void {
   const current = readContributions();
   writeContributions(current.filter((item) => item.id !== id));
+}
+
+export function setActiveContributionId(id: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(ACTIVE_DRAFT_KEY, id);
+  } catch {
+    // Ignore storage restrictions
+  }
+}
+
+export function consumeActiveContribution(): JourneyContribution | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const id = window.sessionStorage.getItem(ACTIVE_DRAFT_KEY);
+    if (!id) return null;
+    window.sessionStorage.removeItem(ACTIVE_DRAFT_KEY);
+    return readContributions().find((item) => item.id === id) ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export function createEmptySections(): Record<JourneySectionKey, string> {

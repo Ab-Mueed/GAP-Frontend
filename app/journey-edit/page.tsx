@@ -47,11 +47,11 @@ export default function ContributionEditorPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <ButtonLink href="/alumni" variant="outline" size="md">
-              Browse Alumni Library
+            <ButtonLink href="/my-journeys" variant="outline" size="md">
+              My contributions
             </ButtonLink>
-            <ButtonLink href="/compare" variant="ghost" size="md">
-              Compare journeys
+            <ButtonLink href="/alumni" variant="ghost" size="md">
+              Browse Alumni Library
             </ButtonLink>
           </div>
         </div>

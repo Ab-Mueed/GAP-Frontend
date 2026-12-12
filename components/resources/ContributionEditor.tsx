@@ -20,6 +20,7 @@ import {
   getScreenById,
 } from "@/data/keigap";
 import {
+  consumeActiveContribution,
   createEmptySections,
   saveContribution,
   useContributions,
@@ -65,8 +66,8 @@ export function ContributionEditor() {
   const filesScreen = getScreenById("journey-files");
   const contributions = useContributions();
 
-  const [draft, setDraft] = useState<JourneyContribution>(() =>
-    createEmptyDraft("contribution-1")
+  const [draft, setDraft] = useState<JourneyContribution>(
+    () => consumeActiveContribution() ?? createEmptyDraft("contribution-1")
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState<{
@@ -495,9 +496,12 @@ export function ContributionEditor() {
             )}
           </CardContent>
 
-          <CardFooter>
-            <ButtonLink href="/alumni" variant="outline" size="sm">
-              Back to Alumni Library
+          <CardFooter className="flex-wrap">
+            <ButtonLink href="/my-journeys" variant="outline" size="sm">
+              My contributions
+            </ButtonLink>
+            <ButtonLink href="/alumni" variant="ghost" size="sm">
+              Alumni Library
             </ButtonLink>
           </CardFooter>
         </Card>

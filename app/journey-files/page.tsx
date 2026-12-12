@@ -50,8 +50,8 @@ export default function AlumniAttachmentsPage() {
             <ButtonLink href="/journey-edit" variant="outline" size="md">
               Contribution editor
             </ButtonLink>
-            <ButtonLink href="/alumni" variant="ghost" size="md">
-              Alumni Library
+            <ButtonLink href="/my-journeys" variant="ghost" size="md">
+              My contributions
             </ButtonLink>
           </div>
         </div>
