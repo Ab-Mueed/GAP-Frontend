@@ -17,20 +17,20 @@ export function SiteHeader() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-0.5 lg:flex"
           >
             {PRIMARY_NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface-subtle hover:text-foreground"
+                className="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface-subtle hover:text-foreground"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden md:flex">
+          <div className="hidden lg:flex">
             <HeaderActions orientation="horizontal" />
           </div>
 

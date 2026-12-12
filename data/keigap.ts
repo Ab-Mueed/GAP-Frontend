@@ -601,6 +601,7 @@ export const PRIMARY_NAV: readonly NavItem[] = [
   { label: "Programmes", href: "/programs" },
   { label: "Shortlist", href: "/saved" },
   { label: "Mentors", href: "/mentors" },
+  { label: "Resources", href: "/resources" },
   { label: "Scholarships", href: "/scholarships" },
   { label: "Membership", href: "/member-gate" },
 ];
@@ -629,9 +630,10 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
     heading: "Member spaces",
     links: [
+      { label: "Resources", href: "/resources" },
       { label: "Scholarships", href: "/scholarships" },
-      { label: "Alumni Library", href: "/#member-spaces" },
-      { label: "Eight-step checklist", href: "/#member-spaces" },
+      { label: "Alumni Library", href: "/resources#alumni-library" },
+      { label: "Eight-step checklist", href: "/resources#preparation-checklist" },
     ],
   },
 ];
@@ -678,7 +680,7 @@ export const PLATFORM_PILLARS: readonly PlatformPillar[] = [
       "Ask questions and learn together in moderated threads",
     ],
     ctaLabel: "Explore member spaces",
-    ctaHref: "/#member-spaces",
+    ctaHref: "/resources",
   },
 ];
 

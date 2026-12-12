@@ -157,12 +157,12 @@ export function MembershipAccessOverview() {
                 Also unlocks direct member &amp; mentor contact
               </span>
               <ButtonLink
-                href="/#member-spaces"
+                href="/resources"
                 variant="ghost"
                 size="sm"
                 className="px-0 text-brand hover:bg-transparent hover:text-brand-hover"
               >
-                <span>Preview spaces</span>
+                <span>Explore Resources</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
               </ButtonLink>
             </CardFooter>
