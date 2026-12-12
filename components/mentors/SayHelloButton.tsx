@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/Icons";
 import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
 import { getScreenById } from "@/data/keigap";
+import { sendDirectMessage } from "@/lib/messages";
 import { useSampleSession } from "@/lib/session";
 import type { Mentor } from "@/types/keigap";
 
@@ -49,6 +50,11 @@ export function SayHelloButton({ mentor }: SayHelloButtonProps) {
       setError("Write a brief introduction (at least 10 characters).");
       return;
     }
+    sendDirectMessage(
+      mentor.id,
+      message.trim(),
+      session?.name ?? "Permanent member"
+    );
     setSent(true);
   }
 
@@ -89,7 +95,16 @@ export function SayHelloButton({ mentor }: SayHelloButtonProps) {
           footer={
             isPermanentMember ? (
               sent ? (
-                <div className="flex justify-end">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <ButtonLink
+                    href="/messages"
+                    variant="outline"
+                    size="md"
+                    onClick={() => setOpen(false)}
+                  >
+                    <span>Open Private messages</span>
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </ButtonLink>
                   <Button
                     type="button"
                     variant="primary"

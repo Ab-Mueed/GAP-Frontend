@@ -635,6 +635,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: "Resources", href: "/resources" },
       { label: "Scholarships", href: "/scholarships" },
       { label: "Community questions", href: "/community" },
+      { label: "Private messages", href: "/messages" },
       { label: "Alumni Library", href: "/alumni" },
       { label: "Share your journey", href: "/journey-edit" },
       { label: "My contributions", href: "/my-journeys" },

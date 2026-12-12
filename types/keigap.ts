@@ -164,6 +164,19 @@ export interface CommunityThread {
   replies: CommunityReply[];
 }
 
+export interface DirectMessage {
+  id: string;
+  sender: "member" | "mentor";
+  authorName: string;
+  body: string;
+  timestamp: string;
+}
+
+export interface MentorConversation {
+  mentorId: string;
+  messages: DirectMessage[];
+}
+
 export type ApplicationStepId =
   | "application"
   | "academics"
