@@ -601,8 +601,8 @@ export const PRIMARY_NAV: readonly NavItem[] = [
   { label: "Programmes", href: "/programs" },
   { label: "Shortlist", href: "/saved" },
   { label: "Mentors", href: "/mentors" },
+  { label: "Scholarships", href: "/scholarships" },
   { label: "Membership", href: "/member-gate" },
-  { label: "Member spaces", href: "/#member-spaces" },
 ];
 
 export const FOOTER_COLUMNS: readonly FooterColumn[] = [
@@ -629,7 +629,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
     heading: "Member spaces",
     links: [
-      { label: "Scholarships", href: "/#member-spaces" },
+      { label: "Scholarships", href: "/scholarships" },
       { label: "Alumni Library", href: "/#member-spaces" },
       { label: "Eight-step checklist", href: "/#member-spaces" },
     ],

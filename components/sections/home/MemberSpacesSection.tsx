@@ -72,8 +72,15 @@ export function MemberSpacesSection() {
           <span>Preview of Member Spaces</span>
         </Badge>
         <Link
-          href="/member-gate"
+          href="/scholarships"
           className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:text-brand-hover"
+        >
+          <span>Open Scholarships</span>
+          <ArrowRightIcon className="h-3.5 w-3.5" />
+        </Link>
+        <Link
+          href="/member-gate"
+          className="inline-flex items-center gap-1 text-xs font-medium text-muted transition-colors hover:text-brand"
         >
           <span>How permanent access works</span>
           <ArrowRightIcon className="h-3.5 w-3.5" />
