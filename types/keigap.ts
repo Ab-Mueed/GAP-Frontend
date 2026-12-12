@@ -137,3 +137,57 @@ export interface SampleAccount {
   tier: MembershipTier;
   summary: string;
 }
+
+export type ApplicationStepId =
+  | "application"
+  | "academics"
+  | "interview"
+  | "documents"
+  | "submit";
+
+export interface AboutYouDetails {
+  name: string;
+  location: string;
+  phone: string;
+  degree: DegreeLevel;
+  subject: string;
+  countries: string[];
+}
+
+export interface ApplicationDraft {
+  aboutYou: AboutYouDetails | null;
+  completedSteps: ApplicationStepId[];
+  updatedAt: string;
+}
+
+export type ApplicationReviewState =
+  | "not-started"
+  | "draft"
+  | "under-review"
+  | "approved";
+
+export interface ReviewFeedback {
+  reviewer: string;
+  decision: string;
+  summary: string;
+  notes: string[];
+}
+
+export interface ArchivedEvidence {
+  name: string;
+  kind: string;
+}
+
+export interface ArchivedApplication {
+  id: string;
+  attempt: number;
+  decision: string;
+  /** Sample only: how long ago the decision was made, so dates stay current. */
+  decidedDaysAgo: number;
+  reviewer: string;
+  summary: string;
+  reasons: string[];
+  revisions: string[];
+  aboutYou: AboutYouDetails;
+  evidence: ArchivedEvidence[];
+}

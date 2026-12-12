@@ -1,4 +1,6 @@
 import type {
+  ApplicationStepId,
+  ArchivedApplication,
   FieldLabels,
   FooterColumn,
   Journey,
@@ -7,6 +9,7 @@ import type {
   NavItem,
   PlatformPillar,
   Program,
+  ReviewFeedback,
   SampleAccount,
   Scholarship,
   ScreenDefinition,
@@ -618,6 +621,9 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: "Member access gate", href: "/member-gate" },
       { label: "How membership works", href: "/#how-it-works" },
       { label: "Start application", href: "/welcome" },
+      { label: "About you", href: "/application" },
+      { label: "Application status", href: "/status" },
+      { label: "Archived and reapply", href: "/archived" },
     ],
   },
   {
@@ -675,6 +681,69 @@ export const PLATFORM_PILLARS: readonly PlatformPillar[] = [
     ctaHref: "/#member-spaces",
   },
 ];
+
+/** Ordered membership application steps; each id matches a screen and route. */
+export const APPLICATION_STEP_IDS: readonly ApplicationStepId[] = [
+  "application",
+  "academics",
+  "interview",
+  "documents",
+  "submit",
+];
+
+/** Routes for application steps that have been built so far. */
+export const APPLICATION_STEP_HREFS: Partial<Record<ApplicationStepId, string>> =
+  {
+    application: "/application",
+  };
+
+/** Fictional reviewer feedback shown to the approved sample member. */
+export const SAMPLE_REVIEW_FEEDBACK: ReviewFeedback = {
+  reviewer: "Membership review team (sample)",
+  decision: "Approved · Permanent member",
+  summary:
+    "Thank you for a clear and thoughtful application. Your academic evidence meets the 75% requirement and your written answers show a well-researched plan.",
+  notes: [
+    "Verified academic percentage confirmed against your official marksheet.",
+    "Written questionnaire answers were specific and in your own words.",
+    "Keep your document versions organised as you start university applications.",
+  ],
+};
+
+/** Days that evidence from a rejected application is kept before deletion. */
+export const EVIDENCE_RETENTION_DAYS = 30;
+
+/** Fictional archived attempt used to demonstrate the reapply flow. */
+export const SAMPLE_ARCHIVED_APPLICATION: ArchivedApplication = {
+  id: "attempt-1",
+  attempt: 1,
+  decision: "Not approved this time",
+  decidedDaysAgo: 12,
+  reviewer: "Membership review team (sample)",
+  summary:
+    "Thank you for applying. Your written answers were thoughtful, but we could not verify an academic percentage of at least 75% from the evidence provided.",
+  reasons: [
+    "The verified academic percentage was 71%, below the 75% requirement.",
+    "The marksheet did not include the institution’s official conversion basis.",
+  ],
+  revisions: [
+    "Add your latest results if they have improved since your last attempt.",
+    "Ask your institution for its equivalent percentage and conversion basis.",
+    "Upload a new transcript or latest marksheet with your next application.",
+  ],
+  aboutYou: {
+    name: "Amina Bhat",
+    location: "Srinagar, Kashmir",
+    phone: "",
+    degree: "Master’s",
+    subject: "Computer Science",
+    countries: ["Germany", "Netherlands"],
+  },
+  evidence: [
+    { name: "Semester marksheet (sample).pdf", kind: "Latest marksheet" },
+    { name: "Degree transcript (sample).pdf", kind: "Transcript" },
+  ],
+};
 
 export const DEGREE_OPTIONS = ["Bachelor’s", "Master’s"] as const;
 
