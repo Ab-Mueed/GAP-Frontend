@@ -48,12 +48,12 @@ export function MemberGateStatusBanner() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <ButtonLink href="/#member-spaces" variant="primary" size="md">
-              <span>Open Member Spaces</span>
+            <ButtonLink href="/resources" variant="primary" size="md">
+              <span>Open Resources</span>
               <ArrowRightIcon className="h-4 w-4" />
             </ButtonLink>
-            <ButtonLink href="/mentors" variant="outline" size="md">
-              Message a mentor
+            <ButtonLink href="/scholarships" variant="outline" size="md">
+              Scholarships
             </ButtonLink>
           </div>
         </div>
