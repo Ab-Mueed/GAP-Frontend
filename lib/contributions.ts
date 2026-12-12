@@ -113,6 +113,79 @@ export function createEmptySections(): Record<JourneySectionKey, string> {
   };
 }
 
+export const ATTACHMENT_CATEGORIES: readonly ContributionAttachment["category"][] =
+  ["Redacted CV", "Statement of purpose", "Reusable template"];
+
+const ATTACHMENTS_STORAGE_KEY = "keigap_attachments_v1";
+const ATTACHMENTS_EVENT = "keigap:attachments-change";
+const EMPTY_ATTACHMENTS: readonly ContributionAttachment[] = [];
+
+let cachedAttRaw: string | null | undefined;
+let cachedAttItems: readonly ContributionAttachment[] = EMPTY_ATTACHMENTS;
+
+function readAttachments(): readonly ContributionAttachment[] {
+  if (typeof window === "undefined") return EMPTY_ATTACHMENTS;
+  try {
+    const raw = window.localStorage.getItem(ATTACHMENTS_STORAGE_KEY);
+    if (raw === cachedAttRaw) return cachedAttItems;
+    cachedAttRaw = raw;
+    if (!raw) {
+      cachedAttItems = EMPTY_ATTACHMENTS;
+      return EMPTY_ATTACHMENTS;
+    }
+    const parsed = JSON.parse(raw) as unknown;
+    cachedAttItems = Array.isArray(parsed)
+      ? (parsed as ContributionAttachment[])
+      : EMPTY_ATTACHMENTS;
+    return cachedAttItems;
+  } catch {
+    return EMPTY_ATTACHMENTS;
+  }
+}
+
+function subscribeAttachments(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === ATTACHMENTS_STORAGE_KEY) callback();
+  };
+  window.addEventListener(ATTACHMENTS_EVENT, callback);
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    window.removeEventListener(ATTACHMENTS_EVENT, callback);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function getAttachmentsServerSnapshot(): readonly ContributionAttachment[] {
+  return EMPTY_ATTACHMENTS;
+}
+
+export function saveSharedAttachments(
+  next: readonly ContributionAttachment[]
+): void {
+  if (typeof window === "undefined") return;
+  try {
+    const serialized = JSON.stringify(next);
+    window.localStorage.setItem(ATTACHMENTS_STORAGE_KEY, serialized);
+    cachedAttRaw = serialized;
+    cachedAttItems = next;
+    window.dispatchEvent(new Event(ATTACHMENTS_EVENT));
+  } catch {
+    // Ignore storage quota restrictions
+  }
+}
+
+/**
+ * Hydration-safe reactive hook returning standalone reusable alumni attachments.
+ */
+export function useSharedAttachments(): readonly ContributionAttachment[] {
+  return useSyncExternalStore(
+    subscribeAttachments,
+    readAttachments,
+    getAttachmentsServerSnapshot
+  );
+}
+
 /**
  * Hydration-safe reactive hook returning user-authored journey contributions.
  */

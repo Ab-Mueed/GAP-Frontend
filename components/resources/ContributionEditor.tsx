@@ -1,17 +1,17 @@
 "use client";
 
 import { useMemo, useState, type FormEvent } from "react";
+import { AttachmentManager } from "@/components/resources/AttachmentManager";
 import { Badge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
-import { ChipSelect } from "@/components/ui/ChipSelect";
 import {
   FormField,
-  SelectInput,
   TextareaInput,
   TextInput,
 } from "@/components/ui/FormField";
 import { ArrowRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
+import { ChipSelect } from "@/components/ui/ChipSelect";
 import {
   DEGREE_OPTIONS,
   FIELD_LABELS,
@@ -23,7 +23,6 @@ import {
   createEmptySections,
   saveContribution,
   useContributions,
-  type ContributionAttachment,
   type ContributionStatus,
   type JourneyContribution,
 } from "@/lib/contributions";
@@ -39,12 +38,6 @@ const SECTION_PROMPTS: Record<JourneySectionKey, string> = {
   arrival: "What helped when researching visa, housing, and arrival guidance?",
   lessons: "What key advice would you pass on to the next applicant?",
 };
-
-const ATTACHMENT_CATEGORIES: readonly ContributionAttachment["category"][] = [
-  "Redacted CV",
-  "Statement of purpose",
-  "Reusable template",
-];
 
 function createEmptyDraft(id: string): JourneyContribution {
   return {
@@ -65,7 +58,7 @@ function createEmptyDraft(id: string): JourneyContribution {
 
 /**
  * Structured Alumni Library contribution editor reusing FormField, ChipSelect,
- * JOURNEY_SECTIONS, and local contributions persistence.
+ * AttachmentManager, JOURNEY_SECTIONS, and local contributions persistence.
  */
 export function ContributionEditor() {
   const editScreen = getScreenById("journey-edit");
@@ -75,10 +68,6 @@ export function ContributionEditor() {
   const [draft, setDraft] = useState<JourneyContribution>(() =>
     createEmptyDraft("contribution-1")
   );
-  const [attachmentName, setAttachmentName] = useState("");
-  const [attachmentCategory, setAttachmentCategory] =
-    useState<ContributionAttachment["category"]>("Redacted CV");
-  const [attachmentNote, setAttachmentNote] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState<{
     status: ContributionStatus;
@@ -108,42 +97,6 @@ export function ContributionEditor() {
     setDraft(createEmptyDraft(`contribution-${nextIndex}`));
     setErrors({});
     setNotice(null);
-  }
-
-  function handleAddAttachment() {
-    if (!attachmentName.trim()) {
-      setErrors((prev) => ({
-        ...prev,
-        attachmentName: "Enter a descriptive file name (e.g. redacted-cv.pdf).",
-      }));
-      return;
-    }
-
-    const nextAttachment: ContributionAttachment = {
-      id: `att-${draft.attachments.length + 1}-${attachmentName.trim().toLowerCase().replace(/\s+/g, "-")}`,
-      name: attachmentName.trim(),
-      category: attachmentCategory,
-      note: attachmentNote.trim() || "Redacted starting template",
-    };
-
-    setDraft((prev) => ({
-      ...prev,
-      attachments: [...prev.attachments, nextAttachment],
-    }));
-    setAttachmentName("");
-    setAttachmentNote("");
-    setErrors((prev) => {
-      const next = { ...prev };
-      delete next.attachmentName;
-      return next;
-    });
-  }
-
-  function handleRemoveAttachment(id: string) {
-    setDraft((prev) => ({
-      ...prev,
-      attachments: prev.attachments.filter((item) => item.id !== id),
-    }));
   }
 
   function handleSaveDraft() {
@@ -417,9 +370,18 @@ export function ContributionEditor() {
 
         <Card padding="lg">
           <CardHeader>
-            <Badge variant="neutral" className="w-fit">
-              3 · {filesScreen.name}
-            </Badge>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Badge variant="neutral">3 · {filesScreen.name}</Badge>
+              <ButtonLink
+                href="/journey-files"
+                variant="ghost"
+                size="sm"
+                className="px-0 text-brand hover:bg-transparent hover:text-brand-hover"
+              >
+                <span>Open attachments manager</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
+              </ButtonLink>
+            </div>
             <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
               {filesScreen.title}
             </h2>
@@ -427,91 +389,12 @@ export function ContributionEditor() {
           </CardHeader>
 
           <CardContent className="mt-5 space-y-4">
-            <div className="grid gap-3 sm:grid-cols-12">
-              <div className="sm:col-span-5">
-                <FormField
-                  id="attachment-name"
-                  label="Redacted file title"
-                  error={errors.attachmentName}
-                >
-                  <TextInput
-                    id="attachment-name"
-                    value={attachmentName}
-                    hasError={Boolean(errors.attachmentName)}
-                    placeholder="e.g. cv-template-redacted.pdf"
-                    onChange={(event) => {
-                      setAttachmentName(event.target.value);
-                      setErrors((prev) => ({ ...prev, attachmentName: "" }));
-                    }}
-                  />
-                </FormField>
-              </div>
-              <div className="sm:col-span-4">
-                <FormField id="attachment-category" label="Material type">
-                  <SelectInput
-                    id="attachment-category"
-                    value={attachmentCategory}
-                    onChange={(event) =>
-                      setAttachmentCategory(
-                        event.target.value as ContributionAttachment["category"]
-                      )
-                    }
-                  >
-                    {ATTACHMENT_CATEGORIES.map((category) => (
-                      <option key={category} value={category}>
-                        {category}
-                      </option>
-                    ))}
-                  </SelectInput>
-                </FormField>
-              </div>
-              <div className="flex items-end sm:col-span-3">
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="md"
-                  onClick={handleAddAttachment}
-                  className="w-full"
-                >
-                  Add file
-                </Button>
-              </div>
-            </div>
-
-            <FormField id="attachment-note" label="Optional note">
-              <TextInput
-                id="attachment-note"
-                value={attachmentNote}
-                placeholder="e.g. Removed phone, address, and referee emails"
-                onChange={(event) => setAttachmentNote(event.target.value)}
-              />
-            </FormField>
-
-            {draft.attachments.length > 0 ? (
-              <ul className="space-y-2 border-t border-border pt-4">
-                {draft.attachments.map((file) => (
-                  <li
-                    key={file.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm"
-                  >
-                    <div>
-                      <p className="font-medium text-foreground">{file.name}</p>
-                      <p className="text-xs text-muted">
-                        {file.category} · {file.note}
-                      </p>
-                    </div>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleRemoveAttachment(file.id)}
-                    >
-                      Remove
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+            <AttachmentManager
+              attachments={draft.attachments}
+              onChange={(attachments) =>
+                setDraft((prev) => ({ ...prev, attachments }))
+              }
+            />
 
             <label className="flex items-start gap-3 rounded-2xl border border-border bg-surface-subtle/60 p-4 text-sm text-foreground/90 cursor-pointer">
               <input
