@@ -1,6 +1,8 @@
 import type {
   ApplicationStepId,
   ArchivedApplication,
+  CommunityThread,
+  CommunityTopic,
   FieldLabels,
   FooterColumn,
   Journey,
@@ -632,6 +634,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     links: [
       { label: "Resources", href: "/resources" },
       { label: "Scholarships", href: "/scholarships" },
+      { label: "Community questions", href: "/community" },
       { label: "Alumni Library", href: "/alumni" },
       { label: "Share your journey", href: "/journey-edit" },
       { label: "My contributions", href: "/my-journeys" },
@@ -793,6 +796,73 @@ export const SAMPLE_ACCOUNTS: readonly SampleAccount[] = [
       "Approved permanent member with access to Scholarships, Alumni Library, and Community Q&A.",
   },
 ] as const;
+
+export const COMMUNITY_TOPICS: readonly CommunityTopic[] = [
+  "Shortlisting",
+  "Applications",
+  "Scholarships",
+  "Student life",
+];
+
+export const SAMPLE_COMMUNITY_THREADS: readonly CommunityThread[] = [
+  {
+    id: "thread-1",
+    title: "How early should I shortlist German Master’s modules before deadlines?",
+    topic: "Shortlisting",
+    country: "Germany",
+    degree: "Master’s",
+    author: "Sample applicant",
+    body: "I am comparing computing programmes in Germany and trying to map module prerequisites alongside referee timelines. How many weeks ahead did you finalize your shortlist?",
+    createdAt: "Sample thread",
+    replies: [
+      {
+        id: "r1",
+        author: "Zoya Mir",
+        role: "Sample mentor · Munich",
+        body: "Working backwards 10–12 weeks from the earliest official university deadline gave enough breathing room for transcripts, module matching, and referee reminders.",
+        createdAt: "Sample reply",
+      },
+    ],
+  },
+  {
+    id: "thread-2",
+    title: "Managing separate scholarship deadlines alongside university offers",
+    topic: "Scholarships",
+    country: "United Kingdom",
+    degree: "Master’s",
+    author: "Tariq Lone",
+    body: "Some funding portals close months before university admission decisions arrive. How do members keep scholarship essays and university statements organized without mixing requirements?",
+    createdAt: "Sample thread",
+    replies: [
+      {
+        id: "r2",
+        author: "Sample alumnus",
+        role: "Permanent member",
+        body: "Keep one dedicated tracker row per funding body and check official award eligibility separately from programme eligibility.",
+        createdAt: "Sample reply",
+      },
+    ],
+  },
+  {
+    id: "thread-3",
+    title: "Researching first-year housing and realistic setup budgets",
+    topic: "Student life",
+    country: "Netherlands",
+    degree: "Bachelor’s",
+    author: "Sample student",
+    body: "Before accepting an offer, what official university housing resources helped you estimate upfront deposits and monthly costs accurately?",
+    createdAt: "Sample thread",
+    replies: [
+      {
+        id: "r3",
+        author: "Sameer Khan",
+        role: "Sample mentor · Twente",
+        body: "Start with the university’s international student housing page early—waitlists often open months before arrival, and official fee calculators give realistic currency ranges.",
+        createdAt: "Sample reply",
+      },
+    ],
+  },
+];
 
 export function getScreenById(id: string): ScreenDefinition {
   const screen = SCREENS.find((item) => item.id === id);

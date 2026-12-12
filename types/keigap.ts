@@ -138,6 +138,32 @@ export interface SampleAccount {
   summary: string;
 }
 
+export type CommunityTopic =
+  | "Shortlisting"
+  | "Applications"
+  | "Scholarships"
+  | "Student life";
+
+export interface CommunityReply {
+  id: string;
+  author: string;
+  role: string;
+  body: string;
+  createdAt: string;
+}
+
+export interface CommunityThread {
+  id: string;
+  title: string;
+  topic: CommunityTopic;
+  country: string;
+  degree: DegreeLevel;
+  author: string;
+  body: string;
+  createdAt: string;
+  replies: CommunityReply[];
+}
+
 export type ApplicationStepId =
   | "application"
   | "academics"

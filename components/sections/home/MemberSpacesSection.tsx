@@ -93,6 +93,13 @@ export function MemberSpacesSection() {
           <ArrowRightIcon className="h-3.5 w-3.5" />
         </Link>
         <Link
+          href="/community"
+          className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:text-brand-hover"
+        >
+          <span>Open Community</span>
+          <ArrowRightIcon className="h-3.5 w-3.5" />
+        </Link>
+        <Link
           href="/member-gate"
           className="inline-flex items-center gap-1 text-xs font-medium text-muted transition-colors hover:text-brand"
         >
