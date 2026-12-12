@@ -86,7 +86,7 @@ export default function GuidePage() {
                     <ArrowRightIcon className="h-4 w-4" />
                   </ButtonLink>
                   <ButtonLink
-                    href="/resources#compare-journeys"
+                    href="/compare"
                     variant="outline"
                     size="md"
                   >

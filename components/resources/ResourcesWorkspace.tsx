@@ -28,7 +28,7 @@ const RESOURCE_MODULES = [
   },
   {
     screenId: "compare",
-    href: "#compare-journeys",
+    href: "/compare",
     ctaLabel: "Compare journeys",
     icon: <CompassIcon className="h-4 w-4" />,
   },

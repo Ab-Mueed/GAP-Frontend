@@ -49,7 +49,7 @@ export default function AlumniLibraryPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             <ShareJourneyButton />
-            <ButtonLink href="/resources#compare-journeys" variant="outline" size="md">
+            <ButtonLink href="/compare" variant="outline" size="md">
               Compare journeys
             </ButtonLink>
           </div>
@@ -81,7 +81,7 @@ export default function AlumniLibraryPage() {
 
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <ButtonLink
-                    href="/resources#compare-journeys"
+                    href="/compare"
                     variant="primary"
                     size="md"
                   >

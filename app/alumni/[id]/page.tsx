@@ -92,7 +92,7 @@ export default async function AlumniJourneyPage(
 
           <div className="flex flex-wrap items-center gap-3">
             <ButtonLink
-              href="/resources#compare-journeys"
+              href="/compare"
               variant="primary"
               size="md"
             >

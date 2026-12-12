@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -7,11 +8,17 @@ import { ChipSelect } from "@/components/ui/ChipSelect";
 import { JOURNEYS, JOURNEY_SECTIONS, getScreenById } from "@/data/keigap";
 import type { JourneySectionKey } from "@/types/keigap";
 
+interface JourneyComparisonTableProps {
+  showHeading?: boolean;
+}
+
 /**
  * Interactive side-by-side comparison of sample Alumni Library journeys
  * across all 8 identical JOURNEY_SECTIONS. Reusable on /resources and /compare.
  */
-export function JourneyComparisonTable() {
+export function JourneyComparisonTable({
+  showHeading = true,
+}: JourneyComparisonTableProps) {
   const compareScreen = getScreenById("compare");
   const journeyTitles = useMemo(() => JOURNEYS.map((item) => item.title), []);
   const [selectedTitles, setSelectedTitles] = useState<string[]>([
@@ -41,17 +48,29 @@ export function JourneyComparisonTable() {
   return (
     <div id="compare-journeys" className="scroll-mt-24 space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <Badge variant="brand" className="mb-2.5">
-            {compareScreen.name}
-          </Badge>
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-            {compareScreen.title}
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-            {compareScreen.description}
-          </p>
-        </div>
+        {showHeading ? (
+          <div>
+            <Badge variant="brand" className="mb-2.5">
+              {compareScreen.name}
+            </Badge>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              {compareScreen.title}
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+              {compareScreen.description}
+            </p>
+          </div>
+        ) : (
+          <div>
+            <p className="text-sm font-semibold text-foreground">
+              {compareScreen.cta}
+            </p>
+            <p className="text-xs text-muted">
+              Comparing {selectedJourneys.length} of {JOURNEYS.length} published
+              sample journeys
+            </p>
+          </div>
+        )}
 
         <div className="space-y-1.5">
           <p className="text-xs font-medium text-muted">
@@ -81,7 +100,12 @@ export function JourneyComparisonTable() {
                       {journey.country} · {journey.degree}
                     </span>
                     <p className="mt-1.5 text-sm font-semibold text-foreground">
-                      {journey.title}
+                      <Link
+                        href={`/alumni/${journey.id}`}
+                        className="transition-colors hover:text-brand"
+                      >
+                        {journey.title}
+                      </Link>
                     </p>
                     <p className="mt-0.5 text-xs font-normal text-muted">
                       {journey.university}

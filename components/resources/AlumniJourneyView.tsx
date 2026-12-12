@@ -100,7 +100,7 @@ export function AlumniJourneyView({ journey }: AlumniJourneyViewProps) {
 
               <div className="flex flex-col gap-2.5 pt-2">
                 <ButtonLink
-                  href="/resources#compare-journeys"
+                  href="/compare"
                   variant="primary"
                   size="md"
                 >
