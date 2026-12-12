@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
-import { BookOpenIcon, MapPinIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, MapPinIcon } from "@/components/ui/Icons";
 import type { Journey } from "@/types/keigap";
 
 interface JourneyCardProps {
@@ -11,6 +12,8 @@ interface JourneyCardProps {
  * Reusable Alumni Library journey card highlighting consistent structured sections.
  */
 export function JourneyCard({ journey }: JourneyCardProps) {
+  const storyHref = `/alumni/${journey.id}`;
+
   return (
     <Card interactive>
       <CardHeader>
@@ -21,7 +24,12 @@ export function JourneyCard({ journey }: JourneyCardProps) {
           </span>
         </div>
         <h3 className="mt-2 text-lg font-semibold tracking-tight text-foreground">
-          {journey.title}
+          <Link
+            href={storyHref}
+            className="transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            {journey.title}
+          </Link>
         </h3>
         <p className="text-xs font-medium text-muted">
           {journey.university} · {journey.subject}
@@ -49,12 +57,15 @@ export function JourneyCard({ journey }: JourneyCardProps) {
       <CardFooter>
         <span className="inline-flex items-center gap-1.5 text-xs text-muted">
           <MapPinIcon className="h-3.5 w-3.5" />
-          {journey.country}
+          {journey.country} · {journey.author}
         </span>
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-brand">
-          <BookOpenIcon className="h-3.5 w-3.5" />
-          {journey.author}
-        </span>
+        <Link
+          href={storyHref}
+          className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:text-brand-hover"
+        >
+          <span>Read journey</span>
+          <ArrowRightIcon className="h-3.5 w-3.5" />
+        </Link>
       </CardFooter>
     </Card>
   );

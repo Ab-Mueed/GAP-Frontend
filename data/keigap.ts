@@ -857,3 +857,11 @@ export function getRelatedJourneysForMentor(mentor: Mentor): Journey[] {
   );
   return matched.length > 0 ? matched.slice(0, 2) : JOURNEYS.slice(0, 2);
 }
+
+export function getJourneyById(id: string): Journey | undefined {
+  return JOURNEYS.find((item) => item.id === id);
+}
+
+export function getRelatedJourneys(current: Journey): Journey[] {
+  return JOURNEYS.filter((item) => item.id !== current.id);
+}
