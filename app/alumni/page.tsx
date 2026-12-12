@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MemberSpaceGate } from "@/components/membership/MemberSpaceGate";
 import { AlumniLibraryPreview } from "@/components/resources/AlumniLibraryPreview";
-import { ShareJourneyButton } from "@/components/resources/ShareJourneyButton";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -48,7 +47,10 @@ export default function AlumniLibraryPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <ShareJourneyButton />
+            <ButtonLink href="/journey-edit" variant="primary" size="md">
+              <span>{alumniScreen.cta}</span>
+              <ArrowRightIcon className="h-4 w-4" />
+            </ButtonLink>
             <ButtonLink href="/compare" variant="outline" size="md">
               Compare journeys
             </ButtonLink>
