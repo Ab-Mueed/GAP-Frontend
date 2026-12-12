@@ -14,11 +14,17 @@ import type { DegreeLevel } from "@/types/keigap";
 
 type DegreeFilter = "all" | DegreeLevel;
 
+interface AlumniLibraryPreviewProps {
+  showHeading?: boolean;
+}
+
 /**
  * Filterable Alumni Library showcase reusing FilterToolbar, SegmentedTabs,
  * JourneyCard, and EmptyState.
  */
-export function AlumniLibraryPreview() {
+export function AlumniLibraryPreview({
+  showHeading = true,
+}: AlumniLibraryPreviewProps) {
   const alumniScreen = getScreenById("alumni");
   const [query, setQuery] = useState("");
   const [degree, setDegree] = useState<DegreeFilter>("all");
@@ -75,17 +81,19 @@ export function AlumniLibraryPreview() {
 
   return (
     <div id="alumni-library" className="scroll-mt-24 space-y-6">
-      <div>
-        <Badge variant="brand" className="mb-2.5">
-          {alumniScreen.name}
-        </Badge>
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-          {alumniScreen.title}
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          {alumniScreen.description}
-        </p>
-      </div>
+      {showHeading ? (
+        <div>
+          <Badge variant="brand" className="mb-2.5">
+            {alumniScreen.name}
+          </Badge>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            {alumniScreen.title}
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+            {alumniScreen.description}
+          </p>
+        </div>
+      ) : null}
 
       <FilterToolbar
         searchId="resources-journey-search"

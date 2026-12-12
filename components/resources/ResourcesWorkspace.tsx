@@ -22,7 +22,7 @@ const RESOURCE_MODULES = [
   },
   {
     screenId: "alumni",
-    href: "#alumni-library",
+    href: "/alumni",
     ctaLabel: "Browse journeys",
     icon: <BookOpenIcon className="h-4 w-4" />,
   },

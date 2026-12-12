@@ -78,7 +78,7 @@ export default function GuidePage() {
 
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <ButtonLink
-                    href="/resources#alumni-library"
+                    href="/alumni"
                     variant="primary"
                     size="md"
                   >

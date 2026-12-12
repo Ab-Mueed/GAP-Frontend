@@ -79,6 +79,13 @@ export function MemberSpacesSection() {
           <ArrowRightIcon className="h-3.5 w-3.5" />
         </Link>
         <Link
+          href="/alumni"
+          className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:text-brand-hover"
+        >
+          <span>Open Alumni Library</span>
+          <ArrowRightIcon className="h-3.5 w-3.5" />
+        </Link>
+        <Link
           href="/scholarships"
           className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:text-brand-hover"
         >

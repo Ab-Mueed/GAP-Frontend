@@ -32,7 +32,7 @@ export default function ResourcesPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <ButtonLink href="#alumni-library" variant="primary" size="md">
+            <ButtonLink href="/alumni" variant="primary" size="md">
               <span>{resourcesScreen.cta}</span>
               <ArrowRightIcon className="h-4 w-4" />
             </ButtonLink>
