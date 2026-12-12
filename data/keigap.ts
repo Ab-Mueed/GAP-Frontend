@@ -633,7 +633,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: "Resources", href: "/resources" },
       { label: "Scholarships", href: "/scholarships" },
       { label: "Alumni Library", href: "/resources#alumni-library" },
-      { label: "Eight-step checklist", href: "/resources#preparation-checklist" },
+      { label: "Eight-step checklist", href: "/guide" },
     ],
   },
 ];

@@ -16,7 +16,7 @@ import { getScreenById } from "@/data/keigap";
 const RESOURCE_MODULES = [
   {
     screenId: "guide",
-    href: "#preparation-checklist",
+    href: "/guide",
     ctaLabel: "Open checklist",
     icon: <CheckCircleIcon className="h-4 w-4" />,
   },

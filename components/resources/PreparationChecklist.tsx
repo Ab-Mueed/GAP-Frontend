@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -88,6 +88,7 @@ function writeChecklist(next: readonly JourneySectionKey[]): void {
  */
 export function PreparationChecklist() {
   const guideScreen = getScreenById("guide");
+  const [justSaved, setJustSaved] = useState(false);
   const completedKeys = useSyncExternalStore(
     subscribeChecklist,
     readChecklist,
@@ -107,7 +108,13 @@ export function PreparationChecklist() {
     const next = exists
       ? completedKeys.filter((item) => item !== key)
       : [...completedKeys, key];
+    setJustSaved(false);
     writeChecklist(next);
+  }
+
+  function handleSaveChecklist() {
+    writeChecklist(completedKeys);
+    setJustSaved(true);
   }
 
   return (
@@ -125,17 +132,28 @@ export function PreparationChecklist() {
           </p>
         </div>
 
-        <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
-          <div className="flex items-center gap-3">
+        <div className="flex shrink-0 flex-col items-start gap-2.5 sm:items-end">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="text-sm font-semibold text-foreground">
               {completedKeys.length} of {entries.length} completed
             </span>
+            <Button
+              type="button"
+              variant={justSaved ? "secondary" : "primary"}
+              size="sm"
+              onClick={handleSaveChecklist}
+            >
+              {justSaved ? "Saved in browser" : guideScreen.cta}
+            </Button>
             {completedKeys.length > 0 ? (
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
-                onClick={() => writeChecklist(EMPTY_KEYS)}
+                onClick={() => {
+                  setJustSaved(false);
+                  writeChecklist(EMPTY_KEYS);
+                }}
               >
                 Reset
               </Button>
@@ -143,7 +161,7 @@ export function PreparationChecklist() {
           </div>
           <div
             aria-label={`${progressPercent}% of preparation steps completed`}
-            className="h-2 w-44 overflow-hidden rounded-full bg-surface-subtle"
+            className="h-2 w-48 overflow-hidden rounded-full bg-surface-subtle"
           >
             <div
               className="h-full rounded-full bg-brand transition-all duration-200"
