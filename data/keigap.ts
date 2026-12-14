@@ -20,6 +20,38 @@ import type {
   ScreenGroup,
 } from "@/types/keigap";
 
+export const ROUTES = {
+  home: "/",
+  programs: "/programs",
+  saved: "/saved",
+  mentors: {
+    public: "/mentors",
+    apply: "/mentors/apply",
+  },
+  member: {
+    mentors: "/member/mentors",
+    mentorProfile: (id: string) => `/member/mentors/${id}`,
+  },
+  scholarships: "/scholarships",
+  community: "/community",
+  resources: "/resources",
+  guide: "/guide",
+  alumni: "/alumni",
+  compare: "/compare",
+  journeyEdit: "/journey-edit",
+  journeyFiles: "/journey-files",
+  myJourneys: "/my-journeys",
+  messages: "/messages",
+  signin: "/signin",
+  welcome: "/welcome",
+  membership: {
+    gate: "/member-gate",
+    application: "/application",
+    status: "/status",
+    archived: "/archived",
+  },
+} as const;
+
 export const SITE_CONFIG = {
   version: 1,
   brand: "keigap",
@@ -493,7 +525,8 @@ export const MENTORS: readonly Mentor[] = [
     university: "Technical University of Munich",
     degree: "Master’s",
     subject: "Computer science",
-    bio: "Fictional mentor profile. Happy to share an example of how to organize your shortlist.",
+    role: "Volunteer mentor",
+    bio: "Happy to share an example of how to organize your shortlist.",
     capacity: 3,
     max: 5,
   },
@@ -504,7 +537,8 @@ export const MENTORS: readonly Mentor[] = [
     university: "University of Twente",
     degree: "Master’s",
     subject: "Engineering",
-    bio: "Fictional mentor profile. Interested in supporting students with application planning.",
+    role: "Volunteer mentor",
+    bio: "Interested in supporting students with application planning.",
     capacity: 2,
     max: 4,
   },
@@ -515,7 +549,8 @@ export const MENTORS: readonly Mentor[] = [
     university: "University of British Columbia",
     degree: "Bachelor’s",
     subject: "Environmental studies",
-    bio: "Fictional mentor profile. Sharing sample advice on researching programmes.",
+    role: "Member",
+    bio: "Sharing sample advice on researching programmes.",
     capacity: 4,
     max: 4,
   },

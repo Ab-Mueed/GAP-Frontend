@@ -50,6 +50,8 @@ export interface ResourceFeatureCard {
   illustration: "checklist" | "globe" | "story";
 }
 
+export type MentorRole = "Volunteer mentor" | "Member";
+
 export interface Mentor {
   id: string;
   name: string;
@@ -57,6 +59,7 @@ export interface Mentor {
   university: string;
   degree: DegreeLevel;
   subject: string;
+  role?: MentorRole;
   bio: string;
   capacity: number;
   max: number;

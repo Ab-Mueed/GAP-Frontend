@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { HeaderActions } from "@/components/layout/HeaderActions";
 import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
+import { ROUTES } from "@/data/keigap";
+import { useSampleSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/types/keigap";
 
@@ -17,6 +19,8 @@ interface MobileNavProps {
  */
 export function MobileNav({ items }: MobileNavProps) {
   const pathname = usePathname();
+  const session = useSampleSession();
+  const isPermanentMember = session?.tier === "Permanent member";
   const [open, setOpen] = useState(false);
 
   return (
@@ -39,8 +43,16 @@ export function MobileNav({ items }: MobileNavProps) {
         <div className="absolute inset-x-0 top-full border-b border-border bg-surface/98 px-4 py-5 shadow-lg backdrop-blur-md">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {items.map((item) => {
-              const isActive =
-                item.href === "/"
+              const isMentorLink = item.href === ROUTES.mentors.public;
+              const resolvedHref =
+                isMentorLink && isPermanentMember
+                  ? ROUTES.member.mentors
+                  : item.href;
+
+              const isActive = isMentorLink
+                ? pathname.startsWith("/mentors") ||
+                  pathname.startsWith("/member/mentors")
+                : item.href === "/"
                   ? pathname === "/"
                   : pathname === item.href ||
                     pathname.startsWith(`${item.href}/`);
@@ -48,7 +60,7 @@ export function MobileNav({ items }: MobileNavProps) {
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  href={resolvedHref}
                   onClick={() => setOpen(false)}
                   className={cn(
                     "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",

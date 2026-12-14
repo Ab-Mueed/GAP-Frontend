@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MentorCard } from "@/components/cards/MentorCard";
 import { ProgramCard } from "@/components/cards/ProgramCard";
+import { MemberSpaceGate } from "@/components/membership/MemberSpaceGate";
 import { ProgramOverviewSection } from "@/components/programs/ProgramOverviewSection";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
@@ -65,11 +66,13 @@ export default async function ProgramOverviewPage(
             </ButtonLink>
           }
         />
-        <div className="grid gap-6 md:grid-cols-3">
-          {relatedMentors.map((mentor) => (
-            <MentorCard key={mentor.id} mentor={mentor} />
-          ))}
-        </div>
+        <MemberSpaceGate spaceName="Mentor directory">
+          <div className="grid gap-6 md:grid-cols-3">
+            {relatedMentors.map((mentor) => (
+              <MentorCard key={mentor.id} mentor={mentor} />
+            ))}
+          </div>
+        </MemberSpaceGate>
       </Section>
 
       <Section>

@@ -48,7 +48,7 @@ export default function CommunityQuestionsPage() {
               <span>Explore Alumni Library</span>
               <ArrowRightIcon className="h-4 w-4" />
             </ButtonLink>
-            <ButtonLink href="/mentors" variant="ghost" size="md">
+            <ButtonLink href="/member/mentors" variant="ghost" size="md">
               Meet mentors
             </ButtonLink>
           </div>
