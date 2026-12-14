@@ -15,16 +15,26 @@ import type { DegreeLevel } from "@/types/keigap";
 
 type DegreeFilter = "all" | DegreeLevel;
 
+interface ProgramSearchExplorerProps {
+  initialQuery?: string;
+  initialDegree?: DegreeFilter;
+  initialCountry?: string;
+}
+
 /**
  * Interactive programme search & filter explorer for /programs.
  * Reuses FilterToolbar, ProgramCard, SegmentedTabs, and EmptyState.
  */
-export function ProgramSearchExplorer() {
+export function ProgramSearchExplorer({
+  initialQuery = "",
+  initialDegree = "all",
+  initialCountry = "all",
+}: ProgramSearchExplorerProps) {
   const savedIds = useShortlistedProgramIds();
 
-  const [query, setQuery] = useState("");
-  const [degree, setDegree] = useState<DegreeFilter>("all");
-  const [country, setCountry] = useState("all");
+  const [query, setQuery] = useState(initialQuery);
+  const [degree, setDegree] = useState<DegreeFilter>(initialDegree);
+  const [country, setCountry] = useState(initialCountry);
   const [subject, setSubject] = useState("all");
   const [savedOnly, setSavedOnly] = useState(false);
 
@@ -68,6 +78,7 @@ export function ProgramSearchExplorer() {
       return (
         program.name.toLowerCase().includes(normalizedQuery) ||
         program.university.toLowerCase().includes(normalizedQuery) ||
+        (program.city?.toLowerCase().includes(normalizedQuery) ?? false) ||
         program.country.toLowerCase().includes(normalizedQuery) ||
         program.subject.toLowerCase().includes(normalizedQuery)
       );

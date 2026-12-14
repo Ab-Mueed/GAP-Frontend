@@ -38,11 +38,20 @@ export function SaveProgramButton({
       }
       onClick={() => toggleShortlistProgram(programId)}
       className={cn(
-        "inline-flex items-center justify-center rounded-full border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-        showLabel ? "h-12 gap-2 px-5 text-sm font-medium" : "h-8 w-8",
-        isSaved
-          ? "border-brand-border bg-brand-soft text-brand"
-          : "border-border-strong bg-surface text-muted hover:border-brand-border hover:text-brand",
+        "inline-flex items-center justify-center rounded-lg transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+        showLabel
+          ? cn(
+              "h-11 gap-2 border px-4 text-sm font-medium whitespace-nowrap",
+              isSaved
+                ? "border-brand-border bg-brand-soft text-brand"
+                : "border-border-strong bg-surface text-muted hover:border-brand-border hover:text-brand"
+            )
+          : cn(
+              "h-8 w-8",
+              isSaved
+                ? "bg-brand-soft text-brand"
+                : "text-muted hover:bg-surface-subtle hover:text-foreground"
+            ),
         className
       )}
     >

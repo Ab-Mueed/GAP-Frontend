@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +14,7 @@ interface SectionProps {
 
 const TONE_CLASSES: Record<SectionTone, string> = {
   default: "bg-background",
-  subtle: "bg-surface-subtle border-y border-border",
+  subtle: "bg-surface-subtle/60 border-y border-border",
   tinted: "bg-brand-soft/60 border-y border-brand-border/60",
   brand: "bg-brand text-white",
 };
@@ -33,7 +32,11 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn("py-16 sm:py-20 lg:py-24 scroll-mt-20", TONE_CLASSES[tone], className)}
+      className={cn(
+        "py-12 sm:py-16 lg:py-20 scroll-mt-20",
+        TONE_CLASSES[tone],
+        className
+      )}
     >
       <Container size={containerSize}>{children}</Container>
     </section>
@@ -50,7 +53,7 @@ interface SectionHeaderProps {
 }
 
 /**
- * Consistent heading block with optional eyebrow pill, subtitle, and right-aligned CTA.
+ * Editorial section heading with uppercase eyebrow, serif title, and optional right action.
  */
 export function SectionHeader({
   eyebrow,
@@ -65,7 +68,7 @@ export function SectionHeader({
   return (
     <div
       className={cn(
-        "mb-10 flex flex-col gap-4 sm:mb-12",
+        "mb-8 flex flex-col gap-4 sm:mb-10",
         !isCenter &&
           Boolean(action) &&
           "md:flex-row md:items-end md:justify-between",
@@ -75,15 +78,15 @@ export function SectionHeader({
     >
       <div className={cn("max-w-2xl", isCenter && "flex flex-col items-center")}>
         {eyebrow ? (
-          <Badge variant="brand" className="mb-3">
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
             {eyebrow}
-          </Badge>
+          </p>
         ) : null}
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2.125rem] lg:leading-[1.18]">
+        <h2 className="font-serif text-3xl font-normal tracking-tight text-foreground sm:text-[2.25rem] sm:leading-[1.14]">
           {title}
         </h2>
         {description ? (
-          <p className="mt-3 text-base leading-relaxed text-muted sm:text-[1.0625rem]">
+          <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
             {description}
           </p>
         ) : null}

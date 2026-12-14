@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ProgramSearchExplorer } from "@/components/programs/ProgramSearchExplorer";
 import { Badge } from "@/components/ui/Badge";
@@ -5,7 +6,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { Section } from "@/components/ui/Section";
 import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
-import { getScreenById } from "@/data/keigap";
+import { DEGREE_OPTIONS, getScreenById } from "@/data/keigap";
+import type { DegreeLevel } from "@/types/keigap";
 
 const programsScreen = getScreenById("programs");
 
@@ -14,7 +16,31 @@ export const metadata: Metadata = {
   description: programsScreen.description,
 };
 
-export default function ProgramsPage() {
+async function ProgramSearchFromParams({
+  searchParams,
+}: Pick<PageProps<"/programs">, "searchParams">) {
+  const resolved = await searchParams;
+  const rawQuery = typeof resolved.q === "string" ? resolved.q : "";
+  const rawDegree = typeof resolved.degree === "string" ? resolved.degree : "all";
+  const rawCountry =
+    typeof resolved.country === "string" ? resolved.country : "all";
+
+  const initialDegree: "all" | DegreeLevel = DEGREE_OPTIONS.includes(
+    rawDegree as DegreeLevel
+  )
+    ? (rawDegree as DegreeLevel)
+    : "all";
+
+  return (
+    <ProgramSearchExplorer
+      initialQuery={rawQuery}
+      initialDegree={initialDegree}
+      initialCountry={rawCountry}
+    />
+  );
+}
+
+export default function ProgramsPage(props: PageProps<"/programs">) {
   return (
     <>
       <Section className="border-b border-border bg-[radial-gradient(circle_at_top_right,_rgba(33,93,73,0.08),_transparent_50%),linear-gradient(to_bottom,_#fafaf8,_#ffffff)] py-12 sm:py-16">
@@ -44,7 +70,9 @@ export default function ProgramsPage() {
       </Section>
 
       <Section className="py-10 sm:py-14">
-        <ProgramSearchExplorer />
+        <Suspense fallback={<ProgramSearchExplorer />}>
+          <ProgramSearchFromParams searchParams={props.searchParams} />
+        </Suspense>
       </Section>
     </>
   );

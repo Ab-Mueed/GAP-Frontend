@@ -1,69 +1,37 @@
-"use client";
-
-import { useMemo, useState } from "react";
+import Link from "next/link";
 import { ProgramCard } from "@/components/cards/ProgramCard";
-import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { Section, SectionHeader } from "@/components/ui/Section";
-import { SegmentedTabs, type TabOption } from "@/components/ui/SegmentedTabs";
-import { PROGRAMS, getScreenById } from "@/data/keigap";
-import type { DegreeLevel } from "@/types/keigap";
-
-type DegreeFilter = "all" | DegreeLevel;
+import { PROGRAMS } from "@/data/keigap";
 
 /**
- * Interactive programme preview section reusing ProgramCard and SegmentedTabs.
+ * Curated 6-card programme grid ("A few places to begin") reusing ProgramCard.
  */
 export function ProgramsShowcaseSection() {
-  const [filter, setFilter] = useState<DegreeFilter>("all");
-  const programsScreen = getScreenById("programs");
-
-  const filterOptions: TabOption<DegreeFilter>[] = useMemo(
-    () => [
-      { value: "all", label: "All degrees", count: PROGRAMS.length },
-      {
-        value: "Bachelor’s",
-        label: "Bachelor’s",
-        count: PROGRAMS.filter((p) => p.degree === "Bachelor’s").length,
-      },
-      {
-        value: "Master’s",
-        label: "Master’s",
-        count: PROGRAMS.filter((p) => p.degree === "Master’s").length,
-      },
-    ],
-    []
-  );
-
-  const visiblePrograms = useMemo(() => {
-    if (filter === "all") return PROGRAMS;
-    return PROGRAMS.filter((program) => program.degree === filter);
-  }, [filter]);
-
   return (
-    <Section id="programmes">
+    <Section id="programmes" className="pt-10 pb-10 sm:pt-14 sm:pb-12">
       <SectionHeader
-        eyebrow="Discover · Programmes"
-        title={programsScreen.title}
-        description={programsScreen.description}
+        eyebrow="Explore what’s possible"
+        title="A few places to begin"
+        className="mb-4 sm:mb-4"
         action={
-          <div className="flex flex-wrap items-center gap-3">
-            <SegmentedTabs
-              ariaLabel="Filter sample programmes by degree level"
-              options={filterOptions}
-              value={filter}
-              onChange={setFilter}
-            />
-            <ButtonLink href="/programs" variant="outline" size="sm">
-              <span>{programsScreen.cta}</span>
-              <ArrowRightIcon className="h-3.5 w-3.5" />
-            </ButtonLink>
-          </div>
+          <Link
+            href="/programs"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-brand whitespace-nowrap"
+          >
+            <span>Explore all programs</span>
+            <ArrowRightIcon className="h-4 w-4" />
+          </Link>
         }
       />
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {visiblePrograms.map((program) => (
+      <div className="mb-6 flex flex-col gap-1 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <span>{PROGRAMS.length} curated starting points</span>
+        <span>Illustrative selection · Confirm details with universities</span>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {PROGRAMS.map((program) => (
           <ProgramCard key={program.id} program={program} />
         ))}
       </div>
