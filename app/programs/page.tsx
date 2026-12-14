@@ -1,11 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ProgramSearchExplorer } from "@/components/programs/ProgramSearchExplorer";
-import { Badge } from "@/components/ui/Badge";
-import { ButtonLink } from "@/components/ui/Button";
-import { ArrowRightIcon } from "@/components/ui/Icons";
-import { Section } from "@/components/ui/Section";
-import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
+import { Container } from "@/components/ui/Container";
 import { DEGREE_OPTIONS, getScreenById } from "@/data/keigap";
 import type { DegreeLevel } from "@/types/keigap";
 
@@ -24,6 +20,8 @@ async function ProgramSearchFromParams({
   const rawDegree = typeof resolved.degree === "string" ? resolved.degree : "all";
   const rawCountry =
     typeof resolved.country === "string" ? resolved.country : "all";
+  const rawSubject =
+    typeof resolved.subject === "string" ? resolved.subject : "all";
 
   const initialDegree: "all" | DegreeLevel = DEGREE_OPTIONS.includes(
     rawDegree as DegreeLevel
@@ -36,44 +34,35 @@ async function ProgramSearchFromParams({
       initialQuery={rawQuery}
       initialDegree={initialDegree}
       initialCountry={rawCountry}
+      initialSubject={rawSubject}
     />
   );
 }
 
 export default function ProgramsPage(props: PageProps<"/programs">) {
   return (
-    <>
-      <Section className="border-b border-border bg-[radial-gradient(circle_at_top_right,_rgba(33,93,73,0.08),_transparent_50%),linear-gradient(to_bottom,_#fafaf8,_#ffffff)] py-12 sm:py-16">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <Badge variant="brand" className="mb-4">
-              Discover · {programsScreen.name}
-            </Badge>
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
-              {programsScreen.title}
-            </h1>
-            <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
-              {programsScreen.description}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <WelcomeTriggerButton variant="primary" size="md">
-              <span>Start your application</span>
-              <ArrowRightIcon className="h-4 w-4" />
-            </WelcomeTriggerButton>
-            <ButtonLink href="/mentors" variant="outline" size="md">
-              Meet mentors
-            </ButtonLink>
-          </div>
+    <section className="pt-10 pb-16 sm:pt-12 sm:pb-20">
+      <Container>
+        <div className="max-w-2xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+            Your next chapter
+          </p>
+          <h1 className="mt-2.5 font-serif text-4xl font-normal tracking-tight text-foreground sm:text-5xl">
+            {programsScreen.title}
+          </h1>
+          <p className="mt-3.5 text-sm leading-relaxed text-muted sm:text-base">
+            Explore overseas bachelor’s and master’s pathways. Confirm
+            availability, requirements, and fees on the official university
+            website.
+          </p>
         </div>
-      </Section>
 
-      <Section className="py-10 sm:py-14">
-        <Suspense fallback={<ProgramSearchExplorer />}>
-          <ProgramSearchFromParams searchParams={props.searchParams} />
-        </Suspense>
-      </Section>
-    </>
+        <div className="mt-8">
+          <Suspense fallback={<ProgramSearchExplorer />}>
+            <ProgramSearchFromParams searchParams={props.searchParams} />
+          </Suspense>
+        </div>
+      </Container>
+    </section>
   );
 }

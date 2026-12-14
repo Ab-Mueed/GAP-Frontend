@@ -1,69 +1,58 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { ProgramCard } from "@/components/cards/ProgramCard";
-import { Button, ButtonLink } from "@/components/ui/Button";
+import { ProgrammeSearchBar } from "@/components/programs/ProgrammeSearchBar";
+import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { FilterToolbar } from "@/components/ui/FilterToolbar";
-import { SelectInput } from "@/components/ui/FormField";
-import { BookmarkIcon, SearchIcon } from "@/components/ui/Icons";
-import { SegmentedTabs, type TabOption } from "@/components/ui/SegmentedTabs";
-import { FIELD_LABELS, PROGRAMS } from "@/data/keigap";
-import { useShortlistedProgramIds } from "@/lib/shortlist";
+import { SearchIcon } from "@/components/ui/Icons";
+import { PROGRAMS } from "@/data/keigap";
 import { cn } from "@/lib/utils";
 import type { DegreeLevel } from "@/types/keigap";
 
 type DegreeFilter = "all" | DegreeLevel;
 
+const SUBJECT_FILTER_ORDER = [
+  "Technology",
+  "Business",
+  "Arts & design",
+  "Environment",
+  "Social sciences",
+] as const;
+
 interface ProgramSearchExplorerProps {
   initialQuery?: string;
   initialDegree?: DegreeFilter;
   initialCountry?: string;
+  initialSubject?: string;
 }
 
 /**
- * Interactive programme search & filter explorer for /programs.
- * Reuses FilterToolbar, ProgramCard, SegmentedTabs, and EmptyState.
+ * Interactive programme search & subject-pill explorer for /programs.
+ * Reuses ProgrammeSearchBar, ProgramCard, and EmptyState.
  */
 export function ProgramSearchExplorer({
   initialQuery = "",
   initialDegree = "all",
   initialCountry = "all",
+  initialSubject = "all",
 }: ProgramSearchExplorerProps) {
-  const savedIds = useShortlistedProgramIds();
-
   const [query, setQuery] = useState(initialQuery);
-  const [degree, setDegree] = useState<DegreeFilter>(initialDegree);
+  const [degree, setDegree] = useState<string>(initialDegree);
   const [country, setCountry] = useState(initialCountry);
-  const [subject, setSubject] = useState("all");
-  const [savedOnly, setSavedOnly] = useState(false);
+  const [subject, setSubject] = useState(initialSubject);
 
-  const countries = useMemo(
-    () => Array.from(new Set(PROGRAMS.map((item) => item.country))).sort(),
-    []
-  );
-
-  const subjects = useMemo(
-    () => Array.from(new Set(PROGRAMS.map((item) => item.subject))).sort(),
-    []
-  );
-
-  const degreeOptions: TabOption<DegreeFilter>[] = useMemo(
-    () => [
-      { value: "all", label: "All degrees", count: PROGRAMS.length },
-      {
-        value: "Bachelor’s",
-        label: "Bachelor’s",
-        count: PROGRAMS.filter((p) => p.degree === "Bachelor’s").length,
-      },
-      {
-        value: "Master’s",
-        label: "Master’s",
-        count: PROGRAMS.filter((p) => p.degree === "Master’s").length,
-      },
-    ],
-    []
-  );
+  const subjectPills = useMemo(() => {
+    const available = new Set(PROGRAMS.map((item) => item.subject));
+    const ordered = SUBJECT_FILTER_ORDER.filter((item) => available.has(item));
+    const extras = Array.from(available).filter(
+      (item) =>
+        !SUBJECT_FILTER_ORDER.includes(
+          item as (typeof SUBJECT_FILTER_ORDER)[number]
+        )
+    );
+    return ["all", ...ordered, ...extras];
+  }, []);
 
   const filteredPrograms = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -72,7 +61,6 @@ export function ProgramSearchExplorer({
       if (degree !== "all" && program.degree !== degree) return false;
       if (country !== "all" && program.country !== country) return false;
       if (subject !== "all" && program.subject !== subject) return false;
-      if (savedOnly && !savedIds.includes(program.id)) return false;
 
       if (!normalizedQuery) return true;
       return (
@@ -83,119 +71,93 @@ export function ProgramSearchExplorer({
         program.subject.toLowerCase().includes(normalizedQuery)
       );
     });
-  }, [query, degree, country, subject, savedOnly, savedIds]);
+  }, [query, degree, country, subject]);
 
   const hasActiveFilters =
     query.trim() !== "" ||
     degree !== "all" ||
     country !== "all" ||
-    subject !== "all" ||
-    savedOnly;
+    subject !== "all";
 
   function handleReset() {
     setQuery("");
     setDegree("all");
     setCountry("all");
     setSubject("all");
-    setSavedOnly(false);
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
   }
 
   return (
-    <div className="space-y-8">
-      <FilterToolbar
-        searchId="programme-search-input"
-        searchValue={query}
-        onSearchChange={setQuery}
-        searchPlaceholder="Search by programme, university, subject, or country..."
-        searchAriaLabel="Search programmes, universities, subjects, or countries"
-        selectControls={
-          <>
-            <div className="lg:col-span-3">
-              <label htmlFor="programme-country-filter" className="sr-only">
-                {FIELD_LABELS.country}
-              </label>
-              <SelectInput
-                id="programme-country-filter"
-                value={country}
-                onChange={(event) => setCountry(event.target.value)}
-              >
-                <option value="all">All countries</option>
-                {countries.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </SelectInput>
-            </div>
+    <div className="space-y-7">
+      <div className="space-y-4">
+        <ProgrammeSearchBar
+          idPrefix="programs-page"
+          query={query}
+          onQueryChange={setQuery}
+          degree={degree}
+          onDegreeChange={setDegree}
+          country={country}
+          onCountryChange={setCountry}
+          onSubmit={handleSubmit}
+        />
 
-            <div className="lg:col-span-3">
-              <label htmlFor="programme-subject-filter" className="sr-only">
-                {FIELD_LABELS.subject}
-              </label>
-              <SelectInput
-                id="programme-subject-filter"
-                value={subject}
-                onChange={(event) => setSubject(event.target.value)}
-              >
-                <option value="all">All subjects</option>
-                {subjects.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </SelectInput>
-            </div>
-          </>
-        }
-        tabs={
-          <SegmentedTabs
-            ariaLabel="Filter programmes by degree level"
-            options={degreeOptions}
-            value={degree}
-            onChange={setDegree}
-          />
-        }
-        actions={
-          <>
-            <button
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            role="tablist"
+            aria-label="Filter programmes by subject"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {subjectPills.map((item) => {
+              const isAll = item === "all";
+              const isActive = subject === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSubject(item)}
+                  className={cn(
+                    "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                    isActive
+                      ? "border-brand-border bg-brand-soft text-brand"
+                      : "border-border bg-surface text-muted hover:border-border-strong hover:text-foreground"
+                  )}
+                >
+                  {isAll ? "All subjects" : item}
+                </button>
+              );
+            })}
+          </div>
+
+          {hasActiveFilters ? (
+            <Button
               type="button"
-              aria-pressed={savedOnly}
-              onClick={() => setSavedOnly((prev) => !prev)}
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm",
-                savedOnly
-                  ? "border-brand-border bg-brand-soft text-brand"
-                  : "border-border-strong bg-surface text-muted hover:border-brand-border hover:text-foreground"
-              )}
+              variant="ghost"
+              size="sm"
+              onClick={handleReset}
             >
-              <BookmarkIcon filled={savedOnly} className="h-3.5 w-3.5" />
-              <span>Shortlist ({savedIds.length})</span>
-            </button>
+              Reset filters
+            </Button>
+          ) : null}
+        </div>
+      </div>
 
-            <ButtonLink href="/saved" variant="outline" size="sm">
-              Open shortlist
-            </ButtonLink>
-
-            {hasActiveFilters ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={handleReset}
-              >
-                Reset filters
-              </Button>
-            ) : null}
-          </>
-        }
-        resultCount={filteredPrograms.length}
-        totalCount={PROGRAMS.length}
-        resultLabel="illustrative starting points"
-        statusBadge="Confirm entry requirements with the official university"
-      />
+      <div className="flex flex-col gap-1 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <span>
+          {filteredPrograms.length}{" "}
+          {filteredPrograms.length === 1
+            ? "curated starting point"
+            : "curated starting points"}
+        </span>
+        <span>Illustrative selection · Confirm details with universities</span>
+      </div>
 
       {filteredPrograms.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredPrograms.map((program) => (
             <ProgramCard key={program.id} program={program} />
           ))}
@@ -203,19 +165,11 @@ export function ProgramSearchExplorer({
       ) : (
         <EmptyState
           icon={<SearchIcon className="h-5 w-5" />}
-          title={
-            savedOnly && savedIds.length === 0
-              ? "Your shortlist is empty"
-              : "No programmes match those filters"
-          }
-          description={
-            savedOnly && savedIds.length === 0
-              ? "Click the bookmark button on any programme card to keep starting points together."
-              : "Try clearing one of your search terms, country filters, or degree filters."
-          }
+          title="No programmes match those filters"
+          description="Try clearing your search query, country selection, degree level, or subject filter."
           action={
             <Button type="button" variant="secondary" onClick={handleReset}>
-              Show all programmes
+              Show all programs
             </Button>
           }
         />

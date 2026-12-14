@@ -466,7 +466,7 @@ export const PROGRAMS: readonly Program[] = [
     city: "Vancouver",
     country: "Canada",
     degree: "Bachelor’s",
-    subject: "Social sciences",
+    subject: "Environment",
     url: "https://you.ubc.ca/programs/",
     monogram: "UBC",
     monogramTone: "sage",
