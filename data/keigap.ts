@@ -43,6 +43,7 @@ export const ROUTES = {
   myJourneys: "/my-journeys",
   messages: "/messages",
   signin: "/signin",
+  signup: "/signup",
   welcome: "/welcome",
   membership: {
     gate: "/member-gate",

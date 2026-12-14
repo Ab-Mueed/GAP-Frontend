@@ -54,7 +54,7 @@ export function FormField({
 }
 
 const CONTROL_BASE_CLASSES =
-  "w-full rounded-xl border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/70 transition-colors focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand/25 disabled:cursor-not-allowed disabled:opacity-60";
+  "w-full rounded-lg border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/70 transition-colors focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand/25 disabled:cursor-not-allowed disabled:opacity-60";
 
 interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
   hasError?: boolean;
