@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { SavedProgramsView } from "@/components/programs/SavedProgramsView";
-import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon } from "@/components/ui/Icons";
-import { Section } from "@/components/ui/Section";
-import { getScreenById } from "@/data/keigap";
+import { ROUTES, getScreenById } from "@/data/keigap";
 
 const savedScreen = getScreenById("saved");
 
@@ -15,31 +14,31 @@ export const metadata: Metadata = {
 
 export default function SavedProgramsPage() {
   return (
-    <>
-      <Section className="border-b border-border bg-[radial-gradient(circle_at_top_right,_rgba(33,93,73,0.08),_transparent_50%),linear-gradient(to_bottom,_#fafaf8,_#ffffff)] py-12 sm:py-16">
+    <section className="pt-10 pb-16 sm:pt-12 sm:pb-20">
+      <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <Badge variant="brand" className="mb-4">
-              Discover · {savedScreen.name}
-            </Badge>
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+              Your shortlist
+            </p>
+            <h1 className="mt-2.5 font-serif text-4xl font-normal tracking-tight text-foreground sm:text-5xl">
               {savedScreen.title}
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-3.5 text-sm leading-relaxed text-muted sm:text-base">
               {savedScreen.description}
             </p>
           </div>
 
-          <ButtonLink href="/programs" variant="primary" size="md">
+          <ButtonLink href={ROUTES.programs} variant="outline" size="md">
             <span>{savedScreen.cta}</span>
-            <ArrowRightIcon className="h-4 w-4" />
+            <ArrowRightIcon className="h-4 w-4 shrink-0" />
           </ButtonLink>
         </div>
-      </Section>
 
-      <Section className="py-10 sm:py-14">
-        <SavedProgramsView />
-      </Section>
-    </>
+        <div className="mt-10">
+          <SavedProgramsView />
+        </div>
+      </Container>
+    </section>
   );
 }

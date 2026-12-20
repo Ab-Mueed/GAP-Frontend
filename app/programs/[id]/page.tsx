@@ -9,6 +9,7 @@ import { ArrowRightIcon } from "@/components/ui/Icons";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import {
   PROGRAMS,
+  ROUTES,
   getProgramById,
   getRelatedMentorsForProgram,
   getRelatedPrograms,
@@ -60,7 +61,7 @@ export default async function ProgramOverviewPage(
           title="Mentors with related experience"
           description="Sample mentor profiles matching this degree level, subject area, or destination."
           action={
-            <ButtonLink href="/mentors" variant="outline" size="sm">
+            <ButtonLink href={ROUTES.member.mentors} variant="outline" size="sm">
               <span>Mentor directory</span>
               <ArrowRightIcon className="h-3.5 w-3.5" />
             </ButtonLink>
@@ -80,7 +81,7 @@ export default async function ProgramOverviewPage(
           eyebrow="Continue exploring"
           title="Other illustrative starting points"
           action={
-            <ButtonLink href="/programs" variant="outline" size="sm">
+            <ButtonLink href={ROUTES.programs} variant="outline" size="sm">
               <span>All programmes</span>
               <ArrowRightIcon className="h-3.5 w-3.5" />
             </ButtonLink>
