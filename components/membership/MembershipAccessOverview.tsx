@@ -15,6 +15,7 @@ import { Section, SectionHeader } from "@/components/ui/Section";
 import {
   APPLICATION_STEP_HREFS,
   APPLICATION_STEP_IDS,
+  ROUTES,
   getScreenById,
 } from "@/data/keigap";
 
@@ -23,22 +24,22 @@ const OPEN_DISCOVER_ITEMS = [
     title: "Programme search & shortlist",
     description:
       "Browse illustrative overseas bachelor’s and master’s starting points and save options.",
-    href: "/programs",
+    href: ROUTES.programs,
     cta: "Find programmes",
   },
   {
     title: "Become a volunteer mentor",
     description:
       "Students and alumni abroad can submit a mentor profile for review.",
-    href: "/mentors/apply",
+    href: ROUTES.mentors.apply,
     cta: "Become a mentor",
   },
   {
-    title: "Temporary application drafts",
+    title: "Temporary student account",
     description:
       "Create a temporary membership account and save your plans before applying.",
-    href: "/welcome",
-    cta: "Open welcome dialog",
+    href: ROUTES.signup,
+    cta: "Create account",
   },
 ] as const;
 
@@ -91,7 +92,7 @@ export function MembershipAccessOverview() {
                 <Badge variant="brand">Open now · Discover</Badge>
                 <CheckCircleIcon className="h-5 w-5 text-brand" />
               </div>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+              <h3 className="mt-2 font-serif text-xl font-normal tracking-tight text-foreground sm:text-2xl">
                 Browse freely before applying
               </h3>
             </CardHeader>
@@ -130,7 +131,7 @@ export function MembershipAccessOverview() {
                   <span>Unlocks after approval</span>
                 </Badge>
               </div>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+              <h3 className="mt-2 font-serif text-xl font-normal tracking-tight text-foreground sm:text-2xl">
                 Permanent member spaces
               </h3>
             </CardHeader>
@@ -157,7 +158,7 @@ export function MembershipAccessOverview() {
                 Also unlocks direct member &amp; mentor contact
               </span>
               <ButtonLink
-                href="/resources"
+                href={ROUTES.resources}
                 variant="ghost"
                 size="sm"
                 className="px-0 text-brand hover:bg-transparent hover:text-brand-hover"
