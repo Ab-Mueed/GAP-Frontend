@@ -2,13 +2,13 @@ import Link from "next/link";
 import { MentorCapacityMeter } from "@/components/mentors/MentorCapacityMeter";
 import { SayHelloButton } from "@/components/mentors/SayHelloButton";
 import { Badge } from "@/components/ui/Badge";
+import { ButtonLink } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader } from "@/components/ui/Card";
 import {
   CheckCircleIcon,
   GraduationCapIcon,
   MapPinIcon,
 } from "@/components/ui/Icons";
-import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
 import { Section } from "@/components/ui/Section";
 import { FIELD_LABELS, ROUTES, getScreenById } from "@/data/keigap";
 import { getInitials } from "@/lib/utils";
@@ -26,7 +26,7 @@ interface MentorProfileSectionProps {
 }
 
 /**
- * Reusable mentor profile header & structured experience overview.
+ * Editorial mentor profile header & structured experience overview for /member/mentors/[id].
  */
 export function MentorProfileSection({ mentor }: MentorProfileSectionProps) {
   const mentorScreen = getScreenById("mentor");
@@ -41,10 +41,10 @@ export function MentorProfileSection({ mentor }: MentorProfileSectionProps) {
   ] as const;
 
   return (
-    <Section className="border-b border-border bg-[radial-gradient(circle_at_top_right,_rgba(33,93,73,0.09),_transparent_50%),linear-gradient(to_bottom,_#fafaf8,_#ffffff)] py-12 sm:py-16">
+    <Section className="border-b border-border bg-background pt-6 pb-12 sm:pt-8 sm:pb-16">
       <nav
         aria-label="Breadcrumb"
-        className="mb-6 flex items-center gap-2 text-xs font-medium text-muted"
+        className="mb-7 flex items-center gap-2 text-xs font-medium text-muted"
       >
         <Link
           href={ROUTES.member.mentors}
@@ -56,10 +56,12 @@ export function MentorProfileSection({ mentor }: MentorProfileSectionProps) {
         <span className="text-foreground">{mentor.name}</span>
       </nav>
 
-      <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
-          <div className="mb-5 flex flex-wrap items-center gap-2">
-            <Badge variant="brand">{mentorScreen.title}</Badge>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+              {mentor.role ?? "Volunteer mentor"}
+            </p>
             <Badge variant={isAtCapacity ? "outline" : "neutral"}>
               {isAtCapacity
                 ? "Cohort currently full"
@@ -67,36 +69,36 @@ export function MentorProfileSection({ mentor }: MentorProfileSectionProps) {
             </Badge>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="mt-4 flex items-center gap-4">
             <div
               aria-hidden="true"
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-lg font-semibold text-brand ring-1 ring-brand-border sm:h-18 sm:w-18 sm:text-xl"
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-surface-subtle font-serif text-lg font-semibold text-foreground sm:h-18 sm:w-18 sm:text-xl"
             >
               {getInitials(mentor.name)}
             </div>
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              <h1 className="font-serif text-3xl font-normal tracking-tight text-foreground sm:text-5xl">
                 {mentor.name}
               </h1>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-                <span className="inline-flex items-center gap-1.5 font-medium text-foreground/90">
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+                <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                   <GraduationCapIcon className="h-4 w-4 text-brand" />
                   {mentor.university}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPinIcon className="h-4 w-4 text-muted" />
+                  <MapPinIcon className="h-4 w-4 text-muted/80" />
                   {mentor.country}
                 </span>
               </div>
             </div>
           </div>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
             {mentorScreen.description}
           </p>
 
-          <Card padding="md" className="mt-6 bg-surface">
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+          <Card padding="md" className="mt-6 rounded-2xl bg-surface">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
               {FIELD_LABELS.bio}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-foreground/90 sm:text-base">
@@ -106,19 +108,23 @@ export function MentorProfileSection({ mentor }: MentorProfileSectionProps) {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <SayHelloButton mentor={mentor} />
-            <WelcomeTriggerButton variant="outline" size="lg">
-              Start your application
-            </WelcomeTriggerButton>
+            <ButtonLink
+              href={ROUTES.member.mentors}
+              variant="outline"
+              size="lg"
+            >
+              Back to directory
+            </ButtonLink>
           </div>
         </div>
 
-        <div className="space-y-5 lg:col-span-5">
-          <Card padding="lg">
+        <div className="space-y-4 lg:col-span-5">
+          <Card padding="lg" className="rounded-2xl">
             <CardHeader>
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                 {mentorScreen.name}
               </p>
-              <h2 className="text-lg font-semibold tracking-tight text-foreground">
+              <h2 className="mt-1.5 font-serif text-2xl font-normal tracking-tight text-foreground">
                 Academic &amp; cohort details
               </h2>
             </CardHeader>
@@ -150,26 +156,22 @@ export function MentorProfileSection({ mentor }: MentorProfileSectionProps) {
             </CardContent>
           </Card>
 
-          <Card padding="lg" className="bg-surface-subtle/60">
-            <CardHeader>
-              <h2 className="text-base font-semibold tracking-tight text-foreground">
-                Helpful ways to start
-              </h2>
-            </CardHeader>
-            <CardContent className="mt-3">
-              <ul className="space-y-2.5">
-                {CONVERSATION_TOPICS.map((topic) => (
-                  <li
-                    key={topic}
-                    className="flex items-start gap-2.5 text-xs leading-relaxed text-foreground/85 sm:text-sm"
-                  >
-                    <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                    <span>{topic}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
+          <div className="rounded-2xl bg-surface-subtle p-6">
+            <h2 className="font-serif text-xl font-normal tracking-tight text-foreground">
+              Helpful ways to start
+            </h2>
+            <ul className="mt-3.5 space-y-2.5">
+              {CONVERSATION_TOPICS.map((topic) => (
+                <li
+                  key={topic}
+                  className="flex items-start gap-2.5 text-xs leading-relaxed text-foreground/85 sm:text-sm"
+                >
+                  <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                  <span>{topic}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </Section>
