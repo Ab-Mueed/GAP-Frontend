@@ -2,18 +2,16 @@
 
 import { useMemo } from "react";
 import { ProgramCard } from "@/components/cards/ProgramCard";
-import { Badge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ArrowRightIcon, BookmarkIcon } from "@/components/ui/Icons";
 import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
-import { PROGRAMS, getScreenById } from "@/data/keigap";
+import { PROGRAMS, ROUTES, getScreenById } from "@/data/keigap";
 import { clearShortlist, useShortlistedProgramIds } from "@/lib/shortlist";
 
 /**
  * Interactive shortlist manager for /saved.
- * Reuses ProgramCard, EmptyState, Badge, Button, and WelcomeTriggerButton.
+ * Reuses ProgramCard, EmptyState, Button, and WelcomeTriggerButton.
  */
 export function SavedProgramsView() {
   const savedScreen = getScreenById("saved");
@@ -36,7 +34,7 @@ export function SavedProgramsView() {
         title="No saved programmes yet"
         description="Bookmark illustrative starting points while browsing Programme search to compare countries, degrees, and official links in one place."
         action={
-          <ButtonLink href="/programs" variant="primary" size="md">
+          <ButtonLink href={ROUTES.programs} variant="primary" size="md">
             <span>{savedScreen.cta}</span>
             <ArrowRightIcon className="h-4 w-4" />
           </ButtonLink>
@@ -46,22 +44,22 @@ export function SavedProgramsView() {
   }
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Badge variant="brand">
+    <div className="space-y-10">
+      <div className="flex flex-col gap-3 rounded-xl bg-surface-subtle px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm">
+          <span className="font-semibold text-foreground">
             {savedPrograms.length}{" "}
             {savedPrograms.length === 1 ? "programme" : "programmes"} saved
-          </Badge>
+          </span>
           {uniqueCountries.length > 0 ? (
-            <span className="text-xs text-muted sm:text-sm">
+            <span className="text-muted">
               Destinations: {uniqueCountries.join(", ")}
             </span>
           ) : null}
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <ButtonLink href="/programs" variant="outline" size="sm">
+          <ButtonLink href={ROUTES.programs} variant="outline" size="sm">
             Add more programmes
           </ButtonLink>
           <Button
@@ -75,22 +73,22 @@ export function SavedProgramsView() {
         </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {savedPrograms.map((program) => (
           <ProgramCard key={program.id} program={program} />
         ))}
       </div>
 
-      <Card padding="lg" className="bg-brand-soft/45 border-brand-border">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+      <div className="rounded-2xl bg-surface-subtle p-7 sm:p-10">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
               Ready for your next step?
             </p>
-            <h2 className="mt-1 text-lg font-semibold tracking-tight text-foreground">
-              Save your plans and prepare your membership application
+            <h2 className="mt-2 font-serif text-2xl font-normal tracking-tight text-foreground sm:text-3xl">
+              Turn your shortlist into a plan
             </h2>
-            <p className="mt-1 text-sm text-muted">
+            <p className="mt-2.5 text-sm leading-relaxed text-muted">
               Confirm deadlines on each university website, then tell us about
               your intended degree and target countries.
             </p>
@@ -99,14 +97,14 @@ export function SavedProgramsView() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <WelcomeTriggerButton variant="primary" size="md">
               <span>Start your application</span>
-              <ArrowRightIcon className="h-4 w-4" />
+              <ArrowRightIcon className="h-4 w-4 shrink-0" />
             </WelcomeTriggerButton>
-            <ButtonLink href="/mentors" variant="outline" size="md">
-              Ask a mentor
+            <ButtonLink href={ROUTES.programs} variant="outline" size="md">
+              Explore programs
             </ButtonLink>
           </div>
         </div>
-      </Card>
+      </div>
     </div>
   );
 }
