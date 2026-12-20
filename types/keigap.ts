@@ -153,7 +153,10 @@ export interface WelcomeDraft {
   updatedAt: string;
 }
 
-export type MembershipTier = "Temporary applicant" | "Permanent member";
+export type MembershipTier =
+  | "Temporary applicant"
+  | "Permanent member"
+  | "Administrator";
 
 export interface SampleAccount {
   id: string;
@@ -255,4 +258,73 @@ export interface ArchivedApplication {
   revisions: string[];
   aboutYou: AboutYouDetails;
   evidence: ArchivedEvidence[];
+}
+
+export type AdminApplicationStatus = "pending" | "approved" | "revision";
+
+export interface AdminApplicationItem {
+  id: string;
+  name: string;
+  location: string;
+  email: string;
+  submittedLabel: string;
+  degree: DegreeLevel;
+  subject: string;
+  countries: string[];
+  qualification: string;
+  institution: string;
+  score: string;
+  scale: string;
+  equivalentPercent: number;
+  conversionBasis: string;
+  answers: { prompt: string; answer: string }[];
+  documents: { name: string; verified: boolean }[];
+  status: AdminApplicationStatus;
+  reviewerNote: string;
+}
+
+export type AdminAlumniStatus = "pending" | "approved" | "edits";
+
+export interface AdminAlumniSubmission {
+  id: string;
+  title: string;
+  author: string;
+  country: string;
+  university: string;
+  degree: DegreeLevel;
+  subject: string;
+  submittedLabel: string;
+  summary: string;
+  checks: {
+    useful: boolean;
+    redacted: boolean;
+    permission: boolean;
+  };
+  status: AdminAlumniStatus;
+  reviewerNote: string;
+}
+
+export type AdminMentorStatus = "pending" | "approved" | "declined";
+
+export interface AdminMentorSubmission {
+  id: string;
+  name: string;
+  country: string;
+  university: string;
+  degree: DegreeLevel;
+  subject: string;
+  bio: string;
+  submittedLabel: string;
+  status: AdminMentorStatus;
+  reviewerNote: string;
+}
+
+export type AdminRole = "Owner" | "Reviewer" | "Moderator";
+
+export interface AdminAccessMember {
+  id: string;
+  name: string;
+  email: string;
+  role: AdminRole;
+  addedLabel: string;
 }

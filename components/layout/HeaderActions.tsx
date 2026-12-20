@@ -9,6 +9,7 @@ import {
   MessageCircleIcon,
 } from "@/components/ui/Icons";
 import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
+import { ROUTES } from "@/data/keigap";
 import { clearSession, useSampleSession } from "@/lib/session";
 import { useShortlistedProgramIds } from "@/lib/shortlist";
 import { cn } from "@/lib/utils";
@@ -58,6 +59,13 @@ export function HeaderActions({
   );
 
   if (session) {
+    const isAdmin = session.tier === "Administrator";
+    const tierShortLabel = isAdmin
+      ? "Admin"
+      : session.tier === "Permanent member"
+        ? "Member"
+        : "Applicant";
+
     return (
       <div
         className={cn(
@@ -67,7 +75,7 @@ export function HeaderActions({
       >
         <div className="flex items-center justify-between gap-2">
           <ButtonLink
-            href="/signin"
+            href={isAdmin ? ROUTES.admin.root : ROUTES.signin}
             variant="ghost"
             size="sm"
             onClick={onAction}
@@ -77,11 +85,21 @@ export function HeaderActions({
               {session.name}
             </span>
             <Badge variant="brand" className="px-2 py-0.5 text-[10px]">
-              {session.tier === "Permanent member" ? "Member" : "Applicant"}
+              {tierShortLabel}
             </Badge>
           </ButtonLink>
           <div className="flex items-center gap-0.5">{utilityIcons}</div>
         </div>
+        {isAdmin ? (
+          <ButtonLink
+            href={ROUTES.admin.root}
+            variant="outline"
+            size="sm"
+            onClick={onAction}
+          >
+            Admin
+          </ButtonLink>
+        ) : null}
         <Button
           type="button"
           variant="outline"

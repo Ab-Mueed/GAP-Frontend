@@ -145,7 +145,7 @@ export function SignInCard() {
           <div
             role="radiogroup"
             aria-label="Choose a sample account"
-            className="grid gap-2.5 sm:grid-cols-2"
+            className="grid gap-2.5 sm:grid-cols-3"
           >
             {SAMPLE_ACCOUNTS.map((account) => {
               const isSelected = account.id === selectedSample.id;

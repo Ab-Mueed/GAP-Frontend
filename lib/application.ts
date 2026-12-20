@@ -183,7 +183,9 @@ export function getReviewState(
   draft: ApplicationDraft | null,
   tier: MembershipTier | undefined
 ): ApplicationReviewState {
-  if (tier === "Permanent member") return "approved";
+  if (tier === "Permanent member" || tier === "Administrator") {
+    return "approved";
+  }
   if (!draft || (!draft.aboutYou && draft.completedSteps.length === 0)) {
     return "not-started";
   }

@@ -23,6 +23,12 @@ export function SiteFooter() {
             >
               Membership
             </Link>
+            <Link
+              href="/admin"
+              className="transition-colors hover:text-foreground"
+            >
+              Admin
+            </Link>
             <span>Made for the journey ahead.</span>
             <PhotoCreditsLink />
           </div>

@@ -18,19 +18,24 @@ interface ActiveSessionCardProps {
  */
 export function ActiveSessionCard({ session }: ActiveSessionCardProps) {
   const draft = useApplicationDraft();
+  const isAdmin = session.tier === "Administrator";
   const isMember = session.tier === "Permanent member";
 
-  const primaryHref = isMember
-    ? ROUTES.scholarships
-    : draft
-      ? getContinueHref(draft.completedSteps)
-      : ROUTES.membership.application;
+  const primaryHref = isAdmin
+    ? ROUTES.admin.root
+    : isMember
+      ? ROUTES.scholarships
+      : draft
+        ? getContinueHref(draft.completedSteps)
+        : ROUTES.membership.application;
 
-  const primaryLabel = isMember
-    ? "Explore member spaces"
-    : draft
-      ? "Continue application"
-      : "Start application";
+  const primaryLabel = isAdmin
+    ? "Open Admin console"
+    : isMember
+      ? "Explore member spaces"
+      : draft
+        ? "Continue application"
+        : "Start application";
 
   return (
     <Card
@@ -58,9 +63,11 @@ export function ActiveSessionCard({ session }: ActiveSessionCardProps) {
               Active account: {session.email}
             </p>
             <p className="mt-1 text-muted">
-              {isMember
-                ? "Your permanent membership spaces, scholarships, and mentor directory are unlocked."
-                : "You can resume your membership application or explore public programmes anytime."}
+              {isAdmin
+                ? "Administrator queues for student applications, alumni contributions, mentors, and access control are unlocked."
+                : isMember
+                  ? "Your permanent membership spaces, scholarships, and mentor directory are unlocked."
+                  : "You can resume your membership application or explore public programmes anytime."}
             </p>
           </div>
         </div>

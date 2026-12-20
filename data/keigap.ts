@@ -1,4 +1,8 @@
 import type {
+  AdminAccessMember,
+  AdminAlumniSubmission,
+  AdminApplicationItem,
+  AdminMentorSubmission,
   ApplicationStepId,
   ArchivedApplication,
   CommunityThread,
@@ -50,6 +54,13 @@ export const ROUTES = {
     application: "/application",
     status: "/status",
     archived: "/archived",
+  },
+  admin: {
+    root: "/admin",
+    application: (id: string) => `/admin/applications/${id}`,
+    alumni: "/admin/alumni",
+    mentors: "/admin/mentors",
+    access: "/admin/access",
   },
 } as const;
 
@@ -358,6 +369,15 @@ export const SCREENS: readonly ScreenDefinition[] = [
     description:
       "Check usefulness, personal information and sharing rights before publication.",
     cta: "Approve and publish",
+  },
+  {
+    id: "admin-mentors",
+    name: "Mentor review queue",
+    group: "Administration",
+    title: "Mentor applications",
+    description:
+      "Verify volunteer mentor university details and introductions before adding them to the member directory.",
+    cta: "Approve mentor",
   },
   {
     id: "admin-access",
@@ -934,6 +954,15 @@ export const SAMPLE_ACCOUNTS: readonly SampleAccount[] = [
     summary:
       "Approved permanent member with access to Scholarships, Alumni Library, and Community Q&A.",
   },
+  {
+    id: "sample-admin",
+    name: "Zoya Mir",
+    email: "zoya.admin@keigap.org",
+    location: "Srinagar, Kashmir",
+    tier: "Administrator",
+    summary:
+      "Platform administrator reviewing student applications, alumni contributions, and volunteer mentors.",
+  },
 ] as const;
 
 export const COMMUNITY_TOPICS: readonly CommunityTopic[] = [
@@ -1077,4 +1106,271 @@ export function getJourneyById(id: string): Journey | undefined {
 
 export function getRelatedJourneys(current: Journey): Journey[] {
   return JOURNEYS.filter((item) => item.id !== current.id);
+}
+
+export const ADMIN_SAMPLE_APPLICATIONS: readonly AdminApplicationItem[] = [
+  {
+    id: "app-amina",
+    name: "Amina Bhat",
+    location: "Srinagar, Kashmir",
+    email: "amina.sample@keigap.org",
+    submittedLabel: "Submitted 2 days ago",
+    degree: "Master’s",
+    subject: "Computer Science",
+    countries: ["Germany", "Netherlands"],
+    qualification: "B.Tech Computer Science & Engineering",
+    institution: "NIT Srinagar",
+    score: "8.4 / 10 CGPA",
+    scale: "10-point CGPA",
+    equivalentPercent: 79,
+    conversionBasis: "Official university CGPA-to-percentage certificate (CGPA × 10 − 5)",
+    answers: [
+      {
+        prompt: "Why are you considering these programmes and countries?",
+        answer:
+          "I want to specialize in distributed systems and applied machine learning in programmes with low tuition fees and strong research labs in Germany and the Netherlands.",
+      },
+      {
+        prompt: "What are your next preparation milestones over the coming 6 months?",
+        answer:
+          "Complete IELTS preparation, finalize two faculty reference letters, and verify APS documentation ahead of winter intake deadlines.",
+      },
+    ],
+    documents: [
+      { name: "Official consolidated marksheet (Semesters 1–7)", verified: true },
+      { name: "Official CGPA conversion certificate", verified: true },
+    ],
+    status: "pending",
+    reviewerNote: "",
+  },
+  {
+    id: "app-farhan",
+    name: "Farhan Wani",
+    location: "Anantnag, Kashmir",
+    email: "farhan.wani@example.com",
+    submittedLabel: "Submitted 4 days ago",
+    degree: "Bachelor’s",
+    subject: "Environmental Studies",
+    countries: ["Canada", "United Kingdom"],
+    qualification: "Higher Secondary (Class 12)",
+    institution: "JKBOSE · Boys Higher Secondary Anantnag",
+    score: "415 / 500",
+    scale: "Percentage",
+    equivalentPercent: 83,
+    conversionBasis: "Direct marksheet percentage from JKBOSE final transcript",
+    answers: [
+      {
+        prompt: "Why are you considering these programmes and countries?",
+        answer:
+          "Growing up near Lidder Valley sparked my interest in watershed conservation and sustainable urban planning.",
+      },
+      {
+        prompt: "What are your next preparation milestones over the coming 6 months?",
+        answer:
+          "Shortlist three undergraduate options with need-based entrance awards and prepare my personal statement.",
+      },
+    ],
+    documents: [
+      { name: "Class 12 Provisional Marksheet", verified: true },
+      { name: "Academic Transcript Summary", verified: false },
+    ],
+    status: "pending",
+    reviewerNote: "",
+  },
+  {
+    id: "app-sana",
+    name: "Sana Qureshi",
+    location: "Sopore, Kashmir",
+    email: "sana.qureshi@example.com",
+    submittedLabel: "Reviewed last week",
+    degree: "Master’s",
+    subject: "Public Policy",
+    countries: ["United Kingdom", "Australia"],
+    qualification: "B.A. Honours Economics",
+    institution: "University of Kashmir",
+    score: "76.5%",
+    scale: "Percentage",
+    equivalentPercent: 77,
+    conversionBasis: "Final degree percentage recorded on official university transcript",
+    answers: [
+      {
+        prompt: "Why are you considering these programmes and countries?",
+        answer:
+          "I aim to pair empirical development economics with public policy fellowships such as Chevening.",
+      },
+      {
+        prompt: "What are your next preparation milestones over the coming 6 months?",
+        answer:
+          "Draft scholarship essays and connect with alumni who navigated UK policy degrees.",
+      },
+    ],
+    documents: [
+      { name: "Final B.A. Honours Transcript", verified: true },
+      { name: "Degree Completion Certificate", verified: true },
+    ],
+    status: "approved",
+    reviewerNote:
+      "Academic eligibility verified above 75% and written answers show clear preparation.",
+  },
+  {
+    id: "app-imran",
+    name: "Imran Dar",
+    location: "Budgam, Kashmir",
+    email: "imran.dar@example.com",
+    submittedLabel: "Reviewed 2 weeks ago",
+    degree: "Master’s",
+    subject: "Design",
+    countries: ["Finland", "Netherlands"],
+    qualification: "B.Des Industrial Design",
+    institution: "Sample Design Institute",
+    score: "7.3 / 10 CGPA",
+    scale: "10-point CGPA",
+    equivalentPercent: 73,
+    conversionBasis: "No official conversion letter attached; calculated estimate only",
+    answers: [
+      {
+        prompt: "Why are you considering these programmes and countries?",
+        answer:
+          "I am exploring Nordic human-centred design programmes with studio-led research.",
+      },
+      {
+        prompt: "What are your next preparation milestones over the coming 6 months?",
+        answer:
+          "Obtain official CGPA conversion letter and expand portfolio case studies.",
+      },
+    ],
+    documents: [{ name: "Provisional Semester Marksheet", verified: false }],
+    status: "revision",
+    reviewerNote:
+      "Please attach an official conversion certificate confirming an equivalent of 75% or above.",
+  },
+];
+
+export const ADMIN_SAMPLE_ALUMNI_SUBMISSIONS: readonly AdminAlumniSubmission[] = [
+  {
+    id: "alum-sub-1",
+    title: "From Srinagar to Munich: Navigating APS and tuition-free modules",
+    author: "Bilal Ahmad",
+    country: "Germany",
+    university: "Technical University of Munich",
+    degree: "Master’s",
+    subject: "Data Engineering",
+    submittedLabel: "Submitted yesterday",
+    summary:
+      "Detailed timeline covering APS verification, blocked account budgeting, and how to compare course module handbooks.",
+    checks: {
+      useful: true,
+      redacted: true,
+      permission: true,
+    },
+    status: "pending",
+    reviewerNote: "",
+  },
+  {
+    id: "alum-sub-2",
+    title: "Preparing an undergraduate environmental science portfolio for Canada",
+    author: "Nadia Shah",
+    country: "Canada",
+    university: "University of British Columbia",
+    degree: "Bachelor’s",
+    subject: "Environmental Studies",
+    submittedLabel: "Submitted 3 days ago",
+    summary:
+      "Includes school reference checklist, housing deposit timeline, and redacted personal statement outline.",
+    checks: {
+      useful: true,
+      redacted: false,
+      permission: true,
+    },
+    status: "pending",
+    reviewerNote: "",
+  },
+  {
+    id: "alum-sub-3",
+    title: "Structuring scholarship applications alongside Master’s deadlines",
+    author: "Tariq Lone",
+    country: "United Kingdom",
+    university: "University of Edinburgh",
+    degree: "Master’s",
+    subject: "Computer Science",
+    submittedLabel: "Published last month",
+    summary:
+      "Covers separating programme admissions from Chevening and Commonwealth award calendars.",
+    checks: {
+      useful: true,
+      redacted: true,
+      permission: true,
+    },
+    status: "approved",
+    reviewerNote: "Verified all 8 sections and confirmed private details were redacted.",
+  },
+];
+
+export const ADMIN_SAMPLE_MENTOR_SUBMISSIONS: readonly AdminMentorSubmission[] = [
+  {
+    id: "mentor-sub-1",
+    name: "Hina Mir",
+    country: "Germany",
+    university: "RWTH Aachen University",
+    degree: "Master’s",
+    subject: "Mechanical Engineering",
+    bio: "Final-year M.Sc. student happy to guide Kashmiri engineers on German university portals, APS preparation, and living on a student budget.",
+    submittedLabel: "Submitted 1 day ago",
+    status: "pending",
+    reviewerNote: "",
+  },
+  {
+    id: "mentor-sub-2",
+    name: "Danish Reshi",
+    country: "United Kingdom",
+    university: "University of Manchester",
+    degree: "Master’s",
+    subject: "Business Analytics",
+    bio: "Completed my Master’s in 2024 and can help applicants evaluate UK scholarship essays and shortlist target programmes realistically.",
+    submittedLabel: "Submitted 5 days ago",
+    status: "pending",
+    reviewerNote: "",
+  },
+  {
+    id: "mentor-sub-3",
+    name: "Qazi Zaid",
+    country: "Australia",
+    university: "University of Melbourne",
+    degree: "Master’s",
+    subject: "Commerce",
+    bio: "Ready to connect with the keigap community.",
+    submittedLabel: "Approved 2 weeks ago",
+    status: "approved",
+    reviewerNote: "Verified mentor introduction and university cohort profile.",
+  },
+];
+
+export const ADMIN_INITIAL_ACCESS_LIST: readonly AdminAccessMember[] = [
+  {
+    id: "admin-owner-1",
+    name: "Zoya Mir",
+    email: "zoya.admin@keigap.org",
+    role: "Owner",
+    addedLabel: "Platform owner",
+  },
+  {
+    id: "admin-rev-1",
+    name: "Mehak Jan",
+    email: "mehak.review@keigap.org",
+    role: "Reviewer",
+    addedLabel: "Added 3 months ago",
+  },
+  {
+    id: "admin-mod-1",
+    name: "Umar Farooq",
+    email: "umar.community@keigap.org",
+    role: "Moderator",
+    addedLabel: "Added 1 month ago",
+  },
+];
+
+export function getAdminApplicationById(
+  id: string
+): AdminApplicationItem | undefined {
+  return ADMIN_SAMPLE_APPLICATIONS.find((item) => item.id === id);
 }
