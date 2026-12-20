@@ -11,6 +11,7 @@ import {
   CONSIDERED_COUNTRIES,
   DEGREE_OPTIONS,
   FIELD_LABELS,
+  ROUTES,
   SUBJECT_SUGGESTIONS,
   getScreenById,
 } from "@/data/keigap";
@@ -229,8 +230,8 @@ function AboutYouFormInner() {
             >
               Edit details
             </Button>
-            <ButtonLink href="/status" variant="primary" size="md">
-              <span>View application status</span>
+            <ButtonLink href={ROUTES.membership.academics} variant="primary" size="md">
+              <span>Continue to {nextScreen.name}</span>
               <ArrowRightIcon className="h-4 w-4" />
             </ButtonLink>
           </div>

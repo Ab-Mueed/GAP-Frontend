@@ -2,13 +2,17 @@
 
 import { useSyncExternalStore } from "react";
 import { APPLICATION_STEP_HREFS, APPLICATION_STEP_IDS } from "@/data/keigap";
+import { upsertSubmittedApplicationToAdmin } from "@/lib/admin";
 import type {
   AboutYouDetails,
+  AcademicDetails,
+  ApplicationDocumentItem,
   ApplicationDraft,
   ApplicationReviewState,
   ApplicationStepId,
   MembershipTier,
   WelcomeDraft,
+  WrittenInterviewDetails,
 } from "@/types/keigap";
 
 const APPLICATION_STORAGE_KEY = "keigap_application_v1";
@@ -69,6 +73,34 @@ function writeApplicationDraft(draft: ApplicationDraft): void {
   }
 }
 
+function saveStepPatch(
+  stepId: ApplicationStepId,
+  patch: Partial<ApplicationDraft>,
+  markComplete: boolean
+): ApplicationDraft | null {
+  if (typeof window === "undefined") return null;
+  const current = readApplicationDraft();
+  const completed = new Set<ApplicationStepId>(current?.completedSteps ?? []);
+  if (markComplete) {
+    completed.add(stepId);
+  } else {
+    completed.delete(stepId);
+  }
+  const next: ApplicationDraft = {
+    aboutYou: current?.aboutYou ?? null,
+    academics: current?.academics ?? null,
+    interview: current?.interview ?? null,
+    documents: current?.documents ?? null,
+    declarationAccepted: current?.declarationAccepted,
+    submittedAt: current?.submittedAt,
+    ...patch,
+    completedSteps: Array.from(completed),
+    updatedAt: new Date().toISOString(),
+  };
+  writeApplicationDraft(next);
+  return next;
+}
+
 /**
  * Saves the About you details. When `markComplete` is true the step is
  * recorded as completed; otherwise it is kept as a draft.
@@ -77,18 +109,96 @@ export function saveAboutYou(
   details: AboutYouDetails,
   { markComplete }: { markComplete: boolean }
 ): ApplicationDraft | null {
+  return saveStepPatch("application", { aboutYou: details }, markComplete);
+}
+
+/**
+ * Saves Step 2 (Academic details) and marks `academics` complete when valid.
+ */
+export function saveAcademics(
+  details: AcademicDetails,
+  { markComplete }: { markComplete: boolean }
+): ApplicationDraft | null {
+  return saveStepPatch("academics", { academics: details }, markComplete);
+}
+
+/**
+ * Saves Step 3 (Written questionnaire) and marks `interview` complete when valid.
+ */
+export function saveInterview(
+  details: WrittenInterviewDetails,
+  { markComplete }: { markComplete: boolean }
+): ApplicationDraft | null {
+  return saveStepPatch("interview", { interview: details }, markComplete);
+}
+
+/**
+ * Saves Step 4 (Supporting documents) and marks `documents` complete when ready.
+ */
+export function saveDocuments(
+  documents: ApplicationDocumentItem[],
+  { markComplete }: { markComplete: boolean }
+): ApplicationDraft | null {
+  return saveStepPatch("documents", { documents }, markComplete);
+}
+
+/**
+ * Marks Step 5 (`submit`) complete and registers the applicant in /admin's queue.
+ */
+export function submitMembershipApplication(
+  accountEmail?: string
+): ApplicationDraft | null {
   if (typeof window === "undefined") return null;
-  const current = readApplicationDraft();
-  const completed = new Set<ApplicationStepId>(current?.completedSteps ?? []);
-  if (markComplete) {
-    completed.add("application");
+  const nowIso = new Date().toISOString();
+  const next = saveStepPatch(
+    "submit",
+    { declarationAccepted: true, submittedAt: nowIso },
+    true
+  );
+
+  if (next?.aboutYou) {
+    const percentNum = Number.parseFloat(
+      next.academics?.equivalentPercent ?? "0"
+    );
+    upsertSubmittedApplicationToAdmin({
+      id: "app-local-applicant",
+      name: next.aboutYou.name,
+      location: next.aboutYou.location,
+      email: accountEmail || "applicant@keigap.org",
+      submittedLabel: "Submitted just now",
+      degree: next.aboutYou.degree,
+      subject: next.aboutYou.subject,
+      countries: next.aboutYou.countries,
+      qualification: next.academics?.qualification ?? "Not provided",
+      institution: next.academics?.institution ?? "Not provided",
+      score: next.academics?.score ?? "—",
+      scale: next.academics?.scale ?? "Percentage",
+      equivalentPercent: Number.isFinite(percentNum) ? percentNum : 0,
+      conversionBasis:
+        next.academics?.conversionBasis ?? "Applicant self-reported basis",
+      answers: [
+        {
+          prompt: "Why are you considering these programmes and countries?",
+          answer: next.interview?.motivation ?? "",
+        },
+        {
+          prompt: "How did you build your shortlist so far?",
+          answer: next.interview?.shortlistApproach ?? "",
+        },
+        {
+          prompt: "What are your next preparation milestones?",
+          answer: next.interview?.timelinePlan ?? "",
+        },
+      ].filter((a) => a.answer.trim().length > 0),
+      documents: (next.documents ?? []).map((doc) => ({
+        name: `${doc.kind} — ${doc.fileName}`,
+        verified: doc.fileName.trim().length > 0,
+      })),
+      status: "pending",
+      reviewerNote: "",
+    });
   }
-  const next: ApplicationDraft = {
-    aboutYou: details,
-    completedSteps: Array.from(completed),
-    updatedAt: new Date().toISOString(),
-  };
-  writeApplicationDraft(next);
+
   return next;
 }
 

@@ -13,6 +13,7 @@ import {
 import {
   APPLICATION_STEP_HREFS,
   APPLICATION_STEP_IDS,
+  ROUTES,
   SAMPLE_REVIEW_FEEDBACK,
   getScreenById,
 } from "@/data/keigap";
@@ -122,7 +123,7 @@ export function ApplicationStatusOverview() {
 
             <div className="shrink-0">
               {isApproved ? (
-                <ButtonLink href="/#member-spaces" variant="primary" size="md">
+                <ButtonLink href={ROUTES.scholarships} variant="primary" size="md">
                   <span>Open Member Spaces</span>
                   <ArrowRightIcon className="h-4 w-4" />
                 </ButtonLink>

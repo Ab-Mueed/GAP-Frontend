@@ -222,8 +222,39 @@ export interface AboutYouDetails {
   countries: string[];
 }
 
+export interface AcademicDetails {
+  qualification: string;
+  institution: string;
+  score: string;
+  scale: string;
+  graduation: string;
+  equivalentPercent: string;
+  conversionBasis: string;
+  graduated: boolean;
+}
+
+export interface WrittenInterviewDetails {
+  motivation: string;
+  shortlistApproach: string;
+  timelinePlan: string;
+}
+
+export interface ApplicationDocumentItem {
+  id: string;
+  kind: string;
+  required: boolean;
+  fileName: string;
+  sizeLabel: string;
+  uploadedAt: string;
+}
+
 export interface ApplicationDraft {
   aboutYou: AboutYouDetails | null;
+  academics?: AcademicDetails | null;
+  interview?: WrittenInterviewDetails | null;
+  documents?: ApplicationDocumentItem[] | null;
+  declarationAccepted?: boolean;
+  submittedAt?: string;
   completedSteps: ApplicationStepId[];
   updatedAt: string;
 }

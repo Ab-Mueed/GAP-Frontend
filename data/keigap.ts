@@ -52,6 +52,10 @@ export const ROUTES = {
   membership: {
     gate: "/member-gate",
     application: "/application",
+    academics: "/academics",
+    interview: "/interview",
+    documents: "/documents",
+    submit: "/submit",
     status: "/status",
     archived: "/archived",
   },
@@ -863,6 +867,10 @@ export const APPLICATION_STEP_IDS: readonly ApplicationStepId[] = [
 export const APPLICATION_STEP_HREFS: Partial<Record<ApplicationStepId, string>> =
   {
     application: "/application",
+    academics: "/academics",
+    interview: "/interview",
+    documents: "/documents",
+    submit: "/submit",
   };
 
 /** Fictional reviewer feedback shown to the approved sample member. */

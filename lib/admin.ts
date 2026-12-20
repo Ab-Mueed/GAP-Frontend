@@ -252,3 +252,22 @@ export function removeAdminAccessMember(id: string): void {
     ),
   });
 }
+
+/**
+ * Adds or updates a submitted student application inside the /admin queue
+ * when the applicant completes Step 5 (/submit).
+ */
+export function upsertSubmittedApplicationToAdmin(
+  item: AdminApplicationItem
+): void {
+  const current = readAdminState();
+  const exists = current.applications.some((entry) => entry.id === item.id);
+  writeAdminState({
+    ...current,
+    applications: exists
+      ? current.applications.map((entry) =>
+          entry.id === item.id ? item : entry
+        )
+      : [item, ...current.applications],
+  });
+}
