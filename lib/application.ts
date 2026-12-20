@@ -280,7 +280,7 @@ export function getContinueHref(
   return (
     (nextStep && APPLICATION_STEP_HREFS[nextStep]) ??
     APPLICATION_STEP_HREFS.application ??
-    "/application"
+    "/membership/application"
   );
 }
 

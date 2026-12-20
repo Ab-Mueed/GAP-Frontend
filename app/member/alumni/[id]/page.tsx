@@ -20,7 +20,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(
-  props: PageProps<"/alumni/[id]">
+  props: PageProps<"/member/alumni/[id]">
 ): Promise<Metadata> {
   const { id } = await props.params;
   const journey = getJourneyById(id);
@@ -36,7 +36,7 @@ export async function generateMetadata(
 }
 
 export default async function AlumniJourneyPage(
-  props: PageProps<"/alumni/[id]">
+  props: PageProps<"/member/alumni/[id]">
 ) {
   const { id } = await props.params;
   const journey = getJourneyById(id);

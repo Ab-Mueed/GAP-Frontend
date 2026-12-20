@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PhotoCreditsLink } from "@/components/layout/PhotoCreditsLink";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Container } from "@/components/ui/Container";
+import { ROUTES } from "@/data/keigap";
 
 /**
  * Minimal editorial footer matching the revamped design.
@@ -18,13 +19,13 @@ export function SiteFooter() {
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link
-              href="/member-gate"
+              href={ROUTES.membership.gate}
               className="transition-colors hover:text-foreground"
             >
               Membership
             </Link>
             <Link
-              href="/admin"
+              href={ROUTES.admin.root}
               className="transition-colors hover:text-foreground"
             >
               Admin

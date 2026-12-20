@@ -13,6 +13,7 @@ import {
 import {
   EVIDENCE_RETENTION_DAYS,
   FIELD_LABELS,
+  ROUTES,
   SAMPLE_ARCHIVED_APPLICATION,
 } from "@/data/keigap";
 
@@ -139,7 +140,11 @@ export function ArchivedApplicationView() {
           </div>
 
           <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
-            <ButtonLink href="/status" variant="outline" size="md">
+            <ButtonLink
+              href={ROUTES.membership.status}
+              variant="outline"
+              size="md"
+            >
               Application status
             </ButtonLink>
             <ReapplyButton />
@@ -206,7 +211,7 @@ export function ArchivedApplicationView() {
                 75%.
               </p>
               <ButtonLink
-                href="/member-gate"
+                href={ROUTES.membership.gate}
                 variant="ghost"
                 size="sm"
                 className="mt-1 px-0 text-brand hover:bg-transparent hover:text-brand-hover"

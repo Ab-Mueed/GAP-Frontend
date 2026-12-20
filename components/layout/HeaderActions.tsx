@@ -48,7 +48,7 @@ export function HeaderActions({
         ) : null}
       </Link>
       <Link
-        href="/messages"
+        href={ROUTES.messages}
         onClick={onAction}
         aria-label="Private messages"
         className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-subtle hover:text-foreground"

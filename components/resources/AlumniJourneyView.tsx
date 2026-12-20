@@ -12,6 +12,7 @@ import { SectionHeader } from "@/components/ui/Section";
 import {
   FIELD_LABELS,
   JOURNEY_SECTIONS,
+  ROUTES,
   getRelatedJourneys,
   getScreenById,
 } from "@/data/keigap";
@@ -100,14 +101,14 @@ export function AlumniJourneyView({ journey }: AlumniJourneyViewProps) {
 
               <div className="flex flex-col gap-2.5 pt-2">
                 <ButtonLink
-                  href="/compare"
+                  href={ROUTES.compare}
                   variant="primary"
                   size="md"
                 >
                   <span>{storyScreen.cta}</span>
                   <ArrowRightIcon className="h-4 w-4" />
                 </ButtonLink>
-                <ButtonLink href="/guide" variant="outline" size="md">
+                <ButtonLink href={ROUTES.guide} variant="outline" size="md">
                   Open 8-step checklist
                 </ButtonLink>
               </div>
@@ -121,7 +122,7 @@ export function AlumniJourneyView({ journey }: AlumniJourneyViewProps) {
           eyebrow="More in the library"
           title="Explore other sample journeys"
           action={
-            <ButtonLink href="/alumni" variant="outline" size="sm">
+            <ButtonLink href={ROUTES.alumni} variant="outline" size="sm">
               <span>All journeys</span>
               <ArrowRightIcon className="h-3.5 w-3.5" />
             </ButtonLink>

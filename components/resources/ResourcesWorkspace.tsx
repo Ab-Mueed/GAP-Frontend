@@ -2,7 +2,6 @@ import Link from "next/link";
 import { AlumniLibraryPreview } from "@/components/resources/AlumniLibraryPreview";
 import { JourneyComparisonTable } from "@/components/resources/JourneyComparisonTable";
 import { PreparationChecklist } from "@/components/resources/PreparationChecklist";
-import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import {
   ArrowRightIcon,
@@ -11,30 +10,30 @@ import {
   CheckCircleIcon,
   CompassIcon,
 } from "@/components/ui/Icons";
-import { getScreenById } from "@/data/keigap";
+import { ROUTES, getScreenById } from "@/data/keigap";
 
 const RESOURCE_MODULES = [
   {
     screenId: "guide",
-    href: "/guide",
+    href: ROUTES.guide,
     ctaLabel: "Open checklist",
     icon: <CheckCircleIcon className="h-4 w-4" />,
   },
   {
     screenId: "alumni",
-    href: "/alumni",
+    href: ROUTES.alumni,
     ctaLabel: "Browse journeys",
     icon: <BookOpenIcon className="h-4 w-4" />,
   },
   {
     screenId: "compare",
-    href: "/compare",
+    href: ROUTES.compare,
     ctaLabel: "Compare journeys",
     icon: <CompassIcon className="h-4 w-4" />,
   },
   {
     screenId: "scholarships",
-    href: "/scholarships",
+    href: ROUTES.scholarships,
     ctaLabel: "Open Scholarships",
     icon: <AwardIcon className="h-4 w-4" />,
   },
@@ -56,14 +55,16 @@ export function ResourcesWorkspace() {
               href={href}
               className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
-              <Card interactive padding="md" className="h-full">
+              <Card interactive padding="md" className="h-full rounded-2xl">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft text-brand">
                     {icon}
                   </span>
-                  <Badge variant="neutral">{screen.group}</Badge>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+                    {screen.group}
+                  </span>
                 </div>
-                <h2 className="mt-3 text-base font-semibold tracking-tight text-foreground group-hover:text-brand">
+                <h2 className="mt-3 font-serif text-lg font-normal tracking-tight text-foreground group-hover:text-brand">
                   {screen.name}
                 </h2>
                 <p className="mt-1.5 flex-1 text-xs leading-relaxed text-muted">

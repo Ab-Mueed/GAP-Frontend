@@ -330,7 +330,7 @@ export function ApplicationStatusOverview() {
             attempt.
           </p>
           <Link
-            href="/archived"
+            href={ROUTES.membership.archived}
             className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:text-brand-hover"
           >
             <span>Archived and reapply</span>

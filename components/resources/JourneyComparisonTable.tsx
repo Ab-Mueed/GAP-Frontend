@@ -5,7 +5,12 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { ChipSelect } from "@/components/ui/ChipSelect";
-import { JOURNEYS, JOURNEY_SECTIONS, getScreenById } from "@/data/keigap";
+import {
+  JOURNEYS,
+  JOURNEY_SECTIONS,
+  ROUTES,
+  getScreenById,
+} from "@/data/keigap";
 import type { JourneySectionKey } from "@/types/keigap";
 
 interface JourneyComparisonTableProps {
@@ -101,7 +106,7 @@ export function JourneyComparisonTable({
                     </span>
                     <p className="mt-1.5 text-sm font-semibold text-foreground">
                       <Link
-                        href={`/alumni/${journey.id}`}
+                        href={ROUTES.alumniStory(journey.id)}
                         className="transition-colors hover:text-brand"
                       >
                         {journey.title}

@@ -8,7 +8,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card"
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ArrowRightIcon, BookOpenIcon, CheckCircleIcon } from "@/components/ui/Icons";
 import { SegmentedTabs, type TabOption } from "@/components/ui/SegmentedTabs";
-import { JOURNEY_SECTIONS, getScreenById } from "@/data/keigap";
+import { JOURNEY_SECTIONS, ROUTES, getScreenById } from "@/data/keigap";
 import {
   deleteContribution,
   setActiveContributionId,
@@ -67,7 +67,7 @@ export function MyContributionsView() {
 
   function handleResume(contribution: JourneyContribution) {
     setActiveContributionId(contribution.id);
-    router.push("/journey-edit");
+    router.push(ROUTES.journeyEdit);
   }
 
   return (
@@ -81,10 +81,10 @@ export function MyContributionsView() {
         />
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <ButtonLink href="/journey-files" variant="outline" size="sm">
+          <ButtonLink href={ROUTES.journeyFiles} variant="outline" size="sm">
             Attachments ({sharedAttachments.length})
           </ButtonLink>
-          <ButtonLink href="/journey-edit" variant="primary" size="sm">
+          <ButtonLink href={ROUTES.journeyEdit} variant="primary" size="sm">
             <span>{myJourneysScreen.cta}</span>
             <ArrowRightIcon className="h-3.5 w-3.5" />
           </ButtonLink>
@@ -149,7 +149,7 @@ export function MyContributionsView() {
                       <span>Continue editing</span>
                       <ArrowRightIcon className="h-3.5 w-3.5" />
                     </Button>
-                    <ButtonLink href="/journey-files" variant="outline" size="sm">
+                    <ButtonLink href={ROUTES.journeyFiles} variant="outline" size="sm">
                       Attachments
                     </ButtonLink>
                   </div>
@@ -182,7 +182,7 @@ export function MyContributionsView() {
           }
           action={
             contributions.length === 0 ? (
-              <ButtonLink href="/journey-edit" variant="primary" size="md">
+              <ButtonLink href={ROUTES.journeyEdit} variant="primary" size="md">
                 <span>{myJourneysScreen.cta}</span>
                 <ArrowRightIcon className="h-4 w-4" />
               </ButtonLink>

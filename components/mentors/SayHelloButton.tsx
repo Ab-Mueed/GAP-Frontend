@@ -12,7 +12,7 @@ import {
   MessageCircleIcon,
 } from "@/components/ui/Icons";
 import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
-import { getScreenById } from "@/data/keigap";
+import { ROUTES, getScreenById } from "@/data/keigap";
 import { sendDirectMessage } from "@/lib/messages";
 import { useSampleSession } from "@/lib/session";
 import type { Mentor } from "@/types/keigap";
@@ -115,7 +115,7 @@ export function SayHelloButton({
               sent ? (
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <ButtonLink
-                    href="/messages"
+                    href={ROUTES.messages}
                     variant="outline"
                     size="md"
                     onClick={() => setOpen(false)}

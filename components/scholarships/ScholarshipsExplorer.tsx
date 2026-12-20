@@ -2,9 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ScholarshipCard } from "@/components/cards/ScholarshipCard";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { FilterToolbar } from "@/components/ui/FilterToolbar";
 import { SelectInput } from "@/components/ui/FormField";
@@ -118,7 +116,7 @@ export function ScholarshipsExplorer() {
       />
 
       {filteredScholarships.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredScholarships.map((scholarship) => (
             <ScholarshipCard
               key={scholarship.name}
@@ -139,16 +137,16 @@ export function ScholarshipsExplorer() {
         />
       )}
 
-      <Card padding="lg" className="bg-surface-subtle/60">
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+      <div className="rounded-2xl bg-surface-subtle p-7 sm:p-10">
+        <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
           <div className="max-w-md">
-            <Badge variant="brand" className="mb-2.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
               Planning guidance
-            </Badge>
-            <h2 className="text-lg font-semibold tracking-tight text-foreground">
+            </p>
+            <h2 className="mt-2 font-serif text-2xl font-normal tracking-tight text-foreground">
               Keeping funding research reliable
             </h2>
-            <p className="mt-1 text-sm text-muted">
+            <p className="mt-2 text-sm leading-relaxed text-muted">
               Treat directories as official starting points and cross-check
               current intake rules directly.
             </p>
@@ -165,7 +163,7 @@ export function ScholarshipsExplorer() {
             ))}
           </ul>
         </div>
-      </Card>
+      </div>
     </div>
   );
 }

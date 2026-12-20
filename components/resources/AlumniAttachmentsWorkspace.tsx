@@ -7,7 +7,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
 import { FormField, SelectInput } from "@/components/ui/FormField";
 import { ArrowRightIcon, CheckCircleIcon } from "@/components/ui/Icons";
-import { getScreenById } from "@/data/keigap";
+import { ROUTES, getScreenById } from "@/data/keigap";
 import {
   saveContribution,
   saveSharedAttachments,
@@ -134,7 +134,7 @@ export function AlumniAttachmentsWorkspace() {
           </CardContent>
 
           <CardFooter className="flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <ButtonLink href="/journey-edit" variant="outline" size="md">
+            <ButtonLink href={ROUTES.journeyEdit} variant="outline" size="md">
               Open contribution editor
             </ButtonLink>
             <Button type="button" variant="primary" size="md" onClick={handleSave}>
@@ -169,7 +169,7 @@ export function AlumniAttachmentsWorkspace() {
             </ul>
           </CardContent>
           <CardFooter>
-            <ButtonLink href="/alumni" variant="ghost" size="sm" className="px-0 text-brand">
+            <ButtonLink href={ROUTES.alumni} variant="ghost" size="sm" className="px-0 text-brand">
               <span>Back to Alumni Library</span>
               <ArrowRightIcon className="h-3.5 w-3.5" />
             </ButtonLink>

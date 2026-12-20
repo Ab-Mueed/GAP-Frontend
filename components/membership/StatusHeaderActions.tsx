@@ -2,7 +2,7 @@
 
 import { ContinueApplicationButton } from "@/components/membership/ContinueApplicationButton";
 import { ButtonLink } from "@/components/ui/Button";
-import { getScreenById } from "@/data/keigap";
+import { ROUTES, getScreenById } from "@/data/keigap";
 import { getReviewState, useApplicationDraft } from "@/lib/application";
 import { useSampleSession } from "@/lib/session";
 
@@ -24,7 +24,11 @@ export function StatusHeaderActions() {
           {statusScreen.cta}
         </ContinueApplicationButton>
       ) : null}
-      <ButtonLink href="/member-gate" variant="outline" size="md">
+      <ButtonLink
+        href={ROUTES.membership.gate}
+        variant="outline"
+        size="md"
+      >
         Membership overview
       </ButtonLink>
     </div>

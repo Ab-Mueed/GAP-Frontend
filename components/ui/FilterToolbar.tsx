@@ -40,7 +40,7 @@ export function FilterToolbar({
 }: FilterToolbarProps) {
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-border bg-surface p-5 shadow-xs sm:p-6">
+      <div className="rounded-2xl bg-surface-subtle p-4 sm:p-5">
         <div className="grid gap-4 lg:grid-cols-12">
           <div className="relative lg:col-span-6">
             <label htmlFor={searchId} className="sr-only">

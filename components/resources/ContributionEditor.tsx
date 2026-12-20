@@ -16,6 +16,7 @@ import {
   DEGREE_OPTIONS,
   FIELD_LABELS,
   JOURNEY_SECTIONS,
+  ROUTES,
   SUBJECT_SUGGESTIONS,
   getScreenById,
 } from "@/data/keigap";
@@ -374,7 +375,7 @@ export function ContributionEditor() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Badge variant="neutral">3 · {filesScreen.name}</Badge>
               <ButtonLink
-                href="/journey-files"
+                href={ROUTES.journeyFiles}
                 variant="ghost"
                 size="sm"
                 className="px-0 text-brand hover:bg-transparent hover:text-brand-hover"
@@ -497,10 +498,10 @@ export function ContributionEditor() {
           </CardContent>
 
           <CardFooter className="flex-wrap">
-            <ButtonLink href="/my-journeys" variant="outline" size="sm">
+            <ButtonLink href={ROUTES.myJourneys} variant="outline" size="sm">
               My contributions
             </ButtonLink>
-            <ButtonLink href="/alumni" variant="ghost" size="sm">
+            <ButtonLink href={ROUTES.alumni} variant="ghost" size="sm">
               Alumni Library
             </ButtonLink>
           </CardFooter>

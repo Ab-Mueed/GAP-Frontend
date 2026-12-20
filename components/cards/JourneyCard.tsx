@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
 import { ArrowRightIcon, MapPinIcon } from "@/components/ui/Icons";
+import { ROUTES } from "@/data/keigap";
 import type { Journey } from "@/types/keigap";
 
 interface JourneyCardProps {
@@ -12,7 +13,7 @@ interface JourneyCardProps {
  * Reusable Alumni Library journey card highlighting consistent structured sections.
  */
 export function JourneyCard({ journey }: JourneyCardProps) {
-  const storyHref = `/alumni/${journey.id}`;
+  const storyHref = ROUTES.alumniStory(journey.id);
 
   return (
     <Card interactive>

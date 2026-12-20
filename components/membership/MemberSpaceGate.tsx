@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon, GraduationCapIcon } from "@/components/ui/Icons";
+import { ROUTES } from "@/data/keigap";
 import {
   getContinueHref,
   getReviewState,
@@ -38,13 +39,16 @@ export function MemberSpaceGate({
 
   const primaryAction =
     reviewState === "under-review"
-      ? { label: "Check application status", href: "/status" }
+      ? { label: "Check application status", href: ROUTES.membership.status }
       : reviewState === "draft"
         ? {
             label: "Continue your application",
             href: getContinueHref(draft?.completedSteps ?? []),
           }
-        : { label: "Start your application", href: "/application" };
+        : {
+            label: "Start your application",
+            href: ROUTES.membership.application,
+          };
 
   return (
     <div className="space-y-12">

@@ -10,6 +10,7 @@ import {
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import {
   APPLICATION_STEP_HREFS,
+  ROUTES,
   SAMPLE_ARCHIVED_APPLICATION,
   getScreenById,
 } from "@/data/keigap";
@@ -45,7 +46,7 @@ export function ReapplyButton({
   if (state === "approved") {
     return (
       <ButtonLink
-        href="/#member-spaces"
+        href={ROUTES.scholarships}
         variant={variant}
         size={size}
         className={className}
@@ -62,7 +63,7 @@ export function ReapplyButton({
         href={
           state === "draft"
             ? getContinueHref(draft?.completedSteps ?? [])
-            : "/status"
+            : ROUTES.membership.status
         }
         variant={variant}
         size={size}
@@ -86,7 +87,9 @@ export function ReapplyButton({
       className={className}
       onClick={() => {
         startReapplication(SAMPLE_ARCHIVED_APPLICATION.aboutYou);
-        router.push(APPLICATION_STEP_HREFS.application ?? "/application");
+        router.push(
+          APPLICATION_STEP_HREFS.application ?? ROUTES.membership.application
+        );
       }}
     >
       <span>{archivedScreen.cta}</span>
