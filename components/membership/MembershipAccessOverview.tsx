@@ -27,11 +27,11 @@ const OPEN_DISCOVER_ITEMS = [
     cta: "Find programmes",
   },
   {
-    title: "Mentor directory & profiles",
+    title: "Become a volunteer mentor",
     description:
-      "Read fictional student and alumni mentor backgrounds and check cohort capacity.",
-    href: "/mentors",
-    cta: "Meet mentors",
+      "Students and alumni abroad can submit a mentor profile for review.",
+    href: "/mentors/apply",
+    cta: "Become a mentor",
   },
   {
     title: "Temporary application drafts",

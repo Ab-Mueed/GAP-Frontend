@@ -9,7 +9,7 @@ interface BrandMarkProps {
 }
 
 /**
- * Brand wordmark paired with a minimal geometric arch/bridge emblem.
+ * Brand wordmark ("keigap.") paired with a circular dark-green leaf emblem.
  */
 export function BrandMark({
   href = "/",
@@ -20,10 +20,8 @@ export function BrandMark({
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <span
         className={cn(
-          "flex h-8 w-8 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-[1.03]",
-          inverted
-            ? "bg-white text-brand"
-            : "bg-brand text-white shadow-xs"
+          "flex h-8 w-8 items-center justify-center rounded-full transition-transform duration-200 group-hover:scale-[1.03]",
+          inverted ? "bg-white text-brand" : "bg-brand text-white"
         )}
       >
         <svg
@@ -33,21 +31,27 @@ export function BrandMark({
           className="h-4 w-4"
         >
           <path
-            d="M4 17V12a8 8 0 0 1 16 0v5"
+            d="M17.5 6.5C12.5 6.5 7 9.8 7 15.5c0 .9.1 1.6.3 2.2.6.2 1.3.3 2.2.3 5.7 0 9-5.5 9-10.5 0-.4-.3-.8-.8-.9-.1-.1-.2-.1-.2-.1Z"
             stroke="currentColor"
-            strokeWidth="2.1"
+            strokeWidth="1.65"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M7.5 17.5 15 10"
+            stroke="currentColor"
+            strokeWidth="1.55"
             strokeLinecap="round"
           />
-          <circle cx="12" cy="14" r="2.2" fill="currentColor" />
         </svg>
       </span>
       <span
         className={cn(
-          "text-lg font-semibold tracking-tight",
+          "text-[1.125rem] font-semibold tracking-tight",
           inverted ? "text-white" : "text-foreground"
         )}
       >
         {SITE_CONFIG.brand}
+        <span className="text-brand">.</span>
       </span>
     </span>
   );

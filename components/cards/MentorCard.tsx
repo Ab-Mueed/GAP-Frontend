@@ -1,12 +1,7 @@
 import Link from "next/link";
-import { MentorCapacityMeter } from "@/components/mentors/MentorCapacityMeter";
-import { Badge } from "@/components/ui/Badge";
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/Card";
-import {
-  ArrowRightIcon,
-  GraduationCapIcon,
-  MapPinIcon,
-} from "@/components/ui/Icons";
+import { SayHelloButton } from "@/components/mentors/SayHelloButton";
+import { Card } from "@/components/ui/Card";
+import { ROUTES } from "@/data/keigap";
 import { getInitials } from "@/lib/utils";
 import type { Mentor } from "@/types/keigap";
 
@@ -15,77 +10,45 @@ interface MentorCardProps {
 }
 
 /**
- * Reusable mentor directory card displaying academic background,
- * mentoring capacity, and link to the mentor's profile page.
+ * Editorial mentor directory card matching the revamped Mentors design.
  */
 export function MentorCard({ mentor }: MentorCardProps) {
-  const isAtCapacity = mentor.capacity >= mentor.max;
-  const slotsAvailable = Math.max(0, mentor.max - mentor.capacity);
-  const profileHref = `/mentors/${mentor.id}`;
+  const profileHref = ROUTES.member.mentorProfile(mentor.id);
+  const roleLabel = mentor.role ?? "Volunteer mentor";
 
   return (
-    <Card interactive>
-      <CardHeader>
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div
-              aria-hidden="true"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand ring-1 ring-brand-border"
-            >
-              {getInitials(mentor.name)}
-            </div>
-            <div>
-              <h3 className="text-base font-semibold tracking-tight text-foreground">
-                <Link
-                  href={profileHref}
-                  className="transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                >
-                  {mentor.name}
-                </Link>
-              </h3>
-              <p className="text-xs font-medium text-muted">
-                {mentor.degree} · {mentor.subject}
-              </p>
-            </div>
+    <Card interactive padding="md" className="justify-between">
+      <div>
+        <div className="flex items-center gap-3">
+          <div
+            aria-hidden="true"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface-subtle font-serif text-sm font-medium text-brand"
+          >
+            {getInitials(mentor.name)}
           </div>
-          <Badge variant={isAtCapacity ? "outline" : "brand"}>
-            {isAtCapacity
-              ? "Full"
-              : `${slotsAvailable} ${slotsAvailable === 1 ? "slot" : "slots"} open`}
-          </Badge>
-        </div>
-      </CardHeader>
-
-      <CardContent className="space-y-3">
-        <div className="space-y-1.5 text-sm text-muted">
-          <p className="flex items-center gap-2 font-medium text-foreground/90">
-            <GraduationCapIcon className="h-4 w-4 shrink-0 text-brand" />
-            <span>{mentor.university}</span>
-          </p>
-          <p className="flex items-center gap-2">
-            <MapPinIcon className="h-4 w-4 shrink-0 text-muted" />
-            <span>{mentor.country}</span>
-          </p>
+          <span className="inline-flex items-center rounded-md bg-surface-subtle px-2.5 py-1 text-[11px] font-medium text-muted">
+            {roleLabel}
+          </span>
         </div>
 
-        <p className="text-sm leading-relaxed text-muted">{mentor.bio}</p>
-      </CardContent>
+        <h3 className="mt-4 text-base font-semibold tracking-tight text-foreground">
+          <Link
+            href={profileHref}
+            className="transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            {mentor.name}
+          </Link>
+        </h3>
+        <p className="mt-0.5 text-xs text-muted">
+          {mentor.country} · {mentor.degree}
+        </p>
 
-      <CardFooter>
-        <MentorCapacityMeter
-          capacity={mentor.capacity}
-          max={mentor.max}
-          label={`${mentor.capacity}/${mentor.max} places`}
-          barWidthClass="w-16"
-        />
-        <Link
-          href={profileHref}
-          className="inline-flex items-center gap-1 text-xs font-medium text-brand transition-colors hover:text-brand-hover"
-        >
-          <span>View profile</span>
-          <ArrowRightIcon className="h-3.5 w-3.5" />
-        </Link>
-      </CardFooter>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{mentor.bio}</p>
+      </div>
+
+      <div className="mt-5">
+        <SayHelloButton mentor={mentor} variant="card" />
+      </div>
     </Card>
   );
 }

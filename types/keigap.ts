@@ -17,15 +17,40 @@ export interface ScreenDefinition {
 
 export type DegreeLevel = "Bachelor’s" | "Master’s";
 
+export type MonogramTone = "rose" | "slate" | "amber" | "sage";
+
 export interface Program {
   id: string;
   name: string;
   university: string;
+  city?: string;
   country: string;
   degree: DegreeLevel;
   subject: string;
   url: string;
+  monogram?: string;
+  monogramTone?: MonogramTone;
 }
+
+export interface HeroDirection {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  icon: "compass" | "users" | "book";
+}
+
+export interface ResourceFeatureCard {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  href: string;
+  illustration: "checklist" | "globe" | "story";
+}
+
+export type MentorRole = "Volunteer mentor" | "Member";
 
 export interface Mentor {
   id: string;
@@ -34,6 +59,7 @@ export interface Mentor {
   university: string;
   degree: DegreeLevel;
   subject: string;
+  role?: MentorRole;
   bio: string;
   capacity: number;
   max: number;

@@ -5,18 +5,53 @@ import type {
   CommunityTopic,
   FieldLabels,
   FooterColumn,
+  HeroDirection,
   Journey,
   JourneySectionLabels,
   Mentor,
   NavItem,
   PlatformPillar,
   Program,
+  ResourceFeatureCard,
   ReviewFeedback,
   SampleAccount,
   Scholarship,
   ScreenDefinition,
   ScreenGroup,
 } from "@/types/keigap";
+
+export const ROUTES = {
+  home: "/",
+  programs: "/programs",
+  saved: "/saved",
+  mentors: {
+    public: "/mentors",
+    apply: "/mentors/apply",
+  },
+  member: {
+    mentors: "/member/mentors",
+    mentorProfile: (id: string) => `/member/mentors/${id}`,
+  },
+  scholarships: "/scholarships",
+  community: "/community",
+  resources: "/resources",
+  guide: "/guide",
+  alumni: "/alumni",
+  compare: "/compare",
+  journeyEdit: "/journey-edit",
+  journeyFiles: "/journey-files",
+  myJourneys: "/my-journeys",
+  messages: "/messages",
+  signin: "/signin",
+  signup: "/signup",
+  welcome: "/welcome",
+  membership: {
+    gate: "/member-gate",
+    application: "/application",
+    status: "/status",
+    archived: "/archived",
+  },
+} as const;
 
 export const SITE_CONFIG = {
   version: 1,
@@ -410,40 +445,76 @@ export const FIELD_LABELS: FieldLabels = {
 
 export const PROGRAMS: readonly Program[] = [
   {
-    id: "twente",
-    name: "Computer Science",
-    university: "University of Twente",
-    country: "Netherlands",
-    degree: "Master’s",
-    subject: "Technology",
-    url: "https://www.utwente.nl/en/education/master/",
-  },
-  {
     id: "edinburgh",
     name: "Computer Science",
     university: "University of Edinburgh",
+    city: "Edinburgh",
     country: "United Kingdom",
     degree: "Bachelor’s",
     subject: "Technology",
     url: "https://www.ed.ac.uk/studying/undergraduate",
+    monogram: "E",
+    monogramTone: "rose",
+  },
+  {
+    id: "twente",
+    name: "Computer Science",
+    university: "University of Twente",
+    city: "Enschede",
+    country: "Netherlands",
+    degree: "Master’s",
+    subject: "Technology",
+    url: "https://www.utwente.nl/en/education/master/",
+    monogram: "ut",
+    monogramTone: "slate",
   },
   {
     id: "aalto",
     name: "Design",
     university: "Aalto University",
+    city: "Espoo",
     country: "Finland",
     degree: "Master’s",
-    subject: "Arts and design",
+    subject: "Arts & design",
     url: "https://www.aalto.fi/en/study-at-aalto",
+    monogram: "A!",
+    monogramTone: "amber",
   },
   {
     id: "melbourne",
     name: "Commerce",
     university: "University of Melbourne",
+    city: "Melbourne",
     country: "Australia",
     degree: "Bachelor’s",
     subject: "Business",
     url: "https://study.unimelb.edu.au/",
+    monogram: "M",
+    monogramTone: "slate",
+  },
+  {
+    id: "ubc",
+    name: "Environmental Studies",
+    university: "University of British Columbia",
+    city: "Vancouver",
+    country: "Canada",
+    degree: "Bachelor’s",
+    subject: "Environment",
+    url: "https://you.ubc.ca/programs/",
+    monogram: "UBC",
+    monogramTone: "sage",
+  },
+  {
+    id: "leiden",
+    name: "International Relations",
+    university: "Leiden University",
+    city: "Leiden",
+    country: "Netherlands",
+    degree: "Master’s",
+    subject: "Social sciences",
+    url: "https://www.universiteitleiden.nl/en/education/study-programmes",
+    monogram: "L",
+    monogramTone: "rose",
   },
 ] as const;
 
@@ -455,7 +526,8 @@ export const MENTORS: readonly Mentor[] = [
     university: "Technical University of Munich",
     degree: "Master’s",
     subject: "Computer science",
-    bio: "Fictional mentor profile. Happy to share an example of how to organize your shortlist.",
+    role: "Volunteer mentor",
+    bio: "Happy to share an example of how to organize your shortlist.",
     capacity: 3,
     max: 5,
   },
@@ -466,7 +538,8 @@ export const MENTORS: readonly Mentor[] = [
     university: "University of Twente",
     degree: "Master’s",
     subject: "Engineering",
-    bio: "Fictional mentor profile. Interested in supporting students with application planning.",
+    role: "Volunteer mentor",
+    bio: "Interested in supporting students with application planning.",
     capacity: 2,
     max: 4,
   },
@@ -477,7 +550,8 @@ export const MENTORS: readonly Mentor[] = [
     university: "University of British Columbia",
     degree: "Bachelor’s",
     subject: "Environmental studies",
-    bio: "Fictional mentor profile. Sharing sample advice on researching programmes.",
+    role: "Member",
+    bio: "Sharing sample advice on researching programmes.",
     capacity: 4,
     max: 4,
   },
@@ -600,12 +674,76 @@ export const JOURNEY_SECTIONS: JourneySectionLabels = {
 };
 
 export const PRIMARY_NAV: readonly NavItem[] = [
-  { label: "Programmes", href: "/programs" },
-  { label: "Shortlist", href: "/saved" },
-  { label: "Mentors", href: "/mentors" },
-  { label: "Resources", href: "/resources" },
+  { label: "Explore", href: "/" },
+  { label: "Programs", href: "/programs" },
   { label: "Scholarships", href: "/scholarships" },
-  { label: "Membership", href: "/member-gate" },
+  { label: "Mentors", href: "/mentors" },
+  { label: "Community", href: "/community" },
+  { label: "Resources", href: "/resources" },
+];
+
+export const HERO_SUBJECT_CHIPS = [
+  "Technology",
+  "Business",
+  "Arts & design",
+  "Social sciences",
+] as const;
+
+export const HERO_DIRECTIONS: readonly HeroDirection[] = [
+  {
+    id: "direction",
+    title: "Find your direction",
+    description: "Explore bachelor’s and master’s degrees.",
+    href: "/programs",
+    icon: "compass",
+  },
+  {
+    id: "mentors",
+    title: "Learn from someone like you",
+    description: "Connect with students and mentors.",
+    href: "/mentors",
+    icon: "users",
+  },
+  {
+    id: "resources",
+    title: "Make your next move",
+    description: "Get practical application resources.",
+    href: "/resources",
+    icon: "book",
+  },
+];
+
+export const HOME_RESOURCE_CARDS: readonly ResourceFeatureCard[] = [
+  {
+    id: "guide",
+    eyebrow: "START HERE",
+    title: "Your application, step by step",
+    description:
+      "A practical checklist from your first shortlist to your final decision.",
+    ctaLabel: "8-step guide",
+    href: "/guide",
+    illustration: "checklist",
+  },
+  {
+    id: "funding",
+    eyebrow: "FUNDING",
+    title: "Find a way to fund your studies",
+    description:
+      "Explore official scholarship directories and funding opportunities.",
+    ctaLabel: "Scholarship resources",
+    href: "/scholarships",
+    illustration: "globe",
+  },
+  {
+    id: "toolkit",
+    eyebrow: "APPLICATIONS",
+    title: "Tell your story with confidence",
+    description:
+      "Plan your statement, gather references, and organise your documents.",
+    ctaLabel: "Application toolkit",
+    href: "/resources",
+    illustration: "story",
+  },
 ];
 
 export const FOOTER_COLUMNS: readonly FooterColumn[] = [

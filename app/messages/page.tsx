@@ -43,7 +43,7 @@ export default function PrivateMessagesPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <ButtonLink href="/mentors" variant="outline" size="md">
+            <ButtonLink href="/member/mentors" variant="outline" size="md">
               Mentor directory
             </ButtonLink>
             <ButtonLink href="/community" variant="ghost" size="md">

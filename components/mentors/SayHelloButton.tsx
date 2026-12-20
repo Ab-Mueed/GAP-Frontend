@@ -9,6 +9,7 @@ import {
   ArrowRightIcon,
   CheckCircleIcon,
   LockIcon,
+  MessageCircleIcon,
 } from "@/components/ui/Icons";
 import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
 import { getScreenById } from "@/data/keigap";
@@ -18,14 +19,18 @@ import type { Mentor } from "@/types/keigap";
 
 interface SayHelloButtonProps {
   mentor: Mentor;
+  variant?: "hero" | "card";
 }
 
 /**
- * Interactive "Say hello" workflow on Mentor profile.
+ * Interactive "Say hello" workflow on Mentor card & profile.
  * Respects membership gate rules: Permanent members can send a sample greeting;
  * visitors & temporary applicants see the member access gate with next steps.
  */
-export function SayHelloButton({ mentor }: SayHelloButtonProps) {
+export function SayHelloButton({
+  mentor,
+  variant = "hero",
+}: SayHelloButtonProps) {
   const mentorScreen = getScreenById("mentor");
   const gateScreen = getScreenById("member-gate");
   const session = useSampleSession();
@@ -60,10 +65,23 @@ export function SayHelloButton({ mentor }: SayHelloButtonProps) {
 
   return (
     <>
-      <Button type="button" variant="primary" size="lg" onClick={handleOpen}>
-        <span>{mentorScreen.cta}</span>
-        <ArrowRightIcon className="h-4 w-4" />
-      </Button>
+      {variant === "card" ? (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={handleOpen}
+          className="h-9 px-3.5 text-xs font-medium"
+        >
+          <span>{mentorScreen.cta}</span>
+          <MessageCircleIcon className="h-3.5 w-3.5 text-muted" />
+        </Button>
+      ) : (
+        <Button type="button" variant="primary" size="lg" onClick={handleOpen}>
+          <span>{mentorScreen.cta}</span>
+          <ArrowRightIcon className="h-4 w-4" />
+        </Button>
+      )}
 
       {open ? (
         <Dialog

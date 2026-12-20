@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { FormField, TextareaInput } from "@/components/ui/FormField";
 import { ArrowRightIcon, UsersIcon } from "@/components/ui/Icons";
-import { MENTORS, getScreenById } from "@/data/keigap";
+import { MENTORS, ROUTES, getScreenById } from "@/data/keigap";
 import {
   resetConversations,
   sendDirectMessage,
@@ -158,7 +158,7 @@ export function PrivateMessagesWorkspace() {
             </div>
 
             <ButtonLink
-              href={`/mentors/${activeMentor.id}`}
+              href={ROUTES.member.mentorProfile(activeMentor.id)}
               variant="outline"
               size="sm"
             >

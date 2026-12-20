@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafaf8;
-  --foreground: #141b18;
+  --background: #ffffff;
+  --foreground: #17211c;
   --surface: #ffffff;
-  --surface-subtle: #f3f5f3;
-  --border: #e2e6e3;
-  --border-strong: #cbd3ce;
-  --muted: #55635c;
-  --brand: #215d49;
-  --brand-hover: #194738;
-  --brand-soft: #eaf2ee;
-  --brand-border: #bfd6cc;
+  --surface-subtle: #eff2ec;
+  --surface-warm: #f2ede4;
+  --border: #e5e8e4;
+  --border-strong: #d1d6d0;
+  --muted: #66706b;
+  --brand: #1f5440;
+  --brand-hover: #174030;
+  --brand-soft: #eaf1ec;
+  --brand-border: #bfd3c7;
 }
 
 @theme inline {
@@ -19,6 +20,7 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-subtle: var(--surface-subtle);
+  --color-surface-warm: var(--surface-warm);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-muted: var(--muted);
@@ -29,7 +31,8 @@
 
   --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui,
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Newsreader", "Georgia", Cambria, "Times New Roman", serif;
+  --font-serif: "Newsreader", "Instrument Serif", "Georgia", Cambria,
+    "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 

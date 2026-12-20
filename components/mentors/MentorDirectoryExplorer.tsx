@@ -2,188 +2,164 @@
 
 import { useMemo, useState } from "react";
 import { MentorCard } from "@/components/cards/MentorCard";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { FilterToolbar } from "@/components/ui/FilterToolbar";
 import { SelectInput } from "@/components/ui/FormField";
-import { CheckCircleIcon, UsersIcon } from "@/components/ui/Icons";
-import { SegmentedTabs, type TabOption } from "@/components/ui/SegmentedTabs";
-import { FIELD_LABELS, MENTORS } from "@/data/keigap";
+import { CloseIcon, PlusIcon, UsersIcon } from "@/components/ui/Icons";
+import { FIELD_LABELS, MENTORS, ROUTES } from "@/data/keigap";
 import { cn } from "@/lib/utils";
-import type { DegreeLevel } from "@/types/keigap";
 
-type DegreeFilter = "all" | DegreeLevel;
+type RoleTab = "volunteers" | "all";
 
 /**
- * Interactive mentor directory filter & search explorer for /mentors.
- * Reuses FilterToolbar, MentorCard, SegmentedTabs, and EmptyState.
+ * Interactive mentor directory explorer for /member/mentors matching
+ * the revamped Mentors UI (role pills, Become a mentor CTA, sage Country/University filter bar).
  */
 export function MentorDirectoryExplorer() {
-  const [query, setQuery] = useState("");
-  const [degree, setDegree] = useState<DegreeFilter>("all");
+  const [roleTab, setRoleTab] = useState<RoleTab>("volunteers");
   const [country, setCountry] = useState("all");
-  const [subject, setSubject] = useState("all");
-  const [openSlotsOnly, setOpenSlotsOnly] = useState(false);
+  const [university, setUniversity] = useState("all");
 
   const countries = useMemo(
     () => Array.from(new Set(MENTORS.map((item) => item.country))).sort(),
     []
   );
 
-  const subjects = useMemo(
-    () => Array.from(new Set(MENTORS.map((item) => item.subject))).sort(),
-    []
-  );
-
-  const openSlotsCount = useMemo(
-    () => MENTORS.filter((mentor) => mentor.capacity < mentor.max).length,
-    []
-  );
-
-  const degreeOptions: TabOption<DegreeFilter>[] = useMemo(
-    () => [
-      { value: "all", label: "All degrees", count: MENTORS.length },
-      {
-        value: "Bachelor’s",
-        label: "Bachelor’s",
-        count: MENTORS.filter((m) => m.degree === "Bachelor’s").length,
-      },
-      {
-        value: "Master’s",
-        label: "Master’s",
-        count: MENTORS.filter((m) => m.degree === "Master’s").length,
-      },
-    ],
+  const universities = useMemo(
+    () => Array.from(new Set(MENTORS.map((item) => item.university))).sort(),
     []
   );
 
   const filteredMentors = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-
     return MENTORS.filter((mentor) => {
-      if (degree !== "all" && mentor.degree !== degree) return false;
+      if (
+        roleTab === "volunteers" &&
+        (mentor.role ?? "Volunteer mentor") !== "Volunteer mentor"
+      ) {
+        return false;
+      }
       if (country !== "all" && mentor.country !== country) return false;
-      if (subject !== "all" && mentor.subject !== subject) return false;
-      if (openSlotsOnly && mentor.capacity >= mentor.max) return false;
-
-      if (!normalizedQuery) return true;
-      return (
-        mentor.name.toLowerCase().includes(normalizedQuery) ||
-        mentor.university.toLowerCase().includes(normalizedQuery) ||
-        mentor.country.toLowerCase().includes(normalizedQuery) ||
-        mentor.subject.toLowerCase().includes(normalizedQuery) ||
-        mentor.bio.toLowerCase().includes(normalizedQuery)
-      );
+      if (university !== "all" && mentor.university !== university) return false;
+      return true;
     });
-  }, [query, degree, country, subject, openSlotsOnly]);
+  }, [roleTab, country, university]);
 
   const hasActiveFilters =
-    query.trim() !== "" ||
-    degree !== "all" ||
-    country !== "all" ||
-    subject !== "all" ||
-    openSlotsOnly;
+    roleTab !== "volunteers" || country !== "all" || university !== "all";
 
-  function handleReset() {
-    setQuery("");
-    setDegree("all");
+  function handleClearFilters() {
+    setRoleTab("volunteers");
     setCountry("all");
-    setSubject("all");
-    setOpenSlotsOnly(false);
+    setUniversity("all");
   }
 
   return (
-    <div className="space-y-8">
-      <FilterToolbar
-        searchId="mentor-search-input"
-        searchValue={query}
-        onSearchChange={setQuery}
-        searchPlaceholder="Search by mentor name, university, subject, or country..."
-        searchAriaLabel="Search mentors by name, university, subject, or country"
-        selectControls={
-          <>
-            <div className="lg:col-span-3">
-              <label htmlFor="mentor-country-filter" className="sr-only">
-                {FIELD_LABELS.country}
-              </label>
-              <SelectInput
-                id="mentor-country-filter"
-                value={country}
-                onChange={(event) => setCountry(event.target.value)}
-              >
-                <option value="all">All countries</option>
-                {countries.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </SelectInput>
-            </div>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div
+          role="tablist"
+          aria-label="Filter directory by mentor role"
+          className="flex flex-wrap items-center gap-2"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={roleTab === "volunteers"}
+            onClick={() => setRoleTab("volunteers")}
+            className={cn(
+              "rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+              roleTab === "volunteers"
+                ? "border-brand-border bg-brand-soft text-brand"
+                : "border-border bg-surface text-muted hover:border-border-strong hover:text-foreground"
+            )}
+          >
+            Volunteer mentors
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={roleTab === "all"}
+            onClick={() => setRoleTab("all")}
+            className={cn(
+              "rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+              roleTab === "all"
+                ? "border-brand-border bg-brand-soft text-brand"
+                : "border-border bg-surface text-muted hover:border-border-strong hover:text-foreground"
+            )}
+          >
+            All members
+          </button>
+        </div>
 
-            <div className="lg:col-span-3">
-              <label htmlFor="mentor-subject-filter" className="sr-only">
-                {FIELD_LABELS.subject}
-              </label>
-              <SelectInput
-                id="mentor-subject-filter"
-                value={subject}
-                onChange={(event) => setSubject(event.target.value)}
-              >
-                <option value="all">All subjects</option>
-                {subjects.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </SelectInput>
-            </div>
-          </>
-        }
-        tabs={
-          <SegmentedTabs
-            ariaLabel="Filter mentors by degree background"
-            options={degreeOptions}
-            value={degree}
-            onChange={setDegree}
-          />
-        }
-        actions={
-          <>
-            <button
-              type="button"
-              aria-pressed={openSlotsOnly}
-              onClick={() => setOpenSlotsOnly((prev) => !prev)}
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm",
-                openSlotsOnly
-                  ? "border-brand-border bg-brand-soft text-brand"
-                  : "border-border-strong bg-surface text-muted hover:border-brand-border hover:text-foreground"
-              )}
+        <ButtonLink href={ROUTES.mentors.apply} variant="primary" size="md">
+          <span>Become a mentor</span>
+          <PlusIcon className="h-4 w-4 shrink-0" />
+        </ButtonLink>
+      </div>
+
+      <div className="rounded-xl bg-surface-subtle p-4 sm:p-5">
+        <div className="grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
+          <div>
+            <label
+              htmlFor="mentor-country-filter"
+              className="mb-1.5 block text-xs font-medium text-muted"
             >
-              <CheckCircleIcon className="h-3.5 w-3.5" />
-              <span>Open capacity ({openSlotsCount})</span>
-            </button>
+              {FIELD_LABELS.country}
+            </label>
+            <SelectInput
+              id="mentor-country-filter"
+              value={country}
+              onChange={(event) => setCountry(event.target.value)}
+            >
+              <option value="all">All countries</option>
+              {countries.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </SelectInput>
+          </div>
 
-            {hasActiveFilters ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={handleReset}
-              >
-                Reset filters
-              </Button>
-            ) : null}
-          </>
-        }
-        resultCount={filteredMentors.length}
-        totalCount={MENTORS.length}
-        resultLabel="fictional mentor examples"
-        statusBadge="Member contact unlocks after application approval"
-      />
+          <div>
+            <label
+              htmlFor="mentor-university-filter"
+              className="mb-1.5 block text-xs font-medium text-muted"
+            >
+              {FIELD_LABELS.university}
+            </label>
+            <SelectInput
+              id="mentor-university-filter"
+              value={university}
+              onChange={(event) => setUniversity(event.target.value)}
+            >
+              <option value="all">All universities</option>
+              {universities.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </SelectInput>
+          </div>
+
+          <button
+            type="button"
+            disabled={!hasActiveFilters}
+            onClick={handleClearFilters}
+            className="inline-flex h-10.5 items-center gap-1.5 px-2 text-xs font-medium text-muted transition-colors hover:text-foreground disabled:opacity-45 cursor-pointer disabled:cursor-default whitespace-nowrap"
+          >
+            <span>Clear filters</span>
+            <CloseIcon className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      <p className="text-xs text-muted">
+        {filteredMentors.length}{" "}
+        {filteredMentors.length === 1 ? "mentor found" : "mentors found"}
+      </p>
 
       {filteredMentors.length > 0 ? (
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredMentors.map((mentor) => (
             <MentorCard key={mentor.id} mentor={mentor} />
           ))}
@@ -192,10 +168,14 @@ export function MentorDirectoryExplorer() {
         <EmptyState
           icon={<UsersIcon className="h-5 w-5" />}
           title="No mentors match those filters"
-          description="Try clearing your search query, subject, country, or open-capacity filter."
+          description="Try clearing your country or university filter, or switch to All members."
           action={
-            <Button type="button" variant="secondary" onClick={handleReset}>
-              Show all mentors
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={handleClearFilters}
+            >
+              Clear filters
             </Button>
           }
         />

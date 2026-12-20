@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/Icons";
 import { WelcomeTriggerButton } from "@/components/ui/WelcomeTriggerButton";
 import { Section } from "@/components/ui/Section";
-import { FIELD_LABELS, getScreenById } from "@/data/keigap";
+import { FIELD_LABELS, ROUTES, getScreenById } from "@/data/keigap";
 import { getInitials } from "@/lib/utils";
 import type { Mentor } from "@/types/keigap";
 
@@ -46,7 +46,10 @@ export function MentorProfileSection({ mentor }: MentorProfileSectionProps) {
         aria-label="Breadcrumb"
         className="mb-6 flex items-center gap-2 text-xs font-medium text-muted"
       >
-        <Link href="/mentors" className="transition-colors hover:text-brand">
+        <Link
+          href={ROUTES.member.mentors}
+          className="transition-colors hover:text-brand"
+        >
           Mentor directory
         </Link>
         <span aria-hidden="true">/</span>
